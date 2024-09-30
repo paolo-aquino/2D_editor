@@ -1,0 +1,15 @@
+*.log
+# Temporary files
+*.tmp
+*.swp
+*.swo
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+.idea/
+.idea/
+*.iml
