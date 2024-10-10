@@ -34,7 +34,7 @@ public class FileSystemManager {
     }
 
     public FileType idenitfyFileType(ImageFile image){
-        if (image instanceof PPMImage) {
+        if (image instanceof PBMImage) {
             return FileType.PBM;
         } else if (image instanceof  PGMImage) {
             return FileType.PGM;
