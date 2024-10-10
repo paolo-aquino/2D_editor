@@ -1,10 +1,22 @@
 package ch.supsi.project.backend.images;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class PPMFileStrategy implements FileOperationStrategy{
+    private final static int MAX_VALUE = 255;
+
+    private static PPMFileStrategy instance;
+
+    private PPMFileStrategy() {
+    }
+
+    public static PPMFileStrategy getInstance() {
+        if (instance == null) {
+            instance = new PPMFileStrategy();
+        }
+        return instance;
+    }
+
     @Override
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -53,6 +65,24 @@ public class PPMFileStrategy implements FileOperationStrategy{
 
     @Override
     public void save(ImageFile image, String filePath) throws IOException {
-        // TODO: Add logic to save PPM files
+        if (!(image instanceof PPMImage)) {
+            throw new IllegalArgumentException("File invalid for PPM");
+        }
+
+        PPMImage ppmImage = (PPMImage) image;
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            writer.write(FileType.PPM.getMagicNumber() + "\n");
+            writer.write(ppmImage.getWidth() + " " + ppmImage.getHeight() + "\n");
+            writer.write(MAX_VALUE + "\n");
+
+            for (int y = 0; y < ppmImage.getHeight(); y++) {
+                StringBuilder line = new StringBuilder();
+                for (int x = 0; x < ppmImage.getWidth(); x++) {
+                    int[] rgb = ppmImage.getPixel(x, y);
+                    line.append(rgb[0]).append(" ").append(rgb[1]).append(" ").append(rgb[2]);
+                }
+                writer.write(line.toString().trim() + "\n");
+            }
+        }
     }
 }

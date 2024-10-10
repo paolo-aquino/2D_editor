@@ -1,11 +1,26 @@
 package ch.supsi.project.backend.images;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.*;
 
 public class FileSystemManager {
+
+    private static FileSystemManager instance;
+    private Stage primaryStage;
+
+    private FileSystemManager(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
+
+    public static FileSystemManager getInstance(Stage primaryStage) {
+        if (instance == null) {
+            instance = new FileSystemManager(primaryStage);
+        }
+        return instance;
+    }
+
     public ImageFile loadImage(String filePath) throws IOException {
         String magicNumber = readMagicNumber(filePath);
         FileType fileType = FileType.fromMagicNumber(magicNumber);
@@ -43,5 +58,43 @@ public class FileSystemManager {
         } else {
             throw new IllegalArgumentException("Unsupported image type: " + image.getClass().getName());
         }
+    }
+
+    public File showSaveDialog(FileType fileType) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Image");
+
+        switch (fileType) {
+            case PBM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PBM Images (*.pbm)", "*.pbm"));
+                break;
+            case PGM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PGM Images (*.pgm)", "*.pgm"));
+                break;
+            case PPM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PPM Images (*.ppm)", "*.ppm"));
+                break;
+        }
+
+        return fileChooser.showSaveDialog(primaryStage);
+    }
+
+    public File showOpenDialog(FileType fileType) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Image");
+
+        switch (fileType) {
+            case PBM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PBM Images (*.pbm)", "*.pbm"));
+                break;
+            case PGM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PGM Images (*.pbm", "*.pgm"));
+                break;
+            case PPM:
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PPM Images (*.ppm)", "*.ppm"));
+                break;
+        }
+
+        return fileChooser.showOpenDialog(primaryStage);
     }
 }

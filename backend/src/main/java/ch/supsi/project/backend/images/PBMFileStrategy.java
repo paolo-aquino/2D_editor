@@ -1,10 +1,21 @@
 package ch.supsi.project.backend.images;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class PBMFileStrategy implements FileOperationStrategy{
+
+    private static PBMFileStrategy instance;
+
+    private PBMFileStrategy() {
+    }
+
+    public static PBMFileStrategy getInstance() {
+        if (instance == null) {
+            instance = new PBMFileStrategy();
+        }
+        return instance;
+    }
+
     @Override
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -41,6 +52,22 @@ public class PBMFileStrategy implements FileOperationStrategy{
 
     @Override
     public void save(ImageFile image, String filePath) throws IOException {
-        // TODO : implement save
+        if (!(image instanceof PBMImage)) {
+            throw new IllegalArgumentException("Invalid image type for PBM");
+        }
+
+        PBMImage pbmImage = (PBMImage) image;
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            writer.write(FileType.PBM.getMagicNumber() + "\n");
+            writer.write(pbmImage.getWidth() + " " + pbmImage.getHeight() + "\n");
+
+            for (int y=0; y<pbmImage.getHeight(); y++) {
+                StringBuilder line = new StringBuilder();
+                for (int x=0; x<pbmImage.getWidth(); x++) {
+                    line.append(pbmImage.getPixel(x, y)[0]).append(" ");
+                }
+                writer.write(line.toString().trim() + "\n");
+            }
+        }
     }
 }

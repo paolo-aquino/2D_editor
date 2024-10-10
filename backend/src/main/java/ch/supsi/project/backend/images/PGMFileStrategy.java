@@ -1,10 +1,22 @@
 package ch.supsi.project.backend.images;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class PGMFileStrategy implements FileOperationStrategy{
+    private final static int MAX_VALUE = 255;
+
+    private static PGMFileStrategy instance;
+
+    private PGMFileStrategy() {
+    }
+
+    public static PGMFileStrategy getInstance() {
+        if (instance == null) {
+            instance = new PGMFileStrategy();
+        }
+        return instance;
+    }
+
     @Override
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -49,6 +61,23 @@ public class PGMFileStrategy implements FileOperationStrategy{
 
     @Override
     public void save(ImageFile image, String filePath) throws IOException {
-        // TODO: Add logic to save PGM files
+        if (!(image instanceof PGMImage)) {
+            throw new IllegalArgumentException("Invalid image for PGM");
+        }
+
+        PGMImage pgmImage = (PGMImage) image;
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            writer.write(FileType.PGM.getMagicNumber() + "\n");
+            writer.write(pgmImage.getWidth() + " " + pgmImage.getHeight() + "\n");
+            writer.write(MAX_VALUE + "\n");
+
+            for (int y = 0; y < pgmImage.getHeight(); y++) {
+                StringBuilder line = new StringBuilder();
+                for (int x = 0; x < pgmImage.getWidth(); x++) {
+                    line.append(pgmImage.getPixel(x, y)[0]).append(" ");
+                }
+                writer.write(line.toString().trim() + "\n");
+            }
+        }
     }
 }

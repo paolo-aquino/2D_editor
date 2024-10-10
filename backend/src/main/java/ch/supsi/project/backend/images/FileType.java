@@ -3,9 +3,9 @@ package ch.supsi.project.backend.images;
 //MagicNumber for PBM --> P1(ASCII) or P4(binary format)
 
 public enum FileType {
-    PBM("P1", new PBMFileStrategy()),
-    PGM("P2", new PGMFileStrategy()),
-    PPM("P3", new PPMFileStrategy());
+    PBM("P1", PBMFileStrategy.getInstance()),
+    PGM("P2", PGMFileStrategy.getInstance()),
+    PPM("P3", PPMFileStrategy.getInstance()),;
 
     private final String magicNumber;
     private final FileOperationStrategy strategy;
