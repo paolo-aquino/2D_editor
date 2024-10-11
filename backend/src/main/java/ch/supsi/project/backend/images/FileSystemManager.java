@@ -65,15 +65,15 @@ public class FileSystemManager {
         fileChooser.setTitle("Save Image");
 
         switch (fileType) {
-            case PBM:
+            case PBM ->{
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PBM Images (*.pbm)", "*.pbm"));
-                break;
-            case PGM:
+            }
+            case PGM ->{
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PGM Images (*.pgm)", "*.pgm"));
-                break;
-            case PPM:
+            }
+            case PPM ->{
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PPM Images (*.ppm)", "*.ppm"));
-                break;
+            }
         }
 
         return fileChooser.showSaveDialog(primaryStage);
@@ -88,7 +88,7 @@ public class FileSystemManager {
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PBM Images (*.pbm)", "*.pbm"));
                 break;
             case PGM:
-                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PGM Images (*.pbm", "*.pgm"));
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PGM Images (*.pgm", "*.pgm"));
                 break;
             case PPM:
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PPM Images (*.ppm)", "*.ppm"));
