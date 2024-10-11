@@ -33,7 +33,7 @@ public class PBMFileStrategy implements FileOperationStrategy{
             int width = Integer.parseInt(dimensions[0]);
             int height = Integer.parseInt(dimensions[1]);
 
-            PBMImage pbmImage = new PBMImage(filePath, width, height);
+            PBMImage pbmImage = new PBMImage(magicNumber,filePath, width, height);
 
             for (int y=0; y<height; y++) {
                 line = reader.readLine();

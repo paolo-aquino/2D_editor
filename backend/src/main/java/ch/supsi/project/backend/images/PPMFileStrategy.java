@@ -43,7 +43,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
                 throw new IOException("Invalid max color format");
             }
 
-            PPMImage ppmImage = new PPMImage(filePath, width, height);
+            PPMImage ppmImage = new PPMImage(magicNumber, filePath, width, height);
 
             for (int y = 0; y < height; y++) {
                 line = reader.readLine();

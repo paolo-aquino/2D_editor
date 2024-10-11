@@ -8,7 +8,7 @@ import java.io.*;
 public class FileSystemManager {
 
     private static FileSystemManager instance;
-    private Stage primaryStage;
+    private final Stage primaryStage;
 
     private FileSystemManager(Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -34,7 +34,7 @@ public class FileSystemManager {
         strategy.save(image, filePath);
     }
 
-    public String readMagicNumber(String filePath) throws IOException {
+    private String readMagicNumber(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String magicNumber = reader.readLine();
 
@@ -48,18 +48,12 @@ public class FileSystemManager {
         }
     }
 
-    public FileType idenitfyFileType(ImageFile image){
-        if (image instanceof PBMImage) {
-            return FileType.PBM;
-        } else if (image instanceof  PGMImage) {
-            return FileType.PGM;
-        } else if (image instanceof PPMImage) {
-            return FileType.PPM;
-        } else {
-            throw new IllegalArgumentException("Unsupported image type: " + image.getClass().getName());
-        }
+    private FileType idenitfyFileType(ImageFile image){
+
+        return FileType.fromMagicNumber(image.getMagicNumber());
     }
 
+    @Deprecated
     public File showSaveDialog(FileType fileType) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Image");
@@ -79,6 +73,7 @@ public class FileSystemManager {
         return fileChooser.showSaveDialog(primaryStage);
     }
 
+    @Deprecated
     public File showOpenDialog(FileType fileType) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open Image");

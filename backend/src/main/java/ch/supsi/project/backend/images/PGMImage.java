@@ -4,8 +4,8 @@ package ch.supsi.project.backend.images;
 
 public class PGMImage extends ImageFile {
     private int[][] pixels;
-    public PGMImage(String fileName, int width, int height) {
-        super(fileName, width, height);
+    public PGMImage(String magicNumber, String fileName, int width, int height) {
+        super(magicNumber, fileName, width, height);
         pixels = new int[width][height];
     }
 

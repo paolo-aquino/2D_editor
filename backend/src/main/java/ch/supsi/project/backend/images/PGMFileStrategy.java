@@ -43,7 +43,7 @@ public class PGMFileStrategy implements FileOperationStrategy{
                 throw new IOException("Invalid PGM file");
             }
 
-            PGMImage pgmImage = new PGMImage(filePath, width, height);
+            PGMImage pgmImage = new PGMImage(magicNumber,filePath, width, height);
 
             for (int y = 0; y < height; y++) {
                 line = reader.readLine();
