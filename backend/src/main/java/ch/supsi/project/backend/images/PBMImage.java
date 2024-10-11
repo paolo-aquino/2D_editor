@@ -1,0 +1,25 @@
+package ch.supsi.project.backend.images;
+
+//Monochrome Image, black and white image. It stores data in binary form where each pixel is either black(o) or white(1).
+
+public class PBMImage extends ImageFile {
+    private boolean[][] pixels;
+    public PBMImage(String magicNumber, String fileName, int width, int height) {
+        super(magicNumber, fileName, width, height);
+        this.pixels = new boolean[width][height];
+    }
+
+
+    @Override
+    public void setPixel(int x, int y, int[] pixelValues) {
+        if (pixelValues.length != 1 || pixelValues[0] != 1 && pixelValues[0] != 0) {
+            throw new IllegalArgumentException("PBM only supports values 0 or 1");
+        }
+        pixels[x][y] = (pixelValues[0] == 1);
+    }
+
+    @Override
+    public int[] getPixel(int x, int y) {
+        return new int[]{pixels[x][y] ? 1 : 0};
+    }
+}

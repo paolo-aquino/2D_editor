@@ -1,0 +1,23 @@
+package ch.supsi.project.backend.images;
+
+//Grayscale image where each pixel can take a value between 0 and 255
+
+public class PGMImage extends ImageFile {
+    private int[][] pixels;
+    public PGMImage(String magicNumber, String fileName, int width, int height) {
+        super(magicNumber, fileName, width, height);
+        pixels = new int[width][height];
+    }
+
+    @Override
+    public void setPixel(int x, int y, int[] pixelValues) {
+        if (pixelValues.length != 1 || pixelValues[0] < 0 || pixelValues[0] > 255)
+            throw new IllegalArgumentException("PGM supports values between 0 and 255");
+        pixels[x][y] = pixelValues[0];
+    }
+
+    @Override
+    public int[] getPixel(int x, int y) {
+        return new int[]{pixels[x][y]};
+    }
+}
