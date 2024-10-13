@@ -28,7 +28,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
             String line;
             do {
                 line = reader.readLine().trim();
-            }while (line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             String[] dimensions = line.split("\\s+");
             int width = Integer.parseInt(dimensions[0]);
@@ -36,7 +36,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
 
             do {
                 line = reader.readLine().trim();
-            }while (line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             int maxColor = Integer.parseInt(line);
             if (maxColor != 255){
@@ -79,7 +79,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
                 StringBuilder line = new StringBuilder();
                 for (int x = 0; x < ppmImage.getWidth(); x++) {
                     int[] rgb = ppmImage.getPixel(x, y);
-                    line.append(rgb[0]).append(" ").append(rgb[1]).append(" ").append(rgb[2]);
+                    line.append(rgb[0]).append(" ").append(rgb[1]).append(" ").append(rgb[2]).append(" ");
                 }
                 writer.write(line.toString().trim() + "\n");
             }

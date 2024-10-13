@@ -27,7 +27,7 @@ public class PBMFileStrategy implements FileOperationStrategy{
             String line;
             do {
                 line = reader.readLine().trim();
-            }while (!line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             String[] dimensions = line.split("\\s+");
             int width = Integer.parseInt(dimensions[0]);
