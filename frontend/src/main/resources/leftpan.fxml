@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.image.Image?>
 
-<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="ch.supsi.project.frontend.dispatcher.ToolbarDispatcher">
+<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="ch.supsi.project.frontend.dispatcher.ToolbarDispatcher" stylesheets="@styles.css">
     <columnConstraints>
         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
     </columnConstraints>

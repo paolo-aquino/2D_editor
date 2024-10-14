@@ -1,0 +1,82 @@
+/* Styling for the root elements */
+.root {
+    -fx-background-color: #2d2d2d; /* Dark background */
+}
+
+/* Styling for the ToolBar */
+.tool-bar {
+    -fx-background-color: #3b3b3b; /* Slightly lighter than background */
+    -fx-border-color: #5a5a5a; /* Border color */
+    -fx-border-width: 1px;
+}
+
+/* Buttons within the ToolBar */
+.tool-bar .button {
+    -fx-background-color: transparent;
+    -fx-padding: 5px;
+    -fx-border-color: transparent;
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: #565656; /* Hover effect */
+}
+
+/* Text Field */
+.text-field {
+    -fx-background-color: #1e1e1e; /* Dark background */
+    -fx-text-fill: lightgray; /* Text color */
+    -fx-border-color: #5a5a5a; /* Border color */
+    -fx-padding: 5px;
+}
+
+.label {
+    -fx-background-color: #1e1e1e; /* Dark background */
+}
+
+/* ScrollPane styling */
+.scroll-pane {
+    -fx-background-color: #2d2d2d; /* Same as root background */
+    -fx-padding: 5px;
+}
+
+/* VBox and HBox styles */
+.vbox, .hbox {
+    -fx-background-color: #1e1e1e;
+    -fx-spacing: 10px; /* Spacing between elements */
+}
+
+/* Labels inside the VBox */
+.label {
+    -fx-text-fill: lightgray; /* Light text color */
+    -fx-font-size: 12px; /* Font size */
+}
+
+/* Toggle buttons */
+.toggle-button {
+    -fx-background-color: #3b3b3b;
+    -fx-text-fill: lightgray; /* Text color */
+}
+
+.toggle-button:pressed {
+    -fx-background-color: #5a5a5a;
+}
+
+
+
+/* General button styling */
+.button {
+    -fx-background-color: #3b3b3b;
+    -fx-text-fill: lightgray;
+    -fx-border-color: #5a5a5a;
+}
+
+.button:hover {
+    -fx-background-color: #565656;
+}
+
+/* Label at the bottom of the ScrollPane */
+.label.module-order {
+    -fx-text-fill: lightgray;
+    -fx-font-size: 10px;
+    -fx-padding: 10px;
+}
