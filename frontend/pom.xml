@@ -7,7 +7,7 @@
     <groupId>ch.supsi.project</groupId>
     <artifactId>frontend</artifactId>
     <version>1.0</version>
-    <name>project</name>
+    <name>frontend</name>
     <description>Paolo Aquino, Alex Petralli, Kevin Quarenghi</description>
 
     <properties>
@@ -70,6 +70,24 @@
             <artifactId>javafx-fxml</artifactId>
             <version>17.0.2</version>
             <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>20.0.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>20.0.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-base</artifactId>
+            <version>20.0.1</version>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine -->

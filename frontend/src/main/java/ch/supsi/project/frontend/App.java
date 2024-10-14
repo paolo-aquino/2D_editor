@@ -1,7 +1,7 @@
 package ch.supsi.project.frontend;
 
-public class Main {
+public class App {
     public static void main(String[] args) {
-
+        AppFx.main(args);
     }
 }
