@@ -4,7 +4,7 @@ public abstract class ImageFile {
     //region Fields
 
     //region Private
-    private String magicNumber;
+    private final ImageType imageType;
     private String fileName;
     private int width;
     private int height;
@@ -12,8 +12,8 @@ public abstract class ImageFile {
     //endregion
 
     //region Constructors
-    public ImageFile(String magicNumber, String fileName, int width, int height) {
-        this.magicNumber = magicNumber;
+    public ImageFile(ImageType imageType, String fileName, int width, int height) {
+        this.imageType = imageType;
         this.fileName = fileName;
         this.width = width;
         this.height = height;
@@ -24,8 +24,8 @@ public abstract class ImageFile {
 
     //region Public
 
-    public String getMagicNumber() {
-        return magicNumber;
+    public ImageType getImageType() {
+        return imageType;
     }
 
     public String getFileName() {
@@ -38,10 +38,6 @@ public abstract class ImageFile {
 
     public int getHeight() {
         return height;
-    }
-
-    public void setMagicNumber(String magicNumber) {
-        this.magicNumber = magicNumber;
     }
 
     public void setFileName(String fileName) {

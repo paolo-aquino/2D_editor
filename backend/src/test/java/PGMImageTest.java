@@ -1,3 +1,4 @@
+import ch.supsi.project.backend.images.ImageType;
 import ch.supsi.project.backend.images.PGMImage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -5,7 +6,7 @@ import org.junit.jupiter.api.Test;
 public class PGMImageTest {
     @Test
     void testGetAndSetPixels(){
-        PGMImage pgmImage = new PGMImage("P2", "test.pgm", 3,3);
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 3,3);
 
         pgmImage.setPixel(0,0, new int[]{100});
         Assertions.assertEquals(100, pgmImage.getPixel(0,0)[0]);

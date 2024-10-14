@@ -21,7 +21,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String magicNumber = reader.readLine();
-            if (!magicNumber.equals(FileType.PPM.getMagicNumber())) {
+            if (!magicNumber.equals(ImageType.PPM.getMagicNumber())) {
                 throw new IOException(String.format("Invalid PPM file format"));
             }
 
@@ -43,7 +43,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
                 throw new IOException("Invalid max color format");
             }
 
-            PPMImage ppmImage = new PPMImage(magicNumber, filePath, width, height);
+            PPMImage ppmImage = new PPMImage(ImageType.fromMagicNumber(magicNumber), filePath, width, height);
 
             for (int y = 0; y < height; y++) {
                 line = reader.readLine();
@@ -71,7 +71,7 @@ public class PPMFileStrategy implements FileOperationStrategy{
 
         PPMImage ppmImage = (PPMImage) image;
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            writer.write(FileType.PPM.getMagicNumber() + "\n");
+            writer.write(ImageType.PPM.getMagicNumber() + "\n");
             writer.write(ppmImage.getWidth() + " " + ppmImage.getHeight() + "\n");
             writer.write(MAX_VALUE + "\n");
 

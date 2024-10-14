@@ -22,35 +22,11 @@ public class FileSystemManager {
     }
 
     public ImageFile loadImage(String filePath) throws IOException {
-        String magicNumber = readMagicNumber(filePath);
-        FileType fileType = FileType.fromMagicNumber(magicNumber);
-        FileOperationStrategy strategy = fileType.getStrategy();
-        return strategy.load(filePath);
+        return FileType.loadImage(filePath);
     }
 
     public void saveImage(ImageFile image, String filePath) throws IOException {
-        FileType fileType = idenitfyFileType(image);
-        FileOperationStrategy strategy = fileType.getStrategy();
-        strategy.save(image, filePath);
-    }
-
-    private String readMagicNumber(String filePath) throws IOException {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String magicNumber = reader.readLine();
-
-            if (magicNumber == null) {
-                throw new IOException("Empty file");
-            }
-
-            return magicNumber.trim();
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private FileType idenitfyFileType(ImageFile image){
-
-        return FileType.fromMagicNumber(image.getMagicNumber());
+        FileType.saveImage(image, filePath);
     }
 
     @Deprecated

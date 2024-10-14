@@ -1,3 +1,4 @@
+import ch.supsi.project.backend.images.ImageType;
 import ch.supsi.project.backend.images.PBMImage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -7,7 +8,7 @@ public class PBMImageTest {
 
     @Test
     void testGetAndSetPixels(){
-        PBMImage pbmImage = new PBMImage("P1", "test.pbm", 3, 3);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 3, 3);
 
         pbmImage.setPixel(1, 1, new int[]{0});
         Assertions.assertEquals(0, pbmImage.getPixel(1, 1)[0]);
