@@ -4,8 +4,8 @@ package ch.supsi.project.backend.images;
 
 public class PBMImage extends ImageFile {
     private boolean[][] pixels;
-    public PBMImage(String magicNumber, String fileName, int width, int height) {
-        super(magicNumber, fileName, width, height);
+    public PBMImage(ImageType imageType, String fileName, int width, int height) {
+        super(imageType, fileName, width, height);
         this.pixels = new boolean[width][height];
     }
 

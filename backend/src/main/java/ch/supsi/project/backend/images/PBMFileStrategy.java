@@ -20,20 +20,20 @@ public class PBMFileStrategy implements FileOperationStrategy{
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String magicNumber = reader.readLine().trim();
-            if (!magicNumber.equals(FileType.PBM.getMagicNumber())) {
+            if (!magicNumber.equals(ImageType.PBM.getMagicNumber())) {
                 throw new IOException("Invalid PBM file");
             }
 
             String line;
             do {
                 line = reader.readLine().trim();
-            }while (!line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             String[] dimensions = line.split("\\s+");
             int width = Integer.parseInt(dimensions[0]);
             int height = Integer.parseInt(dimensions[1]);
 
-            PBMImage pbmImage = new PBMImage(magicNumber,filePath, width, height);
+            PBMImage pbmImage = new PBMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height);
 
             for (int y=0; y<height; y++) {
                 line = reader.readLine();
@@ -58,7 +58,7 @@ public class PBMFileStrategy implements FileOperationStrategy{
 
         PBMImage pbmImage = (PBMImage) image;
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            writer.write(FileType.PBM.getMagicNumber() + "\n");
+            writer.write(ImageType.PBM.getMagicNumber() + "\n");
             writer.write(pbmImage.getWidth() + " " + pbmImage.getHeight() + "\n");
 
             for (int y=0; y<pbmImage.getHeight(); y++) {

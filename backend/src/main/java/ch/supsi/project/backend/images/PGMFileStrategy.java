@@ -21,14 +21,14 @@ public class PGMFileStrategy implements FileOperationStrategy{
     public ImageFile load(String filePath) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String magicNumber = reader.readLine();
-            if (!magicNumber.equals(FileType.PGM.getMagicNumber())) {
+            if (!magicNumber.equals(ImageType.PGM.getMagicNumber())) {
                 throw new IOException("Invalid PGM file");
             }
 
             String line;
             do {
                 line = reader.readLine().trim();
-            }while (line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             String[] dimensions = line.split("\\s+");
             int width = Integer.parseInt(dimensions[0]);
@@ -36,14 +36,14 @@ public class PGMFileStrategy implements FileOperationStrategy{
 
             do {
                 line = reader.readLine().trim();
-            }while (line.startsWith("#"));
+            }while (line.startsWith("#") || line.isEmpty());
 
             int maxGray = Integer.parseInt(line);
             if (maxGray > 255) {
                 throw new IOException("Invalid PGM file");
             }
 
-            PGMImage pgmImage = new PGMImage(magicNumber,filePath, width, height);
+            PGMImage pgmImage = new PGMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height);
 
             for (int y = 0; y < height; y++) {
                 line = reader.readLine();
@@ -67,7 +67,7 @@ public class PGMFileStrategy implements FileOperationStrategy{
 
         PGMImage pgmImage = (PGMImage) image;
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            writer.write(FileType.PGM.getMagicNumber() + "\n");
+            writer.write(ImageType.PGM.getMagicNumber() + "\n");
             writer.write(pgmImage.getWidth() + " " + pgmImage.getHeight() + "\n");
             writer.write(MAX_VALUE + "\n");
 
