@@ -20,4 +20,9 @@ public class PGMImage extends ImageFile {
     public int[] getPixel(int x, int y) {
         return new int[]{pixels[x][y]};
     }
+    @Override
+    public void resize(int newWidth, int newHeight) {
+        this.setWidth(newWidth); this.setHeight(newHeight);
+        this.pixels=new int[newWidth][newHeight];
+    }
 }

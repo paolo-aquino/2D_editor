@@ -27,4 +27,9 @@ public class PPMImage extends ImageFile{
     public int[] getPixel(int x, int y) {
         return new int[]{pixels[x][y][0], pixels[x][y][1], pixels[x][y][2]}; // --> Returning RGB values in order [Red, Green, Blue]
     }
+    @Override
+    public void resize(int newWidth, int newHeight) {
+        this.setWidth(newWidth); this.setHeight(newHeight);
+        this.pixels=new int[newWidth][newHeight][3];
+    }
 }

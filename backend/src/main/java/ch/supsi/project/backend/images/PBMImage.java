@@ -22,4 +22,10 @@ public class PBMImage extends ImageFile {
     public int[] getPixel(int x, int y) {
         return new int[]{pixels[x][y] ? 1 : 0};
     }
+
+    @Override
+    public void resize(int newWidth, int newHeight) {
+        this.setWidth(newWidth); this.setHeight(newHeight);
+        this.pixels=new boolean[newWidth][newHeight];
+    }
 }
