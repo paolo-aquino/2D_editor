@@ -1,4 +1,6 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.persistance;
+
+import ch.supsi.project.backend.images.type.ImageFile;
 
 import java.io.IOException;
 

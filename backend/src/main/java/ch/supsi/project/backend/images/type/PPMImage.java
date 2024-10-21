@@ -1,4 +1,4 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.type;
 
 // Color image where each pixel contains red, green adn blue values, each color component is an integer between 0 and 255
 

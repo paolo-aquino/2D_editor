@@ -1,6 +1,5 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.type;
 
-import java.awt.*;
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;

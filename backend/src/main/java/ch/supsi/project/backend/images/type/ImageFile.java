@@ -1,4 +1,4 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.type;
 
 public abstract class ImageFile {
     //region Fields

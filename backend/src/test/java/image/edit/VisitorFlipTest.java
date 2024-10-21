@@ -1,9 +1,9 @@
 package image.edit;
 
-import ch.supsi.project.backend.images.ImageType;
-import ch.supsi.project.backend.images.PBMImage;
-import ch.supsi.project.backend.images.PGMImage;
-import ch.supsi.project.backend.images.PPMImage;
+import ch.supsi.project.backend.images.type.ImageType;
+import ch.supsi.project.backend.images.type.PBMImage;
+import ch.supsi.project.backend.images.type.PGMImage;
+import ch.supsi.project.backend.images.type.PPMImage;
 import ch.supsi.project.backend.images.edit.VisitorFlip;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
