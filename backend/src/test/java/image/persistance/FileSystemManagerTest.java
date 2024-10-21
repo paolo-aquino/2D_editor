@@ -1,7 +1,11 @@
-import ch.supsi.project.backend.images.*;
-import javafx.stage.Stage;
+package image.persistance;
+
+import ch.supsi.project.backend.images.persistance.FileSystemManager;
+import ch.supsi.project.backend.images.type.ImageFile;
+import ch.supsi.project.backend.images.type.PBMImage;
+import ch.supsi.project.backend.images.type.PGMImage;
+import ch.supsi.project.backend.images.type.PPMImage;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +16,7 @@ public class FileSystemManagerTest {
 
     @BeforeEach
     void setUp() {
-        manager = FileSystemManager.getInstance(null);
+        manager = FileSystemManager.getInstance();
     }
 
     @Test

@@ -1,4 +1,8 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.persistance;
+
+import ch.supsi.project.backend.images.type.ImageFile;
+import ch.supsi.project.backend.images.type.ImageType;
+import ch.supsi.project.backend.images.type.PBMImage;
 
 import java.io.*;
 

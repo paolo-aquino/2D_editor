@@ -1,8 +1,9 @@
-import ch.supsi.project.backend.images.ImageType;
-import ch.supsi.project.backend.images.PBMImage;
+package image.type;
+
+import ch.supsi.project.backend.images.type.ImageType;
+import ch.supsi.project.backend.images.type.PBMImage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions.*;
 
 public class PBMImageTest {
 

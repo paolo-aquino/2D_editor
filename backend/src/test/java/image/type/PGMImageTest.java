@@ -1,5 +1,7 @@
-import ch.supsi.project.backend.images.ImageType;
-import ch.supsi.project.backend.images.PGMImage;
+package image.type;
+
+import ch.supsi.project.backend.images.type.ImageType;
+import ch.supsi.project.backend.images.type.PGMImage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

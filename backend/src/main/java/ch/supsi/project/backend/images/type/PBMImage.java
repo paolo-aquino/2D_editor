@@ -1,4 +1,4 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.type;
 
 //Monochrome Image, black and white image. It stores data in binary form where each pixel is either black(o) or white(1).
 

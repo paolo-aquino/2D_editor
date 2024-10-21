@@ -1,10 +1,12 @@
-package ch.supsi.project.backend.images;
+package ch.supsi.project.backend.images.type;
 //It exists a convention in file formats to identify the type of file and ensure that the data being read follows the correct format, it is the first few characters or bytes in the file.
 //MagicNumber for PBM --> P1(ASCII) or P4(binary format)
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
+import ch.supsi.project.backend.images.persistance.FileOperationStrategy;
+import ch.supsi.project.backend.images.persistance.PBMFileStrategy;
+import ch.supsi.project.backend.images.persistance.PGMFileStrategy;
+import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
+
 import java.io.IOException;
 
 public enum FileType {

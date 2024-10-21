@@ -1,7 +1,7 @@
 package ch.supsi.project.backend.images.edit;
 
 
-import ch.supsi.project.backend.images.ImageFile;
+import ch.supsi.project.backend.images.type.ImageFile;
 
 public class ControllerEditOperation {
 

@@ -1,9 +1,9 @@
 package ch.supsi.project.backend.images.edit;
 
-import ch.supsi.project.backend.images.ImageFile;
-import ch.supsi.project.backend.images.PBMImage;
-import ch.supsi.project.backend.images.PGMImage;
-import ch.supsi.project.backend.images.PPMImage;
+import ch.supsi.project.backend.images.type.ImageFile;
+import ch.supsi.project.backend.images.type.PBMImage;
+import ch.supsi.project.backend.images.type.PGMImage;
+import ch.supsi.project.backend.images.type.PPMImage;
 
 public class VisitorRotate implements Visitor{
     private static VisitorRotate instance;
