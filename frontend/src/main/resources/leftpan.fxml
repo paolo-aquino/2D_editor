@@ -21,7 +21,7 @@
         <Button mnemonicParsing="false">
             <graphic>
                 <ImageView fitHeight="10.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
-                    <Image url="@/onoff.png"/>
+                    <Image url="@/assets/onoff.png"/>
                 </ImageView>
             </graphic>
         </Button>
