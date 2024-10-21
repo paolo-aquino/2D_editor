@@ -2,6 +2,7 @@ package ch.supsi.project.backend.images.persistance;
 
 import ch.supsi.project.backend.images.type.ImageFile;
 import ch.supsi.project.backend.images.type.ImageType;
+import ch.supsi.project.backend.images.type.PGMImage;
 import ch.supsi.project.backend.images.type.PPMImage;
 
 import java.io.*;
@@ -10,6 +11,10 @@ public class PPMFileStrategy implements FileOperationStrategy{
     private final static int MAX_VALUE = 255;
 
     private static PPMFileStrategy instance;
+
+    private final static float REDVALUE = 0.299f;
+    private final static float GREENVALUE = 0.587f;
+    private final static float BLUEVALUE = 0.114f;
 
     private PPMFileStrategy() {
     }
@@ -88,5 +93,26 @@ public class PPMFileStrategy implements FileOperationStrategy{
                 writer.write(line.toString().trim() + "\n");
             }
         }
+    }
+
+    @Override
+    public ImageFile convert(ImageFile image) {
+        if (!(image instanceof PPMImage)) {
+            throw new IllegalArgumentException("File invalid for PPM");
+        }
+
+        PPMImage ppmImage = (PPMImage) image;
+        int width = ppmImage.getWidth();
+        int height = ppmImage.getHeight();
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, ppmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int[] rgb = ppmImage.getPixel(x, y);
+                int greyScale = (int) (REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2]);
+                pgmImage.setPixel(x, y, new int[]{greyScale});
+            }
+        }
+        return pgmImage;
     }
 }

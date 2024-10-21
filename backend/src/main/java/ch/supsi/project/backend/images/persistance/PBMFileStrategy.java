@@ -74,4 +74,9 @@ public class PBMFileStrategy implements FileOperationStrategy{
             }
         }
     }
+
+    @Override
+    public ImageFile convert(ImageFile image) {
+        throw new UnsupportedOperationException("PBM cannot be converted further");
+    }
 }

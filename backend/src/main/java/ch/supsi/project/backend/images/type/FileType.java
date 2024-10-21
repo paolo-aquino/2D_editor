@@ -40,6 +40,12 @@ public enum FileType {
          imageStrategy.save(imageFile, filePath);
     }
 
+    public static ImageFile convert(ImageFile imageFile) {
+         FileOperationStrategy imageStrategy = fromImageType(imageFile.getImageType()).getStrategy();
+         return imageStrategy.convert(imageFile);
+    }
+
+
     private static FileType fromImageType(ImageType imageType) {
         for (FileType fileType : FileType.values()) {
             if (fileType.getImageType().equals(imageType)) {
