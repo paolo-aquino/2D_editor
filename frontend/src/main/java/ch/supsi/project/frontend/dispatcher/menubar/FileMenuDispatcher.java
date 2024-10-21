@@ -5,6 +5,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.MenuItem;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -60,7 +63,35 @@ public class FileMenuDispatcher implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
+//        fileNew.textProperty().set("new");
+//        fileOpen.textProperty().set("open");
+//        fileSave.textProperty().set("save");
+//        fileSaveAs.textProperty().set("saveAs");
+//        fileQuit.textProperty().set("quit");
+//
+//        // CTRL + N on Windows, CMD + N on macOS
+//        fileNew.setAccelerator(new KeyCodeCombination(
+//                KeyCode.N,
+//                KeyCombination.SHORTCUT_DOWN
+//        ));
+//
+//        fileNew.setAccelerator(new KeyCodeCombination(
+//                KeyCode.O,
+//                KeyCombination.SHORTCUT_DOWN
+//        ));
+//
+//        // CTRL + S on Windows, CMD + S on macOS
+//        fileSave.setAccelerator(new KeyCodeCombination(
+//                KeyCode.S,
+//                KeyCombination.SHORTCUT_DOWN
+//        ));
+//
+//        // CTRL + SHIFT + S on Windows, CMD + SHIFT + S on macOS
+//        fileSaveAs.setAccelerator(new KeyCodeCombination(
+//                KeyCode.S,
+//                KeyCombination.SHORTCUT_DOWN,
+//                KeyCombination.SHIFT_DOWN
+//        ));
     }
 
 

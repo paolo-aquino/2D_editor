@@ -6,8 +6,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -22,7 +20,6 @@ public class AppFx extends Application {
         MenuBar menuBar = MenuBarInit();
         FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/leftpan.fxml")));
         GridPane leftPane = loader.load();
-
 
         BorderPane borderPane = new BorderPane();
         borderPane.setTop(menuBar);
@@ -77,7 +74,7 @@ public class AppFx extends Application {
             return menu;
         }
 
-        return new Menu(menuTitle);
+        return new Menu();
     }
 
     public static void main(String[] args) {
