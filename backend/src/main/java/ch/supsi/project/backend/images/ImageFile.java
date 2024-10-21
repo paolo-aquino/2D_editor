@@ -55,6 +55,7 @@ public abstract class ImageFile {
     //Methods for pixel manipulation
     public abstract void setPixel(int x, int y, int[] pixelValues);
     public abstract int[] getPixel(int x, int y);
+    public abstract void resize(int newWidth, int newHeight);
 
     //endregion
     //endregion
