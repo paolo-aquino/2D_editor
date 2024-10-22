@@ -1,20 +1,13 @@
 package ch.supsi.project.backend.images.persistance;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.backend.images.type.ImageType;
-import ch.supsi.project.backend.images.type.PGMImage;
-import ch.supsi.project.backend.images.type.PPMImage;
+import ch.supsi.project.backend.images.type.*;
 
 import java.io.*;
 
-public class PPMFileStrategy implements FileOperationStrategy{
+public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImage>{
     private final static int MAX_VALUE = 255;
 
     private static PPMFileStrategy instance;
-
-    private final static float REDVALUE = 0.299f;
-    private final static float GREENVALUE = 0.587f;
-    private final static float BLUEVALUE = 0.114f;
 
     private PPMFileStrategy() {
     }
@@ -96,23 +89,43 @@ public class PPMFileStrategy implements FileOperationStrategy{
     }
 
     @Override
-    public ImageFile convert(ImageFile image) {
-        if (!(image instanceof PPMImage)) {
-            throw new IllegalArgumentException("File invalid for PPM");
-        }
+    public void convertAndSave(ImageFile image, String filePath) throws IOException {
 
-        PPMImage ppmImage = (PPMImage) image;
-        int width = ppmImage.getWidth();
-        int height = ppmImage.getHeight();
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, ppmImage.getFileName(), width, height);
+    }
+
+    @Override
+    public PPMImage convert(PPMImage ppmImage) {
+        return ppmImage;
+    }
+
+    @Override
+    public PPMImage convert(PGMImage pgmImage) {
+        int width = pgmImage.getWidth();
+        int height = pgmImage.getHeight();
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pgmImage.getFileName(), width, height);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                int[] rgb = ppmImage.getPixel(x, y);
-                int greyScale = (int) (REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2]);
-                pgmImage.setPixel(x, y, new int[]{greyScale});
+                int grayScale = pgmImage.getPixel(x,y)[0];
+                ppmImage.setPixel(x, y, new int[]{grayScale, grayScale, grayScale});
             }
         }
-        return pgmImage;
+        return ppmImage;
+    }
+
+    @Override
+    public PPMImage convert(PBMImage pbmImage) {
+        int width = pbmImage.getWidth();
+        int height = pbmImage.getHeight();
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pbmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int binaryValue = pbmImage.getPixel(x,y)[0];
+                int rgbValue = binaryValue == 1 ? MAX_VALUE : 0;
+                ppmImage.setPixel(x, y, new int[]{rgbValue, rgbValue, rgbValue});
+            }
+        }
+        return ppmImage;
     }
 }

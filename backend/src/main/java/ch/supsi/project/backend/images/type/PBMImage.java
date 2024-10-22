@@ -2,6 +2,8 @@ package ch.supsi.project.backend.images.type;
 
 //Monochrome Image, black and white image. It stores data in binary form where each pixel is either black(o) or white(1).
 
+import ch.supsi.project.backend.images.persistance.Converter;
+
 public class PBMImage extends ImageFile {
     private boolean[][] pixels;
     public PBMImage(ImageType imageType, String fileName, int width, int height) {
@@ -27,5 +29,10 @@ public class PBMImage extends ImageFile {
     public void resize(int newWidth, int newHeight) {
         this.setWidth(newWidth); this.setHeight(newHeight);
         this.pixels=new boolean[newWidth][newHeight];
+    }
+
+    @Override
+    public <T extends ImageFile> T accept(Converter<T> converter) {
+        return converter.convert(this);
     }
 }

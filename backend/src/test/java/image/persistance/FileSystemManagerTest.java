@@ -1,10 +1,11 @@
 package image.persistance;
 
 import ch.supsi.project.backend.images.persistance.FileSystemManager;
-import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.backend.images.type.PBMImage;
-import ch.supsi.project.backend.images.type.PGMImage;
-import ch.supsi.project.backend.images.type.PPMImage;
+import ch.supsi.project.backend.images.persistance.PBMFileStrategy;
+import ch.supsi.project.backend.images.persistance.PGMFileStrategy;
+import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
+import ch.supsi.project.backend.images.type.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,7 @@ import java.io.*;
 
 public class FileSystemManagerTest {
     private FileSystemManager manager;
+
 
     @BeforeEach
     void setUp() {
@@ -112,66 +114,6 @@ public class FileSystemManagerTest {
             assertEquals("255", reader.readLine().trim());
             assertEquals("255 0 0 0 255 0", reader.readLine().trim());
             assertEquals("0 0 255 255 255 255", reader.readLine().trim());
-        }
-    }
-
-    @Test
-    void testConvertPPMToPGM() throws IOException {
-        File tempFile = File.createTempFile("test", ".ppm");
-        tempFile.deleteOnExit();
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            writer.write("P3\n");
-            writer.write("2 2\n");
-            writer.write("255\n");
-            writer.write("255 0 0 0 255 0\n");
-            writer.write("0 0 255 255 255 255\n");
-        }
-
-        ImageFile ppmImage = manager.loadImage(tempFile.getAbsolutePath());
-        assertTrue(ppmImage instanceof PPMImage);
-
-        File convertedFile = File.createTempFile("converted", ".pgm");
-        convertedFile.deleteOnExit();
-        ImageFile convertedImage = manager.convertImage(ppmImage);
-
-        manager.saveImage(convertedImage, convertedFile.getAbsolutePath());
-        try (BufferedReader reader = new BufferedReader(new FileReader(convertedFile))) {
-            assertEquals("P2", reader.readLine().trim());
-            assertEquals("2 2", reader.readLine().trim());
-            assertEquals("255", reader.readLine().trim());
-            assertEquals("76 149", reader.readLine().trim());
-            assertEquals("29 255", reader.readLine().trim());
-        }
-    }
-
-    @Test
-    void testConvertPGMToPBM() throws IOException {
-        File tempFile = File.createTempFile("test", ".pgm");
-        tempFile.deleteOnExit();
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            writer.write("P2\n");
-            writer.write("2 2\n");
-            writer.write("255\n");
-            writer.write("100 150\n");
-            writer.write("200 50\n");
-        }
-
-        ImageFile pgmImage = manager.loadImage(tempFile.getAbsolutePath());
-        assertTrue(pgmImage instanceof PGMImage);
-
-        File convertedFile = File.createTempFile("converted", ".pbm");
-        convertedFile.deleteOnExit();
-        ImageFile convertedImage = manager.convertImage(pgmImage);
-
-        manager.saveImage(convertedImage, convertedFile.getAbsolutePath());
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(convertedFile))) {
-            assertEquals("P1", reader.readLine().trim());
-            assertEquals("2 2", reader.readLine().trim());
-            assertEquals("0 1", reader.readLine().trim());
-            assertEquals("1 0", reader.readLine().trim());
         }
     }
 }

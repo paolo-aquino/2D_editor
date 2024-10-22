@@ -1,5 +1,7 @@
 package ch.supsi.project.backend.images.type;
 
+import ch.supsi.project.backend.images.persistance.Converter;
+
 public abstract class ImageFile {
     //region Fields
 
@@ -56,6 +58,8 @@ public abstract class ImageFile {
     public abstract void setPixel(int x, int y, int[] pixelValues);
     public abstract int[] getPixel(int x, int y);
     public abstract void resize(int newWidth, int newHeight);
+
+    public abstract <T extends ImageFile> T accept(Converter<T> converter);
 
     //endregion
     //endregion

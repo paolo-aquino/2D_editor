@@ -10,16 +10,18 @@ import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
 import java.io.IOException;
 
 public enum FileType {
-    PBM(ImageType.PBM, PBMFileStrategy.getInstance()),
-    PGM(ImageType.PGM, PGMFileStrategy.getInstance()),
-    PPM(ImageType.PPM, PPMFileStrategy.getInstance());
+    PBM(ImageType.PBM, PBMFileStrategy.getInstance(), ".pbm"),
+    PGM(ImageType.PGM, PGMFileStrategy.getInstance(), ".pgm"),
+    PPM(ImageType.PPM, PPMFileStrategy.getInstance(), ".ppm");
 
     private final ImageType imageType;
     private final FileOperationStrategy strategy;
+    private final String extension;
 
-     FileType(ImageType imageType, FileOperationStrategy strategy) {
+     FileType(ImageType imageType, FileOperationStrategy strategy, String extension) {
         this.imageType = imageType;
         this.strategy = strategy;
+        this.extension = extension;
     }
 
     private ImageType getImageType() {
@@ -28,6 +30,10 @@ public enum FileType {
 
     private FileOperationStrategy getStrategy() {
         return strategy;
+    }
+
+    private String getExtension() {
+         return extension;
     }
 
     public static ImageFile loadImage(String filePath) throws IOException {
@@ -40,11 +46,19 @@ public enum FileType {
          imageStrategy.save(imageFile, filePath);
     }
 
-    public static ImageFile convert(ImageFile imageFile) {
+    public static void saveAs(ImageFile imageFile, String filePath) throws IOException {
          FileOperationStrategy imageStrategy = fromImageType(imageFile.getImageType()).getStrategy();
-         return imageStrategy.convert(imageFile);
+         imageStrategy.save(imageFile, filePath);
     }
 
+    private static FileType getFromFilePath(String filePath) {
+         for (FileType fileType : FileType.values()) {
+             if (filePath.endsWith(fileType.getExtension())) {
+                 return fileType;
+             }
+         }
+         throw new IllegalArgumentException("Unsupported file type: " + filePath);
+    }
 
     private static FileType fromImageType(ImageType imageType) {
         for (FileType fileType : FileType.values()) {
