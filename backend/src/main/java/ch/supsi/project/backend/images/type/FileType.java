@@ -47,8 +47,8 @@ public enum FileType {
     }
 
     public static void saveAs(ImageFile imageFile, String filePath) throws IOException {
-         FileOperationStrategy imageStrategy = fromImageType(imageFile.getImageType()).getStrategy();
-         imageStrategy.save(imageFile, filePath);
+         FileOperationStrategy imageStrategy = getFromFilePath(filePath).getStrategy();
+         imageStrategy.convertAndSave(imageFile, filePath);
     }
 
     private static FileType getFromFilePath(String filePath) {
