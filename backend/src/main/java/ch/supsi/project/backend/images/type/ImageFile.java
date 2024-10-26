@@ -1,6 +1,8 @@
 package ch.supsi.project.backend.images.type;
 
-public abstract class ImageFile {
+import ch.supsi.project.backend.images.memento.MementoImageFile;
+
+public abstract class ImageFile implements MementoImageFile {
     //region Fields
 
     //region Private
@@ -56,6 +58,19 @@ public abstract class ImageFile {
     public abstract void setPixel(int x, int y, int[] pixelValues);
     public abstract int[] getPixel(int x, int y);
     public abstract void resize(int newWidth, int newHeight);
+
+    public void restore(ImageFile memento){
+        this.setWidth(memento.getWidth());
+        this.setHeight(memento.getHeight());
+        this.resize(memento.getWidth(),memento.getHeight());
+
+        for(int y=0; y<this.getHeight(); ++y){
+            for(int x=0; x<this.getWidth(); ++x){
+                this.setPixel(x,y,memento.getPixel(x,y));
+            }
+        }
+    }
+    public abstract ImageFile save();
 
     //endregion
     //endregion

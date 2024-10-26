@@ -32,4 +32,10 @@ public class PPMImage extends ImageFile{
         this.setWidth(newWidth); this.setHeight(newHeight);
         this.pixels=new int[newWidth][newHeight][3];
     }
+    @Override
+    public ImageFile save() {
+        PPMImage memento = new PPMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        memento.restore(this);
+        return memento;
+    }
 }

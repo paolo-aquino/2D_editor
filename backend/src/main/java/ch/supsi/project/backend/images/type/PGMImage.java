@@ -25,4 +25,12 @@ public class PGMImage extends ImageFile {
         this.setWidth(newWidth); this.setHeight(newHeight);
         this.pixels=new int[newWidth][newHeight];
     }
+
+    @Override
+    public ImageFile save() {
+        PGMImage memento = new PGMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        memento.restore(this);
+        return memento;
+    }
+
 }
