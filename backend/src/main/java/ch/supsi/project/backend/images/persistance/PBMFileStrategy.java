@@ -74,9 +74,8 @@ public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImag
     }
 
     @Override
-    public void convertAndSave(ImageFile image, String filePath) throws IOException {
-        PBMImage pbmImage = image.accept(this);
-        save(pbmImage, filePath);
+    public ImageFile convert(ImageFile image, String filePath) throws IOException {
+        return image.accept(this);
     }
 
     @Override

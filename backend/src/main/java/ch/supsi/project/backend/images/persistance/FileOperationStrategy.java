@@ -12,5 +12,5 @@ public interface FileOperationStrategy {
     final static int THRESHOLD = 128;
     ImageFile load(String filePath) throws IOException;
     void save(ImageFile image, String filePath) throws IOException;
-    void convertAndSave(ImageFile image, String filePath) throws IOException;
+    ImageFile convert(ImageFile image, String filePath) throws IOException;
 }

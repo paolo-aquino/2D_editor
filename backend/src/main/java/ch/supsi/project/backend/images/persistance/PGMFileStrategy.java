@@ -84,9 +84,8 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
     }
 
     @Override
-    public void convertAndSave(ImageFile image, String filePath) throws IOException {
-        PGMImage pgmImage = image.accept(this);
-        save(pgmImage, filePath);
+    public ImageFile convert(ImageFile image, String filePath) throws IOException {
+        return image.accept(this);
     }
 
     @Override

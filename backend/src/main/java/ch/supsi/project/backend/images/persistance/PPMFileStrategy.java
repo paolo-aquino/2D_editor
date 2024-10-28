@@ -89,8 +89,8 @@ public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImag
     }
 
     @Override
-    public void convertAndSave(ImageFile image, String filePath) throws IOException {
-
+    public ImageFile convert(ImageFile image, String filePath) throws IOException {
+        return image.accept(this);
     }
 
     @Override

@@ -24,11 +24,11 @@ public enum FileType {
         this.extension = extension;
     }
 
-    private ImageType getImageType() {
+    public ImageType getImageType() {
         return imageType;
     }
 
-    private FileOperationStrategy getStrategy() {
+    public FileOperationStrategy getStrategy() {
         return strategy;
     }
 
@@ -36,22 +36,7 @@ public enum FileType {
          return extension;
     }
 
-    public static ImageFile loadImage(String filePath) throws IOException {
-         FileOperationStrategy imageStrategy = fromImageType(ImageType.readMagicNumber(filePath)).getStrategy();
-         return imageStrategy.load(filePath);
-    }
-
-    public static void saveImage(ImageFile imageFile, String filePath) throws IOException {
-         FileOperationStrategy imageStrategy = fromImageType(imageFile.getImageType()).getStrategy();
-         imageStrategy.save(imageFile, filePath);
-    }
-
-    public static void saveAs(ImageFile imageFile, String filePath) throws IOException {
-         FileOperationStrategy imageStrategy = getFromFilePath(filePath).getStrategy();
-         imageStrategy.convertAndSave(imageFile, filePath);
-    }
-
-    private static FileType getFromFilePath(String filePath) {
+    public static FileType getFromFilePath(String filePath) {
          for (FileType fileType : FileType.values()) {
              if (filePath.endsWith(fileType.getExtension())) {
                  return fileType;
@@ -60,7 +45,7 @@ public enum FileType {
          throw new IllegalArgumentException("Unsupported file type: " + filePath);
     }
 
-    private static FileType fromImageType(ImageType imageType) {
+    public static FileType fromImageType(ImageType imageType) {
         for (FileType fileType : FileType.values()) {
             if (fileType.getImageType().equals(imageType)) {
                 return fileType;
