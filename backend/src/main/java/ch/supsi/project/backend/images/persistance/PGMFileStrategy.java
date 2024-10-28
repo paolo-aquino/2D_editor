@@ -1,12 +1,10 @@
 package ch.supsi.project.backend.images.persistance;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.backend.images.type.ImageType;
-import ch.supsi.project.backend.images.type.PGMImage;
+import ch.supsi.project.backend.images.type.*;
 
 import java.io.*;
 
-public class PGMFileStrategy implements FileOperationStrategy{
+public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImage>{
     private final static int MAX_VALUE = 255;
 
     private static PGMFileStrategy instance;
@@ -83,5 +81,48 @@ public class PGMFileStrategy implements FileOperationStrategy{
                 writer.write(line.toString().trim() + "\n");
             }
         }
+    }
+
+    @Override
+    public void convertAndSave(ImageFile image, String filePath) throws IOException {
+        PGMImage pgmImage = image.accept(this);
+        save(pgmImage, filePath);
+    }
+
+    @Override
+    public PGMImage convert(PPMImage ppmImage) {
+        int width = ppmImage.getWidth();
+        int height = ppmImage.getHeight();
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, ppmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int[] rgb = ppmImage.getPixel(x, y);
+                int grayScale = (int) (REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2]);
+                pgmImage.setPixel(x, y, new int[]{grayScale});
+            }
+        }
+        return pgmImage;
+    }
+
+    @Override
+    public PGMImage convert(PGMImage pgmImage) {
+        return pgmImage;
+    }
+
+    @Override
+    public PGMImage convert(PBMImage pbmImage) {
+        int width = pbmImage.getWidth();
+        int height = pbmImage.getHeight();
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, pbmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int binaryValue = pbmImage.getPixel(x,y)[0];
+                int grayScale = binaryValue == 1 ? MAX_VALUE : 0;
+                pgmImage.setPixel(x, y, new int[]{grayScale});
+            }
+        }
+        return pgmImage;
     }
 }

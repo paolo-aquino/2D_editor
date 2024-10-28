@@ -1,12 +1,10 @@
 package ch.supsi.project.backend.images.persistance;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.backend.images.type.ImageType;
-import ch.supsi.project.backend.images.type.PBMImage;
+import ch.supsi.project.backend.images.type.*;
 
 import java.io.*;
 
-public class PBMFileStrategy implements FileOperationStrategy{
+public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImage>{
 
     private static PBMFileStrategy instance;
 
@@ -73,5 +71,49 @@ public class PBMFileStrategy implements FileOperationStrategy{
                 writer.write(line.toString().trim() + "\n");
             }
         }
+    }
+
+    @Override
+    public void convertAndSave(ImageFile image, String filePath) throws IOException {
+        PBMImage pbmImage = image.accept(this);
+        save(pbmImage, filePath);
+    }
+
+    @Override
+    public PBMImage convert(PPMImage ppmImage) {
+        int width = ppmImage.getWidth();
+        int height = ppmImage.getHeight();
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, ppmImage.getFileName(), width, height);
+
+        for (int y=0; y<height; y++) {
+            for (int x=0; x<width; x++) {
+                int[] rgb = ppmImage.getPixel(x, y);
+                int grayScale = (int) (REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2]);
+                int binaryValue = grayScale > THRESHOLD ? 1 : 0;
+                pbmImage.setPixel(x,y, new int[]{binaryValue});
+            }
+        }
+        return pbmImage;
+    }
+
+    @Override
+    public PBMImage convert(PGMImage pgmImage) {
+        int width = pgmImage.getWidth();
+        int height = pgmImage.getHeight();
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, pgmImage.getFileName(), width, height);
+
+        for (int y=0; y<height; y++) {
+            for (int x=0; x<width; x++) {
+                int grayScale = pgmImage.getPixel(x, y)[0];
+                int binaryValue = grayScale > THRESHOLD ? 1 : 0;
+                pbmImage.setPixel(x,y, new int[]{binaryValue});
+            }
+        }
+        return pbmImage;
+    }
+
+    @Override
+    public PBMImage convert(PBMImage pbmImage) {
+        return pbmImage;
     }
 }

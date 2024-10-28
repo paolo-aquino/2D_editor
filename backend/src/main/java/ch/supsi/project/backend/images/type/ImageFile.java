@@ -1,8 +1,10 @@
 package ch.supsi.project.backend.images.type;
 
 import ch.supsi.project.backend.images.memento.MementoImageFile;
+import ch.supsi.project.backend.images.persistance.Converter;
 
 public abstract class ImageFile implements MementoImageFile {
+
     //region Fields
 
     //region Private
@@ -71,6 +73,8 @@ public abstract class ImageFile implements MementoImageFile {
         }
     }
     public abstract ImageFile save();
+
+    public abstract <T extends ImageFile> T accept(Converter<T> converter);
 
     //endregion
     //endregion

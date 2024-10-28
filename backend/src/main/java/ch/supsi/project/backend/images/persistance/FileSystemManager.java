@@ -25,4 +25,8 @@ public class FileSystemManager {
     public void saveImage(ImageFile image, String filePath) throws IOException {
         FileType.saveImage(image, filePath);
     }
+
+    public void saveImageAs(ImageFile image, String filePath) throws IOException {
+        FileType.saveAs(image, filePath);
+    }
 }

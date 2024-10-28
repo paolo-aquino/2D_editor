@@ -1,12 +1,10 @@
 package ch.supsi.project.backend.images.persistance;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.backend.images.type.ImageType;
-import ch.supsi.project.backend.images.type.PPMImage;
+import ch.supsi.project.backend.images.type.*;
 
 import java.io.*;
 
-public class PPMFileStrategy implements FileOperationStrategy{
+public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImage>{
     private final static int MAX_VALUE = 255;
 
     private static PPMFileStrategy instance;
@@ -88,5 +86,46 @@ public class PPMFileStrategy implements FileOperationStrategy{
                 writer.write(line.toString().trim() + "\n");
             }
         }
+    }
+
+    @Override
+    public void convertAndSave(ImageFile image, String filePath) throws IOException {
+
+    }
+
+    @Override
+    public PPMImage convert(PPMImage ppmImage) {
+        return ppmImage;
+    }
+
+    @Override
+    public PPMImage convert(PGMImage pgmImage) {
+        int width = pgmImage.getWidth();
+        int height = pgmImage.getHeight();
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pgmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int grayScale = pgmImage.getPixel(x,y)[0];
+                ppmImage.setPixel(x, y, new int[]{grayScale, grayScale, grayScale});
+            }
+        }
+        return ppmImage;
+    }
+
+    @Override
+    public PPMImage convert(PBMImage pbmImage) {
+        int width = pbmImage.getWidth();
+        int height = pbmImage.getHeight();
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pbmImage.getFileName(), width, height);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int binaryValue = pbmImage.getPixel(x,y)[0];
+                int rgbValue = binaryValue == 1 ? MAX_VALUE : 0;
+                ppmImage.setPixel(x, y, new int[]{rgbValue, rgbValue, rgbValue});
+            }
+        }
+        return ppmImage;
     }
 }

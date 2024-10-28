@@ -2,6 +2,8 @@ package ch.supsi.project.backend.images.type;
 
 // Color image where each pixel contains red, green adn blue values, each color component is an integer between 0 and 255
 
+import ch.supsi.project.backend.images.persistance.Converter;
+
 public class PPMImage extends ImageFile{
     private int[][][] pixels;
 
@@ -31,6 +33,11 @@ public class PPMImage extends ImageFile{
     public void resize(int newWidth, int newHeight) {
         this.setWidth(newWidth); this.setHeight(newHeight);
         this.pixels=new int[newWidth][newHeight][3];
+    }
+
+    @Override
+    public <T extends ImageFile> T accept(Converter<T> converter) {
+        return converter.convert(this);
     }
     @Override
     public ImageFile save() {

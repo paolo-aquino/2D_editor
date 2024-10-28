@@ -10,16 +10,18 @@ import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
 import java.io.IOException;
 
 public enum FileType {
-    PBM(ImageType.PBM, PBMFileStrategy.getInstance()),
-    PGM(ImageType.PGM, PGMFileStrategy.getInstance()),
-    PPM(ImageType.PPM, PPMFileStrategy.getInstance());
+    PBM(ImageType.PBM, PBMFileStrategy.getInstance(), ".pbm"),
+    PGM(ImageType.PGM, PGMFileStrategy.getInstance(), ".pgm"),
+    PPM(ImageType.PPM, PPMFileStrategy.getInstance(), ".ppm");
 
     private final ImageType imageType;
     private final FileOperationStrategy strategy;
+    private final String extension;
 
-     FileType(ImageType imageType, FileOperationStrategy strategy) {
+     FileType(ImageType imageType, FileOperationStrategy strategy, String extension) {
         this.imageType = imageType;
         this.strategy = strategy;
+        this.extension = extension;
     }
 
     private ImageType getImageType() {
@@ -30,6 +32,10 @@ public enum FileType {
         return strategy;
     }
 
+    private String getExtension() {
+         return extension;
+    }
+
     public static ImageFile loadImage(String filePath) throws IOException {
          FileOperationStrategy imageStrategy = fromImageType(ImageType.readMagicNumber(filePath)).getStrategy();
          return imageStrategy.load(filePath);
@@ -38,6 +44,20 @@ public enum FileType {
     public static void saveImage(ImageFile imageFile, String filePath) throws IOException {
          FileOperationStrategy imageStrategy = fromImageType(imageFile.getImageType()).getStrategy();
          imageStrategy.save(imageFile, filePath);
+    }
+
+    public static void saveAs(ImageFile imageFile, String filePath) throws IOException {
+         FileOperationStrategy imageStrategy = getFromFilePath(filePath).getStrategy();
+         imageStrategy.convertAndSave(imageFile, filePath);
+    }
+
+    private static FileType getFromFilePath(String filePath) {
+         for (FileType fileType : FileType.values()) {
+             if (filePath.endsWith(fileType.getExtension())) {
+                 return fileType;
+             }
+         }
+         throw new IllegalArgumentException("Unsupported file type: " + filePath);
     }
 
     private static FileType fromImageType(ImageType imageType) {
