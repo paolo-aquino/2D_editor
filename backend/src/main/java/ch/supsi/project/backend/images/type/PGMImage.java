@@ -32,4 +32,12 @@ public class PGMImage extends ImageFile {
     public <T extends ImageFile> T accept(Converter<T> converter) {
         return converter.convert(this);
     }
+
+    @Override
+    public ImageFile save() {
+        PGMImage memento = new PGMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        memento.restore(this);
+        return memento;
+    }
+
 }
