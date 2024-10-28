@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="1097.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <AnchorPane fx:id="left_anchorpane" cacheShape="false" prefHeight="697.0" prefWidth="204.0" scaleShape="false" styleClass="left_anchorpane" stylesheets="@Git-Progetti/os/frontend/src/main/resources/leftpane/styles.css">
+               <children>
+                  <Pane fx:id="inner_pane" cacheShape="false" centerShape="false" prefHeight="51.0" prefWidth="200.0" scaleShape="false" styleClass="inner_pane" stylesheets="@Git-Progetti/os/frontend/src/main/resources/leftpane/styles.css">
+                     <children>
+                        <Button layoutX="60.0" layoutY="10.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-color: gray; -fx-background-radius: 5 0 0 5;" />
+                        <Button layoutX="14.0" layoutY="10.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-color: gray; -fx-background-radius: 5 0 0 5;" />
+                        <Button layoutX="100.0" layoutY="10.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-color: gray; -fx-background-radius: 5 0 0 5;" />
+                        <Button layoutX="139.0" layoutY="10.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-color: gray; -fx-background-radius: 5 0 0 5;" />
+                     </children>
+                  </Pane>
+                  <Button layoutX="11.0" layoutY="113.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="182.0" style="-fx-background-color: gray; -fx-background-radius: 10 0 10;" text="flip vertically">
+                     <graphic>
+                        <ImageView fitHeight="29.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic></Button>
+                  <Button layoutX="11.0" layoutY="163.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="182.0" style="-fx-background-color: gray; -fx-background-radius: 10 0 10;" text="rotate image">
+                     <graphic>
+                        <ImageView fitHeight="29.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic></Button>
+                  <Button layoutX="11.0" layoutY="211.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="182.0" style="-fx-background-color: gray; -fx-background-radius: 10 0 10;" text="negative">
+                     <graphic>
+                        <ImageView fitHeight="33.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic></Button>
+                  <Button layoutX="13.0" layoutY="63.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="182.0" style="-fx-background-color: gray; -fx-background-radius: 10 0 10;" text="flip horizontal">
+                     <graphic>
+                        <ImageView fitHeight="27.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic>
+                  </Button>
+                  <Text layoutX="20.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: white;" text="Select a button to see its function" textAlignment="CENTER" wrappingWidth="168.9384765625" />
+               </children>
+            </AnchorPane>
+         </children>
+      </VBox>
+   </left>
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Edit">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Delete" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <right>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <AnchorPane prefHeight="675.0" prefWidth="210.0">
+               <children>
+                  <Pane prefHeight="182.0" prefWidth="200.0">
+                     <children>
+                        <ComboBox layoutX="30.0" layoutY="14.0" prefWidth="150.0" promptText="history" style="-fx-translate-x: -500%; -fx-background-color: gray; -fx-padding: 0 5px 0 0;" />
+                     </children>
+                  </Pane>
+               </children>
+            </AnchorPane>
+         </children>
+      </VBox>
+   </right>
+</BorderPane>

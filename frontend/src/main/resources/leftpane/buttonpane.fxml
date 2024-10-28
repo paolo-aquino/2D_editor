@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.supsi.project.frontend.dispatcher.leftpane.ButtonPaneDispatcher"
+      style="-fx-background-color: gray; -fx-border-width: 5px 5px 5px 5px; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-style: solid; -fx-border-color: transparent;">
+
+    <Button fx:id="flipButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#FlipDescription">
+        <tooltip>
+            <Tooltip text="Flip" />
+        </tooltip>
+        <graphic>
+            <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
+                <Image url="@/assets/images/flip_icon.png"/>
+            </ImageView>
+        </graphic>
+    </Button>
+
+    <Button fx:id="negativeButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#NegativeDescription">
+        <tooltip>
+            <Tooltip text="Negative" />
+        </tooltip>
+        <graphic>
+            <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
+                <Image url="@/assets/images/negative_icon.png"/>
+            </ImageView>
+        </graphic>
+    </Button>
+
+    <Button fx:id="rotateButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#RotateDescription">
+        <tooltip>
+            <Tooltip text="Rotate" />
+        </tooltip>
+        <graphic>
+            <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
+                <Image url="@/assets/images/rotate_icon.png"/>
+            </ImageView>
+        </graphic>
+    </Button>
+</HBox>
