@@ -2,5 +2,7 @@
 
 <?import javafx.scene.control.*?>
 <Menu mnemonicParsing="false" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.project.frontend.dispatcher.menubar.EditMenuDispatcher">
-
+    <MenuItem fx:id="editUndo" mnemonicParsing="false" />
+    <MenuItem fx:id="editDefaultDirectory" mnemonicParsing="false" onAction="#editDefaultDirectory" />
+    <Menu fx:id="editLanguage" mnemonicParsing="false"  />
 </Menu>

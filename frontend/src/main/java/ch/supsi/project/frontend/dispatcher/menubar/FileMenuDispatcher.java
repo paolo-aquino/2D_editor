@@ -63,35 +63,35 @@ public class FileMenuDispatcher implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-//        fileNew.textProperty().set("new");
-//        fileOpen.textProperty().set("open");
-//        fileSave.textProperty().set("save");
-//        fileSaveAs.textProperty().set("saveAs");
-//        fileQuit.textProperty().set("quit");
-//
-//        // CTRL + N on Windows, CMD + N on macOS
-//        fileNew.setAccelerator(new KeyCodeCombination(
-//                KeyCode.N,
-//                KeyCombination.SHORTCUT_DOWN
-//        ));
-//
-//        fileNew.setAccelerator(new KeyCodeCombination(
-//                KeyCode.O,
-//                KeyCombination.SHORTCUT_DOWN
-//        ));
-//
-//        // CTRL + S on Windows, CMD + S on macOS
-//        fileSave.setAccelerator(new KeyCodeCombination(
-//                KeyCode.S,
-//                KeyCombination.SHORTCUT_DOWN
-//        ));
-//
-//        // CTRL + SHIFT + S on Windows, CMD + SHIFT + S on macOS
-//        fileSaveAs.setAccelerator(new KeyCodeCombination(
-//                KeyCode.S,
-//                KeyCombination.SHORTCUT_DOWN,
-//                KeyCombination.SHIFT_DOWN
-//        ));
+        fileNew.textProperty().set("new");
+        fileOpen.textProperty().set("open");
+        fileSave.textProperty().set("save");
+        fileSaveAs.textProperty().set("saveAs");
+        fileQuit.textProperty().set("quit");
+
+        // CTRL + N on Windows, CMD + N on macOS
+        fileNew.setAccelerator(new KeyCodeCombination(
+                KeyCode.N,
+                KeyCombination.SHORTCUT_DOWN
+        ));
+
+        fileOpen.setAccelerator(new KeyCodeCombination(
+                KeyCode.O,
+                KeyCombination.SHORTCUT_DOWN
+        ));
+
+        // CTRL + S on Windows, CMD + S on macOS
+        fileSave.setAccelerator(new KeyCodeCombination(
+                KeyCode.S,
+                KeyCombination.SHORTCUT_DOWN
+        ));
+
+        // CTRL + SHIFT + S on Windows, CMD + SHIFT + S on macOS
+        fileSaveAs.setAccelerator(new KeyCodeCombination(
+                KeyCode.S,
+                KeyCombination.SHORTCUT_DOWN,
+                KeyCombination.SHIFT_DOWN
+        ));
     }
 
 

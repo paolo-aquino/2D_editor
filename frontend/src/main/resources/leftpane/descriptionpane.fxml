@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.supsi.project.frontend.dispatcher.leftpane.DescriptionPaneDispatcher">
+
+    <Label fx:id="descriptionLabel" wrapText="true" maxWidth="100" text="Select a button to see its function" style="-fx-text-fill: white;" />
+
+    <HBox fx:id="imageContainer" spacing="10" visible="false" alignment="CENTER">
+        <ImageView fx:id="image1" fitHeight="50" fitWidth="50" />
+        <ImageView fx:id="image2" fitHeight="50" fitWidth="50" />
+    </HBox>
+
+    <Button fx:id="addButton" text="Add" visible="false" />
+</Pane>

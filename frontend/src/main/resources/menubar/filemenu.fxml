@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<Menu mnemonicParsing="false" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.project.frontend.dispatcher.menubar.FileMenuDispatcher">
-    <MenuItem fx:id="fileNew" mnemonicParsing="false" onAction="#newFile"/>
-    <MenuItem fx:id="fileOpen" mnemonicParsing="false" onAction="#openFile"/>
+
+<Menu mnemonicParsing="false" text="File" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.supsi.project.frontend.dispatcher.menubar.FileMenuDispatcher">
+    <MenuItem fx:id="fileNew" mnemonicParsing="false" onAction="#newFile" text="New"/>
+    <MenuItem fx:id="fileOpen" mnemonicParsing="false" onAction="#openFile" text="Open"/>
     <SeparatorMenuItem mnemonicParsing="false"/>
-    <MenuItem fx:id="fileSave" mnemonicParsing="false" onAction="#saveFile"/>
-    <MenuItem fx:id="fileSaveAs" mnemonicParsing="false" onAction="#saveFileAs"/>
+    <MenuItem fx:id="fileSave" mnemonicParsing="false" onAction="#saveFile" text="Save"/>
+    <MenuItem fx:id="fileSaveAs" mnemonicParsing="false" onAction="#saveFileAs" text="Save As"/>
     <SeparatorMenuItem mnemonicParsing="false"/>
-    <MenuItem fx:id="fileQuit" mnemonicParsing="false" onAction="#quit"/>
+    <MenuItem fx:id="fileQuit" mnemonicParsing="false" onAction="#quit" text="Quit"/>
 </Menu>
