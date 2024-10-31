@@ -20,7 +20,7 @@ public class PBMFileStrategyTest {
 
     @Test
     void testConvertPPMToPBM() {
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 2, 2);
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 2, 2, 255);
         ppmImage.setPixel(0, 0, new int[]{255, 0, 0});   // Red
         ppmImage.setPixel(1, 0, new int[]{0, 255, 0});   // Green
         ppmImage.setPixel(0, 1, new int[]{0, 0, 255});   // Blue
@@ -39,7 +39,7 @@ public class PBMFileStrategyTest {
 
     @Test
     void testConvertPGMToPBM() {
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 2, 2);
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 2, 2, 255);
         pgmImage.setPixel(0, 0, new int[]{100});
         pgmImage.setPixel(1, 0, new int[]{150});
         pgmImage.setPixel(0, 1, new int[]{200});
@@ -58,7 +58,7 @@ public class PBMFileStrategyTest {
 
     @Test
     void testConvertPBMToPBM() {
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 2, 2);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 2, 2, 255);
         pbmImage.setPixel(0, 0, new int[]{1}); // White
         pbmImage.setPixel(1, 0, new int[]{0}); // Black
         pbmImage.setPixel(0, 1, new int[]{1}); // White

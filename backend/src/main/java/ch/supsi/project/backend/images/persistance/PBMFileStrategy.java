@@ -7,6 +7,8 @@ import java.io.*;
 public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImage>{
 
     private static PBMFileStrategy instance;
+    private static final int THRESHOLD = 127; // Threshold for grayscale to binary
+    private static final int MAX_VALUE = 1;
 
     private PBMFileStrategy() {
     }
@@ -35,16 +37,26 @@ public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImag
             int width = Integer.parseInt(dimensions[0]);
             int height = Integer.parseInt(dimensions[1]);
 
-            PBMImage pbmImage = new PBMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height);
+            PBMImage pbmImage = new PBMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height, MAX_VALUE);
+
+            // Read all pixel data
+            StringBuilder pixelData = new StringBuilder();
+            while ((line = reader.readLine()) != null) {
+                pixelData.append(line).append(" ");
+            }
+
+            // Split all pixel values by whitespace
+            String[] pixelValues = pixelData.toString().trim().split("\\s+");
+
+            if (pixelValues.length != width * height) {
+                throw new IOException("Pixel data does not match the specified dimensios");
+            }
 
             for (int y=0; y<height; y++) {
-                line = reader.readLine();
-                if (line == null) {
-                    throw new IOException("Invalid PBM file");
-                }
-                String[] pixelValues = line.trim().split("\\s+");
                 for (int x=0; x<width; x++) {
-                    pbmImage.setPixel(x, y, new int[]{Integer.parseInt(pixelValues[x])});
+                    int index = y * width + x;
+                    int binaryValue = Integer.parseInt(pixelValues[index]);
+                    pbmImage.setPixel(x, y, new int[]{binaryValue});
                 }
             }
 
@@ -82,7 +94,7 @@ public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImag
     public PBMImage convert(PPMImage ppmImage) {
         int width = ppmImage.getWidth();
         int height = ppmImage.getHeight();
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, ppmImage.getFileName(), width, height);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, ppmImage.getFileName(), width, height, MAX_VALUE);
 
         for (int y=0; y<height; y++) {
             for (int x=0; x<width; x++) {
@@ -99,7 +111,7 @@ public class PBMFileStrategy implements FileOperationStrategy, Converter<PBMImag
     public PBMImage convert(PGMImage pgmImage) {
         int width = pgmImage.getWidth();
         int height = pgmImage.getHeight();
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, pgmImage.getFileName(), width, height);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, pgmImage.getFileName(), width, height, MAX_VALUE);
 
         for (int y=0; y<height; y++) {
             for (int x=0; x<width; x++) {

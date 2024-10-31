@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 public class PGMImageTest {
     @Test
     void testGetAndSetPixels(){
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 3,3);
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 3,3, 255);
 
         pgmImage.setPixel(0,0, new int[]{100});
         Assertions.assertEquals(100, pgmImage.getPixel(0,0)[0]);

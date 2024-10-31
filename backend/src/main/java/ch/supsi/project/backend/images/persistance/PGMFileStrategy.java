@@ -41,20 +41,35 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
             }while (line.startsWith("#") || line.isEmpty());
 
             int maxGray = Integer.parseInt(line);
-            if (maxGray > 255) {
-                throw new IOException("Invalid PGM file");
+            if (maxGray <= 0 || maxGray > 65535) {
+                throw new IOException("Invalid max gray value in PGM file");
             }
 
-            PGMImage pgmImage = new PGMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height);
+            PGMImage pgmImage = new PGMImage(ImageType.fromMagicNumber(magicNumber),filePath, width, height, maxGray);
+
+            // Read all pixelData
+            StringBuilder pixelData = new StringBuilder();
+            while ((line = reader.readLine()) != null) {
+                pixelData.append(line).append(" ");
+            }
+
+            // Split pixel data
+            String[] pixelValues = pixelData.toString().trim().split("\\s+");
+
+            // Check if we have right number of pixel values
+            if (pixelValues.length != width * height) {
+                throw new IOException("Pixel data does not match expected width and height");
+            }
 
             for (int y = 0; y < height; y++) {
-                line = reader.readLine();
-                if (line == null) {
-                    throw new IOException("Invalid PGM file");
-                }
-                String[] pixelsValues = line.trim().split("\\s+");
                 for (int x = 0; x < width; x++) {
-                    pgmImage.setPixel(x,y, new int[]{Integer.parseInt(pixelsValues[x])});
+                    int index = y * width + x;
+                    int grayValue = Integer.parseInt(pixelValues[index]);
+
+                    // Normalize
+                    int normalizedGray = maxGray != MAX_VALUE ? (grayValue * MAX_VALUE) / maxGray : grayValue;
+
+                    pgmImage.setPixel(x,y, new int[]{normalizedGray});
                 }
             }
             return pgmImage;
@@ -68,15 +83,23 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
         }
 
         PGMImage pgmImage = (PGMImage) image;
+        int maxGray = pgmImage.getMaxColor();
+
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write(ImageType.PGM.getMagicNumber() + "\n");
             writer.write(pgmImage.getWidth() + " " + pgmImage.getHeight() + "\n");
-            writer.write(MAX_VALUE + "\n");
+            writer.write(maxGray + "\n");
 
             for (int y = 0; y < pgmImage.getHeight(); y++) {
                 StringBuilder line = new StringBuilder();
                 for (int x = 0; x < pgmImage.getWidth(); x++) {
-                    line.append(pgmImage.getPixel(x, y)[0]).append(" ");
+                    int grayValue = pgmImage.getPixel(x,y)[0];
+
+                    // Scale the Normalized gray value back to original
+                    int originalGray = maxGray != MAX_VALUE ? (grayValue * maxGray) / MAX_VALUE : grayValue;
+
+                    line.append(originalGray).append(" ");
                 }
                 writer.write(line.toString().trim() + "\n");
             }
@@ -92,12 +115,17 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
     public PGMImage convert(PPMImage ppmImage) {
         int width = ppmImage.getWidth();
         int height = ppmImage.getHeight();
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, ppmImage.getFileName(), width, height);
+        int maxColor = ppmImage.getMaxColor();
+        int maxGray = MAX_VALUE;
+
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, ppmImage.getFileName(), width, height, maxGray);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int[] rgb = ppmImage.getPixel(x, y);
-                int grayScale = (int) (REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2]);
+
+                // Convert RGB to grayscale
+                int grayScale = (int) ((REDVALUE * rgb[0] + GREENVALUE * rgb[1] + BLUEVALUE * rgb[2])) * maxGray/ maxColor;
                 pgmImage.setPixel(x, y, new int[]{grayScale});
             }
         }
@@ -113,12 +141,13 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
     public PGMImage convert(PBMImage pbmImage) {
         int width = pbmImage.getWidth();
         int height = pbmImage.getHeight();
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, pbmImage.getFileName(), width, height);
+        int maxGray = MAX_VALUE;
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, pbmImage.getFileName(), width, height, maxGray);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int binaryValue = pbmImage.getPixel(x,y)[0];
-                int grayScale = binaryValue == 1 ? MAX_VALUE : 0;
+                int grayScale = binaryValue == 1 ? maxGray : 0;
                 pgmImage.setPixel(x, y, new int[]{grayScale});
             }
         }

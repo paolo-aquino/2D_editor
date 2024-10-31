@@ -41,22 +41,36 @@ public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImag
             }while (line.startsWith("#") || line.isEmpty());
 
             int maxColor = Integer.parseInt(line);
-            if (maxColor != 255){
-                throw new IOException("Invalid max color format");
+
+            PPMImage ppmImage = new PPMImage(ImageType.fromMagicNumber(magicNumber), filePath, width, height, maxColor);
+
+            // Read the full body of the file
+            StringBuilder pixelData = new StringBuilder();
+            while((line = reader.readLine()) != null) {
+                pixelData.append(line).append(" ");
             }
 
-            PPMImage ppmImage = new PPMImage(ImageType.fromMagicNumber(magicNumber), filePath, width, height);
+            // Split all pixel values by whitespace
+            String[] pixelValues = pixelData.toString().trim().split("\\s+");
 
+            if (pixelValues.length != width * height * 3) {
+                throw new IOException("Pixel data does not match expected width and height");
+            }
+
+            int index = 0;
             for (int y = 0; y < height; y++) {
-                line = reader.readLine();
-                if (line == null) {
-                    throw new IOException("Invalid ppm file format");
-                }
-                String[] pixelValues = line.trim().split("\\s+");
                 for (int x = 0; x < width; x++) {
-                    int r = Integer.parseInt(pixelValues[x * 3]);
-                    int g = Integer.parseInt(pixelValues[x * 3 + 1]);
-                    int b = Integer.parseInt(pixelValues[x * 3 + 2]);
+                    int r = Integer.parseInt(pixelValues[index++]);
+                    int g = Integer.parseInt(pixelValues[index++]);
+                    int b = Integer.parseInt(pixelValues[index++]);
+
+                    // We have to normalize the colors
+                    if(maxColor != MAX_VALUE){
+                        r = (r * MAX_VALUE) / maxColor;
+                        g = (g * MAX_VALUE) / maxColor;
+                        b = (b * MAX_VALUE) / maxColor;
+                    }
+
                     ppmImage.setPixel(x,y,new int[]{r,g,b});
                 }
             }
@@ -72,16 +86,24 @@ public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImag
         }
 
         PPMImage ppmImage = (PPMImage) image;
+        int maxColor = ppmImage.getMaxColor();
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write(ImageType.PPM.getMagicNumber() + "\n");
             writer.write(ppmImage.getWidth() + " " + ppmImage.getHeight() + "\n");
-            writer.write(MAX_VALUE + "\n");
+            writer.write(maxColor + "\n");
 
             for (int y = 0; y < ppmImage.getHeight(); y++) {
                 StringBuilder line = new StringBuilder();
                 for (int x = 0; x < ppmImage.getWidth(); x++) {
                     int[] rgb = ppmImage.getPixel(x, y);
-                    line.append(rgb[0]).append(" ").append(rgb[1]).append(" ").append(rgb[2]).append(" ");
+
+                    // Scale down values to original maxColor if needed
+                    int r = (rgb[0] * maxColor) / MAX_VALUE;
+                    int g = (rgb[1] * maxColor) / MAX_VALUE;
+                    int b = (rgb[2] * maxColor) / MAX_VALUE;
+
+                    line.append(r).append(" ").append(g).append(" ").append(b).append(" ");
                 }
                 writer.write(line.toString().trim() + "\n");
             }
@@ -102,12 +124,17 @@ public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImag
     public PPMImage convert(PGMImage pgmImage) {
         int width = pgmImage.getWidth();
         int height = pgmImage.getHeight();
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, pgmImage.getFileName(), width, height);
+        int maxColor = pgmImage.getMaxColor();
+
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pgmImage.getFileName(), width, height, maxColor);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int grayScale = pgmImage.getPixel(x,y)[0];
-                ppmImage.setPixel(x, y, new int[]{grayScale, grayScale, grayScale});
+
+                // If maxColor differs from 255, we have to adjust it
+                int rgbValue = (grayScale * MAX_VALUE) / maxColor;
+                ppmImage.setPixel(x, y, new int[]{rgbValue, rgbValue, rgbValue});
             }
         }
         return ppmImage;
@@ -117,12 +144,15 @@ public class PPMFileStrategy implements FileOperationStrategy, Converter<PPMImag
     public PPMImage convert(PBMImage pbmImage) {
         int width = pbmImage.getWidth();
         int height = pbmImage.getHeight();
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, pbmImage.getFileName(), width, height);
+
+        // PBM is binary, so we set the maxColor to 255 for full black/white
+        int maxColor = MAX_VALUE;
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, pbmImage.getFileName(), width, height, maxColor);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int binaryValue = pbmImage.getPixel(x,y)[0];
-                int rgbValue = binaryValue == 1 ? MAX_VALUE : 0;
+                int rgbValue = binaryValue == 1 ? maxColor : 0; // 1 = white, 0 = black
                 ppmImage.setPixel(x, y, new int[]{rgbValue, rgbValue, rgbValue});
             }
         }

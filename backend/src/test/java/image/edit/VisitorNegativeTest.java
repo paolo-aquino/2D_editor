@@ -20,7 +20,7 @@ public class VisitorNegativeTest {
 
     @Test
     public void testNegativePBMImage() {
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 3, 3);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 3, 3, 1);
         pbmImage.setPixel(0, 0, new int[]{1}); pbmImage.setPixel(1, 0, new int[]{1}); pbmImage.setPixel(2, 0, new int[]{0});
         pbmImage.setPixel(0, 1, new int[]{0}); pbmImage.setPixel(1, 1, new int[]{0}); pbmImage.setPixel(2, 1, new int[]{1});
         pbmImage.setPixel(0, 2, new int[]{1}); pbmImage.setPixel(1, 2, new int[]{0}); pbmImage.setPixel(2, 2, new int[]{1});
@@ -42,7 +42,7 @@ public class VisitorNegativeTest {
 
     @Test
     public void testNegativePGMImage() {
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 3, 3);
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 3, 3, 255);
         pgmImage.setPixel(0, 0, new int[]{10}); pgmImage.setPixel(1, 0, new int[]{20}); pgmImage.setPixel(2, 0, new int[]{30});
         pgmImage.setPixel(0, 1, new int[]{40}); pgmImage.setPixel(1, 1, new int[]{50}); pgmImage.setPixel(2, 1, new int[]{60});
         pgmImage.setPixel(0, 2, new int[]{70}); pgmImage.setPixel(1, 2, new int[]{80}); pgmImage.setPixel(2, 2, new int[]{95});
@@ -63,7 +63,7 @@ public class VisitorNegativeTest {
 
     @Test
     public void testNegativePPMImage() {
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 3, 3);
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 3, 3, 255);
         ppmImage.setPixel(0, 0, new int[]{10, 10, 10}); ppmImage.setPixel(1, 0, new int[]{20, 20, 20}); ppmImage.setPixel(2, 0, new int[]{30, 30, 30});
         ppmImage.setPixel(0, 1, new int[]{40, 40, 40}); ppmImage.setPixel(1, 1, new int[]{50, 50, 50}); ppmImage.setPixel(2, 1, new int[]{60, 60, 60});
         ppmImage.setPixel(0, 2, new int[]{70, 70, 70}); ppmImage.setPixel(1, 2, new int[]{80, 80, 80}); ppmImage.setPixel(2, 2, new int[]{95, 95, 95});

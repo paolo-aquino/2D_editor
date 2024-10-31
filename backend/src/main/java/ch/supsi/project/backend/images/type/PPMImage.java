@@ -8,8 +8,8 @@ import ch.supsi.project.backend.images.persistance.Converter;
 public class PPMImage extends ImageFile{
     private int[][][] pixels;
 
-    public PPMImage(ImageType imageType, String fileName, int width, int height) {
-        super(imageType, fileName, width, height);
+    public PPMImage(ImageType imageType, String fileName, int width, int height, int maxColor) {
+        super(imageType, fileName, width, height, maxColor);
         this.pixels = new int[width][height][3];
     }
 
@@ -37,7 +37,7 @@ public class PPMImage extends ImageFile{
     }
     @Override
     public ImageFile save() {
-        PPMImage memento = new PPMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        PPMImage memento = new PPMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight(), this.getMaxColor());
         memento.restore(this);
         return memento;
     }
