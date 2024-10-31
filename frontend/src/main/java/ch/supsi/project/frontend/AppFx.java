@@ -44,9 +44,9 @@ public class AppFx extends Application {
         BorderPane borderPane = new BorderPane();
 
         StackPane imageView = imageViewInit();
-        MenuBar menuBar = MenuBarInit();
-        VBox leftPane = LeftPaneInit();
-        VBox rightPane = RigthPaneInit();
+        MenuBar menuBar = menuBarInit();
+        VBox leftPane = leftPaneInit();
+        VBox rightPane = rigthPaneInit();
 
         borderPane.setTop(menuBar);
         borderPane.setLeft(leftPane);
@@ -70,7 +70,7 @@ public class AppFx extends Application {
         return imageViewLoader.load();
     }
 
-    private VBox RigthPaneInit() {
+    private VBox rigthPaneInit() {
         VBox rigthPane = new VBox();
         rigthPane.setStyle("-fx-background-color: #3b3b3b; -fx-border-width: 1px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-border-style: solid;");
         rigthPane.setAlignment(Pos.TOP_CENTER);
@@ -189,7 +189,7 @@ public class AppFx extends Application {
         return rigthPane;
     }
 
-    private MenuBar MenuBarInit() throws IOException {
+    private MenuBar menuBarInit() throws IOException {
         MenuBar menuBar = new MenuBar();
         menuBar.setUseSystemMenuBar(true);
 
@@ -202,7 +202,7 @@ public class AppFx extends Application {
         return menuBar;
     }
 
-    private VBox LeftPaneInit() throws IOException {
+    private VBox leftPaneInit() throws IOException {
         VBox leftPane = new VBox();
         leftPane.setStyle("-fx-background-color:#3b3b3b; -fx-border-width: 1px 1px 1px 1px;" +
                 "-fx-border-radius: 10px; -fx-background-radius: 10px; -fx-border-style: solid;");
