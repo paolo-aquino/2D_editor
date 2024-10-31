@@ -1,7 +1,7 @@
 package image.memento;
 
 import ch.supsi.project.backend.images.edit.VisitorFlip;
-import ch.supsi.project.backend.images.memento.Caretaker;
+import ch.supsi.project.backend.images.memento.ImageCareTaker;
 import ch.supsi.project.backend.images.type.ImageType;
 import ch.supsi.project.backend.images.type.PBMImage;
 import ch.supsi.project.backend.images.type.PGMImage;
@@ -14,13 +14,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class MementoTest {
     @Test
     public void mementoTest(){
-        Caretaker caretaker= Caretaker.getInstance();
-        Caretaker.reInitialize();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
+        ImageCareTaker.getInstance().reInitialize();
     }
 
     @Test
     public void testMementoReinitialize() {
-        Caretaker caretaker= Caretaker.getInstance();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
         VisitorFlip visitorFlip = VisitorFlip.getInstance();
 
 
@@ -31,10 +31,10 @@ public class MementoTest {
 
 
 
-        caretaker.saveState(pbmImage1);
+        imageCareTaker.saveState(pbmImage1);
         pbmImage1.setPixel(0,0,new int[]{0});
         visitorFlip.visit(pbmImage1);
-        caretaker.undo(pbmImage1);
+        imageCareTaker.undo(pbmImage1);
 
         int[][] expected1 = new int[3][3];
         expected1[0][0]=1; expected1[1][0]=1; expected1[2][0]=0;
@@ -47,7 +47,7 @@ public class MementoTest {
             }
         }
 
-        Caretaker.reInitialize();
+        ImageCareTaker.getInstance().reInitialize();
 
 
 
@@ -56,10 +56,10 @@ public class MementoTest {
         pbmImage2.setPixel(0, 1, new int[]{0}); pbmImage2.setPixel(1, 1, new int[]{0}); pbmImage2.setPixel(2, 1, new int[]{1});
         pbmImage2.setPixel(0, 2, new int[]{0}); pbmImage2.setPixel(1, 2, new int[]{0}); pbmImage2.setPixel(2, 2, new int[]{1});
 
-        caretaker.saveState(pbmImage2);
+        imageCareTaker.saveState(pbmImage2);
         pbmImage2.setPixel(0,0,new int[]{0});
         visitorFlip.visit(pbmImage2);
-        caretaker.undo(pbmImage2);
+        imageCareTaker.undo(pbmImage2);
 
         int[][] expected2 = new int[3][3];
         expected2[0][0]=1; expected2[1][0]=1; expected2[2][0]=0;
@@ -75,8 +75,8 @@ public class MementoTest {
 
     @Test
     public void testMementoMultipleSaveState() {
-        Caretaker caretaker= Caretaker.getInstance();
-        Caretaker.reInitialize();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
+        ImageCareTaker.getInstance().reInitialize();
         VisitorFlip visitorFlip = VisitorFlip.getInstance();
 
 
@@ -87,13 +87,13 @@ public class MementoTest {
 
 
 
-        caretaker.saveState(pgmImage);
+        imageCareTaker.saveState(pgmImage);
         visitorFlip.visit(pgmImage);
-        caretaker.saveState(pgmImage);
+        imageCareTaker.saveState(pgmImage);
 
         pgmImage.setPixel(0,0,new int[]{0});
 
-        caretaker.undo(pgmImage);
+        imageCareTaker.undo(pgmImage);
 
         int[][] expected = new int[3][3];
         expected[0][0]=30; expected[1][0]=20; expected[2][0]=10;
@@ -106,7 +106,7 @@ public class MementoTest {
             }
         }
 
-        caretaker.undo(pgmImage);
+        imageCareTaker.undo(pgmImage);
 
 
 
@@ -125,7 +125,7 @@ public class MementoTest {
 
     @Test
     public void testMementoPBMImage() {
-        Caretaker caretaker= Caretaker.getInstance();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
         VisitorFlip visitorFlip = VisitorFlip.getInstance();
 
 
@@ -136,10 +136,10 @@ public class MementoTest {
 
 
 
-        caretaker.saveState(pbmImage);
+        imageCareTaker.saveState(pbmImage);
         pbmImage.setPixel(0,0,new int[]{0});
         visitorFlip.visit(pbmImage);
-        caretaker.undo(pbmImage);
+        imageCareTaker.undo(pbmImage);
 
         int[][] expected = new int[3][3];
         expected[0][0]=1; expected[1][0]=1; expected[2][0]=0;
@@ -154,7 +154,7 @@ public class MementoTest {
     }
     @Test
     public void testMementoPGMImage() {
-        Caretaker caretaker= Caretaker.getInstance();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
         VisitorFlip visitorFlip = VisitorFlip.getInstance();
 
 
@@ -165,10 +165,10 @@ public class MementoTest {
 
 
 
-        caretaker.saveState(pgmImage);
+        imageCareTaker.saveState(pgmImage);
         pgmImage.setPixel(0,0,new int[]{0});
         visitorFlip.visit(pgmImage);
-        caretaker.undo(pgmImage);
+        imageCareTaker.undo(pgmImage);
 
         int[][] expected = new int[3][3];
         expected[0][0]=10; expected[1][0]=20; expected[2][0]=30;
@@ -183,7 +183,7 @@ public class MementoTest {
     }
     @Test
     public void testMementoPPMImage() {
-        Caretaker caretaker= Caretaker.getInstance();
+        ImageCareTaker imageCareTaker = ImageCareTaker.getInstance();
         VisitorFlip visitorFlip = VisitorFlip.getInstance();
 
 
@@ -193,10 +193,10 @@ public class MementoTest {
         ppmImage.setPixel(0, 2, new int[]{0, 0, 255}); ppmImage.setPixel(1, 2, new int[]{255, 0, 0}); ppmImage.setPixel(2, 2, new int[]{0, 255, 0});
 
 
-        caretaker.saveState(ppmImage);
+        imageCareTaker.saveState(ppmImage);
         ppmImage.setPixel(0,0,new int[]{0, 0, 255});
         visitorFlip.visit(ppmImage);
-        caretaker.undo(ppmImage);
+        imageCareTaker.undo(ppmImage);
 
         int[][][] expected = new int[3][3][3];
         expected[0][0]=new int[]{255, 0, 0}; expected[1][0]=new int[]{0, 255, 0}; expected[2][0]=new int[]{0, 0, 255};

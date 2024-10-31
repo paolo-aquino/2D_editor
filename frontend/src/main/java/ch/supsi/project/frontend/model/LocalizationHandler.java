@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.model;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-public interface LocalizationHandler extends Handler{
+public interface LocalizationHandler{
     void init(String bundleName, Locale locale);
     String getBundleName();
     Locale getLocale();

@@ -2,6 +2,7 @@ package ch.supsi.project.backend.images.type;
 
 //Grayscale image where each pixel can take a value between 0 and 255
 
+import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.persistance.Converter;
 
 public class PGMImage extends ImageFile {
@@ -27,12 +28,6 @@ public class PGMImage extends ImageFile {
         this.setWidth(newWidth); this.setHeight(newHeight);
         this.pixels=new int[newWidth][newHeight];
     }
-
-    @Override
-    public <T extends ImageFile> T accept(Converter<T> converter) {
-        return converter.convert(this);
-    }
-
     @Override
     public ImageFile save() {
         PGMImage memento = new PGMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
@@ -40,4 +35,13 @@ public class PGMImage extends ImageFile {
         return memento;
     }
 
+
+    @Override
+    public <T extends ImageFile> T accept(Converter<T> converter) {
+        return converter.convert(this);
+    }
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
 }

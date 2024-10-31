@@ -2,6 +2,7 @@ package ch.supsi.project.backend.images.type;
 
 //Monochrome Image, black and white image. It stores data in binary form where each pixel is either black(o) or white(1).
 
+import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.persistance.Converter;
 
 import ch.supsi.project.backend.images.memento.MementoImageFile;
@@ -40,9 +41,13 @@ public class PBMImage extends ImageFile {
         return memento;
     }
 
-
     @Override
     public <T extends ImageFile> T accept(Converter<T> converter) {
         return converter.convert(this);
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

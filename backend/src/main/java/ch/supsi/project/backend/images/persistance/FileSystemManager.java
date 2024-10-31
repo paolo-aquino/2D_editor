@@ -7,7 +7,7 @@ import ch.supsi.project.backend.images.type.ImageType;
 
 import java.io.IOException;
 
-public class FileSystemManager {
+public class FileSystemManager implements FileSystemManagerInterface{
 
     private static FileSystemManager instance;
 

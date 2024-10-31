@@ -1,28 +1,26 @@
 package ch.supsi.project.backend.images.memento;
 
 
-import ch.supsi.project.backend.images.edit.VisitorFlip;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-import java.util.HashSet;
 import java.util.Stack;
 
-public class Caretaker {
-    private static Caretaker instance;
+public class ImageCareTaker implements CaretakerInterface{
+    private static ImageCareTaker instance;
+    private Stack<ImageFile> mementoStack = new Stack<>();
 
-    private Caretaker() {
+    private ImageCareTaker() {
     }
-    public static Caretaker getInstance() {
+    public static ImageCareTaker getInstance() {
         if (instance == null) {
-            instance = new Caretaker();
+            instance = new ImageCareTaker();
         }
         return instance;
     }
 
-    public static void reInitialize(){
-        instance.mementoStack=new Stack<>();
+    public void reInitialize(){
+        this.mementoStack=new Stack<>();
     }
-    private Stack<ImageFile> mementoStack = new Stack<>();
     public void saveState(MementoImageFile image) {
         mementoStack.push(image.save());
     }

@@ -1,13 +1,18 @@
 package ch.supsi.project.frontend;
 
+import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.dispatcher.centerpane.ImageViewDispatcher;
+import ch.supsi.project.frontend.dispatcher.menubar.EditMenuDispatcher;
+import ch.supsi.project.frontend.dispatcher.menubar.FileMenuDispatcher;
+import ch.supsi.project.frontend.dispatcher.menubar.HelpMenuDispatcher;
+import ch.supsi.project.frontend.model.ImageEditor;
+import ch.supsi.project.frontend.preference.UserPreferences;
 import javafx.application.Application;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
@@ -26,30 +31,29 @@ import java.net.URL;
 import java.util.Objects;
 
 public class AppFx extends Application {
+    private final UserPreferences userPreferences;
+    private final ImageEditor imageEditor;
+
+    public AppFx() {
+        userPreferences = UserPreferences.getInstance();
+        imageEditor = ImageEditor.getInstance();
+    }
+
     @Override
     public void start(Stage stage) throws Exception {
-        MenuBar menuBar = MenuBarInit();
         BorderPane borderPane = new BorderPane();
-        borderPane.setTop(menuBar);
 
+        StackPane imageView = imageViewInit();
+        MenuBar menuBar = MenuBarInit();
         VBox leftPane = LeftPaneInit();
-        borderPane.setLeft(leftPane);
-
         VBox rightPane = RigthPaneInit();
+
+        borderPane.setTop(menuBar);
+        borderPane.setLeft(leftPane);
+        borderPane.setCenter(imageView);
         borderPane.setRight(rightPane);
 
-        // Add an image to the center of the BorderPane
-        Image image = new Image(Objects.requireNonNull(AppFx.class.getResourceAsStream("/assets/images/flip_icon.png"))); // Adjust the path
-        ImageView imageView = new ImageView(image);
-        imageView.setFitWidth(400); // Set preferred width
-        imageView.setPreserveRatio(true); // Maintain aspect ratio
-        imageView.setSmooth(true); // Enable smoothing for better quality
-
-        borderPane.setCenter(imageView); // Set the image view in the center of the BorderPane
-
-
         Scene scene = new Scene(borderPane,800,600);
-
         scene.getStylesheets().add(Objects.requireNonNull(AppFx.class.getResource("/menubar/menuStyle.css")).toExternalForm());
 
         stage.setTitle("2D Image Editor");
@@ -59,9 +63,14 @@ public class AppFx extends Application {
         stage.show();
     }
 
+    private StackPane imageViewInit() throws IOException {
+        FXMLLoader imageViewLoader = new FXMLLoader(AppFx.class.getResource("/centerpane/imageview.fxml")); // Update the path
+        imageViewLoader.setController(new ImageViewDispatcher()); // Set the controller
 
+        return imageViewLoader.load();
+    }
 
-    private static VBox RigthPaneInit() {
+    private VBox RigthPaneInit() {
         VBox rigthPane = new VBox();
         rigthPane.setStyle("-fx-background-color: #3b3b3b; -fx-border-width: 1px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-border-style: solid;");
         rigthPane.setAlignment(Pos.TOP_CENTER);
@@ -180,20 +189,20 @@ public class AppFx extends Application {
         return rigthPane;
     }
 
-    private static MenuBar MenuBarInit() throws IOException {
+    private MenuBar MenuBarInit() throws IOException {
         MenuBar menuBar = new MenuBar();
         menuBar.setUseSystemMenuBar(true);
 
         menuBar.getMenus().addAll(
-                loadMenu("/menubar/filemenu.fxml", "File"),
-                loadMenu("/menubar/editmenu.fxml", "Edit"),
-                loadMenu("/menubar/helpmenu.fxml", "Help")
+                loadMenu("/menubar/filemenu.fxml", "File", new FileMenuDispatcher(imageEditor)),
+                loadMenu("/menubar/editmenu.fxml", "Edit", new EditMenuDispatcher()),
+                loadMenu("/menubar/helpmenu.fxml", "Help", new HelpMenuDispatcher())
         );
 
         return menuBar;
     }
 
-    private static VBox LeftPaneInit() throws IOException {
+    private VBox LeftPaneInit() throws IOException {
         VBox leftPane = new VBox();
         leftPane.setStyle("-fx-background-color:#3b3b3b; -fx-border-width: 1px 1px 1px 1px;" +
                 "-fx-border-radius: 10px; -fx-background-radius: 10px; -fx-border-style: solid;");
@@ -217,7 +226,7 @@ public class AppFx extends Application {
         return leftPane;
     }
 
-    private static Menu loadMenu(String fxmlPath, String menuTitle) throws IOException {
+    private Menu loadMenu(String fxmlPath, String menuTitle, DispatcherHandler controller) throws IOException {
         URL menuFxmlUrl = AppFx.class.getResource(fxmlPath);
 
         if (menuFxmlUrl == null) {
@@ -225,6 +234,7 @@ public class AppFx extends Application {
         }
 
         FXMLLoader loader = new FXMLLoader(menuFxmlUrl);
+        loader.setController(controller);
         Menu menu = loader.load();
         menu.setText(menuTitle);
 

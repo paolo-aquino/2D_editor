@@ -66,6 +66,12 @@
 
     <dependencies>
         <dependency>
+            <groupId>ch.supsi.project</groupId>
+            <artifactId>backend</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>17.0.2</version>

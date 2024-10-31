@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.StackPane?>
+
+<?import javafx.scene.control.Label?>
+<StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+    <!-- Placeholder text when no image is present -->
+    <Label fx:id="message" text="Open an image to start"/>
+
+    <!-- ImageView for displaying the image -->
+    <ImageView fx:id="imageView" fitWidth="400" preserveRatio="true" visible="false">
+        <image>
+            <Image url="@/assets/images/flip_icon.png"/>
+        </image>
+    </ImageView>
+</StackPane>

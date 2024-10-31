@@ -1,6 +1,7 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.EditDefaultDirectoryMenuCommand;
+import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -14,7 +15,7 @@ import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
-public class EditMenuDispatcher implements Initializable {
+public class EditMenuDispatcher implements DispatcherHandler {
     private final EditDefaultDirectoryMenuCommand editDefaultDirectoryMenuCommand;
 
     @FXML private MenuItem editUndo;
@@ -27,6 +28,8 @@ public class EditMenuDispatcher implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        editDefaultDirectory.setOnAction(this::editDefaultDirectory);
+
         editUndo.textProperty().set("undo");
         // CTRL + Z on Windows, CMD + Z on macOS
         editUndo.setAccelerator(new KeyCodeCombination(

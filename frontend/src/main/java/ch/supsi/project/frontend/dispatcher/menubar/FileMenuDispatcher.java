@@ -1,6 +1,8 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.*;
+import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.model.ImageEditor;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -12,7 +14,7 @@ import javafx.scene.input.KeyCombination;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class FileMenuDispatcher implements Initializable {
+public class FileMenuDispatcher implements DispatcherHandler {
 
     private final NewFileMenuCommand newFileMenuCommand;
     private final OpenFileMenuCommand openFileMenuCommand;
@@ -26,9 +28,9 @@ public class FileMenuDispatcher implements Initializable {
     private @FXML MenuItem fileSaveAs;
     private @FXML MenuItem fileQuit;
 
-    public FileMenuDispatcher() {
+    public FileMenuDispatcher(final ImageEditor imageEditor) {
         this.newFileMenuCommand = new NewFileMenuCommand();
-        this.openFileMenuCommand = new OpenFileMenuCommand();
+        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor);
         this.saveFileMenuCommand = new SaveFileMenuCommand();
         this.saveFileAsMenuCommand = new SaveFileAsMenuCommand();
         this.quitMenuCommand = new QuitMenuCommand();
@@ -59,10 +61,14 @@ public class FileMenuDispatcher implements Initializable {
         quitMenuCommand.execute();
     }
 
-
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        fileNew.setOnAction(this::newFile);
+        fileOpen.setOnAction(this::openFile);
+        fileSave.setOnAction(this::saveFile);
+        fileSaveAs.setOnAction(this::saveFileAs);
+        fileQuit.setOnAction(this::quit);
+
         fileNew.textProperty().set("new");
         fileOpen.textProperty().set("open");
         fileSave.textProperty().set("save");
@@ -93,6 +99,4 @@ public class FileMenuDispatcher implements Initializable {
                 KeyCombination.SHIFT_DOWN
         ));
     }
-
-
 }
