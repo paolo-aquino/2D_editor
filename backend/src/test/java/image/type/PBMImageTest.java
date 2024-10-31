@@ -9,7 +9,7 @@ public class PBMImageTest {
 
     @Test
     void testGetAndSetPixels(){
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 3, 3);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 3, 3, 1);
 
         pbmImage.setPixel(1, 1, new int[]{0});
         Assertions.assertEquals(0, pbmImage.getPixel(1, 1)[0]);

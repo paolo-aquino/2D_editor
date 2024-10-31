@@ -8,8 +8,8 @@ import ch.supsi.project.backend.images.memento.MementoImageFile;
 
 public class PBMImage extends ImageFile {
     private boolean[][] pixels;
-    public PBMImage(ImageType imageType, String fileName, int width, int height) {
-        super(imageType, fileName, width, height);
+    public PBMImage(ImageType imageType, String fileName, int width, int height, int maxColor) {
+        super(imageType, fileName, width, height, maxColor);
         this.pixels = new boolean[width][height];
     }
 
@@ -35,7 +35,7 @@ public class PBMImage extends ImageFile {
 
     @Override
     public ImageFile save() {
-        PBMImage memento = new PBMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        PBMImage memento = new PBMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight(), this.getMaxColor());
         memento.restore(this);
         return memento;
     }

@@ -12,15 +12,19 @@ public abstract class ImageFile implements MementoImageFile {
     private String fileName;
     private int width;
     private int height;
+
+    // Used when saving the file has the max color value can change depending on the file
+    private int maxColor;
     //endregion
     //endregion
 
     //region Constructors
-    public ImageFile(ImageType imageType, String fileName, int width, int height) {
+    public ImageFile(ImageType imageType, String fileName, int width, int height, int maxColor) {
         this.imageType = imageType;
         this.fileName = fileName;
         this.width = width;
         this.height = height;
+        this.maxColor = maxColor;
     }
     //endregion
 
@@ -44,6 +48,10 @@ public abstract class ImageFile implements MementoImageFile {
         return height;
     }
 
+    public int getMaxColor() {
+        return maxColor;
+    }
+
     public void setFileName(String fileName) {
         this.fileName = fileName;
     }
@@ -54,6 +62,10 @@ public abstract class ImageFile implements MementoImageFile {
 
     public void setHeight(int height) {
         this.height = height;
+    }
+
+    public void setMaxColor(int maxColor) {
+        this.maxColor = maxColor;
     }
 
     //Methods for pixel manipulation

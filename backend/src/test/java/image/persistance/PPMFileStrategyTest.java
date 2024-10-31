@@ -21,7 +21,7 @@ public class PPMFileStrategyTest {
 
     @Test
     void testConvertPGMToPPM() {
-        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 2, 2);
+        PGMImage pgmImage = new PGMImage(ImageType.PGM, "test.pgm", 2, 2, 255);
         pgmImage.setPixel(0, 0, new int[]{100});
         pgmImage.setPixel(1, 0, new int[]{150});
         pgmImage.setPixel(0, 1, new int[]{200});
@@ -40,7 +40,7 @@ public class PPMFileStrategyTest {
 
     @Test
     void testConvertPBMToPPM() {
-        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 2, 2);
+        PBMImage pbmImage = new PBMImage(ImageType.PBM, "test.pbm", 2, 2, 1);
         pbmImage.setPixel(0, 0, new int[]{1}); // White pixel
         pbmImage.setPixel(1, 0, new int[]{0}); // Black pixel
         pbmImage.setPixel(0, 1, new int[]{1}); // White pixel
@@ -59,7 +59,7 @@ public class PPMFileStrategyTest {
 
     @Test
     void testConvertPPMToPPM() {
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 2, 2);
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 2, 2, 1);
         ppmImage.setPixel(0, 0, new int[]{255, 0, 0});   // Red pixel
         ppmImage.setPixel(1, 0, new int[]{0, 255, 0});   // Green pixel
         ppmImage.setPixel(0, 1, new int[]{0, 0, 255});   // Blue pixel

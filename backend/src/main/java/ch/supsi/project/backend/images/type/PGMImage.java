@@ -6,8 +6,8 @@ import ch.supsi.project.backend.images.persistance.Converter;
 
 public class PGMImage extends ImageFile {
     private int[][] pixels;
-    public PGMImage(ImageType imageType, String fileName, int width, int height) {
-        super(imageType, fileName, width, height);
+    public PGMImage(ImageType imageType, String fileName, int width, int height, int maxColor) {
+        super(imageType, fileName, width, height, maxColor);
         pixels = new int[width][height];
     }
 
@@ -35,7 +35,7 @@ public class PGMImage extends ImageFile {
 
     @Override
     public ImageFile save() {
-        PGMImage memento = new PGMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight());
+        PGMImage memento = new PGMImage(this.getImageType(), this.getFileName(), this.getWidth(), this.getHeight(), this.getMaxColor());
         memento.restore(this);
         return memento;
     }

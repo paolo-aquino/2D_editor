@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 public class PPMImageTest {
     @Test
     void testSetAndGetPixels(){
-        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 3,3);
+        PPMImage ppmImage = new PPMImage(ImageType.PPM, "test.ppm", 3,3, 255);
 
         ppmImage.setPixel(0,0, new int[]{100, 150, 200});
         int[] pixel = ppmImage.getPixel(0,0);
