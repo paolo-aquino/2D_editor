@@ -1,6 +1,8 @@
 package ch.supsi.project.frontend.command;
 
+import ch.supsi.project.backend.images.type.ImageFile;
 import ch.supsi.project.frontend.ConfirmationPopup;
+import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.model.ImageEditor;
 import ch.supsi.project.frontend.preference.UserPreferences;
 import javafx.stage.FileChooser;
@@ -9,9 +11,11 @@ import java.io.File;
 
 public class OpenFileMenuCommand implements MenuCommand {
     private final ImageEditor imageEditor;
+    private final ImageController imageController;
 
-    public OpenFileMenuCommand(ImageEditor imageEditor) {
+    public OpenFileMenuCommand(ImageEditor imageEditor, ImageController imageController) {
         this.imageEditor = imageEditor;
+        this.imageController = imageController;
     }
 
     @Override
@@ -30,10 +34,9 @@ public class OpenFileMenuCommand implements MenuCommand {
             File file = fileChooser.showOpenDialog(null);
 
             if(file != null){
-                imageEditor.loadImage(file.toPath());
+                ImageFile imageFile = imageEditor.loadImage(file.toPath());
+                imageController.setImage(imageFile);
             }
         }
-
     }
-
 }

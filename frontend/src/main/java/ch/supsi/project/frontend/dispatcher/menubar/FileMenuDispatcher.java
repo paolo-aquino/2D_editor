@@ -1,11 +1,10 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.*;
+import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import ch.supsi.project.frontend.model.ImageEditor;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
@@ -28,46 +27,21 @@ public class FileMenuDispatcher implements DispatcherHandler {
     private @FXML MenuItem fileSaveAs;
     private @FXML MenuItem fileQuit;
 
-    public FileMenuDispatcher(final ImageEditor imageEditor) {
+    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController) {
         this.newFileMenuCommand = new NewFileMenuCommand();
-        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor);
+        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor, imageController);
         this.saveFileMenuCommand = new SaveFileMenuCommand();
         this.saveFileAsMenuCommand = new SaveFileAsMenuCommand();
         this.quitMenuCommand = new QuitMenuCommand();
     }
 
-    @FXML
-    public void newFile(ActionEvent event) {
-        newFileMenuCommand.execute();
-    }
-
-    @FXML
-    public void openFile(ActionEvent event) {
-        openFileMenuCommand.execute();
-    }
-
-    @FXML
-    public void saveFile(ActionEvent event) {
-        saveFileMenuCommand.execute();
-    }
-
-    @FXML
-    public void saveFileAs(ActionEvent event) {
-        saveFileAsMenuCommand.execute();
-    }
-
-    @FXML
-    public void quit(ActionEvent event) {
-        quitMenuCommand.execute();
-    }
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        fileNew.setOnAction(this::newFile);
-        fileOpen.setOnAction(this::openFile);
-        fileSave.setOnAction(this::saveFile);
-        fileSaveAs.setOnAction(this::saveFileAs);
-        fileQuit.setOnAction(this::quit);
+        fileNew.setOnAction(e -> newFileMenuCommand.execute());
+        fileOpen.setOnAction(e -> openFileMenuCommand.execute());
+        fileSave.setOnAction(e-> saveFileMenuCommand.execute());
+        fileSaveAs.setOnAction(e -> saveFileAsMenuCommand.execute());
+        fileQuit.setOnAction(e -> quitMenuCommand.execute());
 
         fileNew.textProperty().set("new");
         fileOpen.textProperty().set("open");

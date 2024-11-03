@@ -4,6 +4,7 @@ import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.memento.MementoImageFile;
 import ch.supsi.project.backend.images.persistance.Converter;
 
+
 public abstract class ImageFile implements MementoImageFile {
 
     //region Fields
@@ -90,7 +91,6 @@ public abstract class ImageFile implements MementoImageFile {
     public abstract <T extends ImageFile> T accept(Converter<T> converter);
 
     public abstract void accept(Visitor visitor);
-
     //endregion
     //endregion
 }

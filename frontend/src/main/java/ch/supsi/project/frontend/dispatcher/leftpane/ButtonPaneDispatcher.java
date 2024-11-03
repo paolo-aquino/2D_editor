@@ -1,36 +1,37 @@
 package ch.supsi.project.frontend.dispatcher.leftpane;
 
+import ch.supsi.project.backend.Controller.EditController;
 import ch.supsi.project.frontend.command.FlipButtonCommand;
 import ch.supsi.project.frontend.command.NegativeButtonCommand;
 import ch.supsi.project.frontend.command.RotateButtonCommand;
-import javafx.event.ActionEvent;
+import ch.supsi.project.frontend.controller.ImageController;
+import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.model.ImageEditor;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-public class ButtonPaneDispatcher {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class ButtonPaneDispatcher implements DispatcherHandler {
     private final FlipButtonCommand flipButtonCommand;
     private final NegativeButtonCommand negativeButtonCommand;
     private final RotateButtonCommand rotateButtonCommand;
 
-    @FXML private Button flipButton; // Reference to the button defined in FXML
+    @FXML private Button flipButton;
     @FXML private Button negativeButton;
     @FXML private Button rotateButton;
 
-    public ButtonPaneDispatcher() {
-        this.flipButtonCommand = new FlipButtonCommand();
-        this.negativeButtonCommand = new NegativeButtonCommand();
-        this.rotateButtonCommand = new RotateButtonCommand();
+    public ButtonPaneDispatcher(final ImageEditor imageEditor, final ImageController imageController) {
+        this.flipButtonCommand = new FlipButtonCommand(imageEditor, imageController);
+        this.negativeButtonCommand = new NegativeButtonCommand(imageEditor, imageController);
+        this.rotateButtonCommand = new RotateButtonCommand(imageEditor, imageController);
     }
 
-    public void FlipDescription(ActionEvent actionEvent) {
-        flipButtonCommand.execute();
-    }
-
-    public void NegativeDescription(ActionEvent actionEvent) {
-        negativeButtonCommand.execute();
-    }
-
-    public void RotateDescription(ActionEvent actionEvent) {
-        rotateButtonCommand.execute();
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        flipButton.setOnAction(e -> flipButtonCommand.execute());
+        negativeButton.setOnAction(e -> negativeButtonCommand.execute());
+        rotateButton.setOnAction(e -> rotateButtonCommand.execute());
     }
 }

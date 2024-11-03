@@ -1,7 +1,12 @@
 package ch.supsi.project.frontend;
 
+//backend
+import ch.supsi.project.backend.Controller.*;
+
+import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import ch.supsi.project.frontend.dispatcher.centerpane.ImageViewDispatcher;
+import ch.supsi.project.frontend.dispatcher.leftpane.ButtonPaneDispatcher;
 import ch.supsi.project.frontend.dispatcher.menubar.EditMenuDispatcher;
 import ch.supsi.project.frontend.dispatcher.menubar.FileMenuDispatcher;
 import ch.supsi.project.frontend.dispatcher.menubar.HelpMenuDispatcher;
@@ -33,10 +38,20 @@ import java.util.Objects;
 public class AppFx extends Application {
     private final UserPreferences userPreferences;
     private final ImageEditor imageEditor;
+    private final ImageController imageController;
+
+    private final EditControllerInterface editController;
+    private final LoadSaveControllerInterface loadSaveController;
+    private final UndoControllerInterface undoController;
 
     public AppFx() {
         userPreferences = UserPreferences.getInstance();
         imageEditor = ImageEditor.getInstance();
+        imageController = new ImageController();
+
+        editController = EditController.getInstance();
+        loadSaveController = LoadSaveController.getInstance();
+        undoController = UndoController.getInstance();
     }
 
     @Override
@@ -45,6 +60,7 @@ public class AppFx extends Application {
 
         StackPane imageView = imageViewInit();
         MenuBar menuBar = menuBarInit();
+
         VBox leftPane = leftPaneInit();
         VBox rightPane = rigthPaneInit();
 
@@ -65,10 +81,14 @@ public class AppFx extends Application {
 
     private StackPane imageViewInit() throws IOException {
         FXMLLoader imageViewLoader = new FXMLLoader(AppFx.class.getResource("/centerpane/imageview.fxml")); // Update the path
-        imageViewLoader.setController(new ImageViewDispatcher()); // Set the controller
+        imageViewLoader.setController(new ImageViewDispatcher(imageController)); // Set the controller
 
-        return imageViewLoader.load();
+        StackPane stackPane = imageViewLoader.load();
+        //stackPane.setStyle("-fx-background-color: gray;"); // Set background to gray
+
+        return stackPane;
     }
+
 
     private VBox rigthPaneInit() {
         VBox rigthPane = new VBox();
@@ -194,8 +214,8 @@ public class AppFx extends Application {
         menuBar.setUseSystemMenuBar(true);
 
         menuBar.getMenus().addAll(
-                loadMenu("/menubar/filemenu.fxml", "File", new FileMenuDispatcher(imageEditor)),
-                loadMenu("/menubar/editmenu.fxml", "Edit", new EditMenuDispatcher()),
+                loadMenu("/menubar/filemenu.fxml", "File", new FileMenuDispatcher(imageEditor, imageController)),
+                loadMenu("/menubar/editmenu.fxml", "Edit", new EditMenuDispatcher(imageEditor, imageController)),
                 loadMenu("/menubar/helpmenu.fxml", "Help", new HelpMenuDispatcher())
         );
 
@@ -214,6 +234,7 @@ public class AppFx extends Application {
         // Load the button pane
         URL buttonPaneUrl = AppFx.class.getResource("/leftpane/buttonpane.fxml");
         FXMLLoader loader = new FXMLLoader(buttonPaneUrl);
+        loader.setController(new ButtonPaneDispatcher(imageEditor, imageController));
         HBox buttonPane = loader.load(); // Load the FXML content
         leftPane.getChildren().add(buttonPane); // Add button pane to VBox
 

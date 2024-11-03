@@ -10,15 +10,11 @@ import ch.supsi.project.backend.images.type.ImageFile;
 
 public class EditController extends Controller implements EditControllerInterface{
     private static EditController instance;
-    private Visitor flip;
-    private Visitor negative;
-    private Visitor rotate;
+    private EditInvoker editInvoker;
     private CaretakerInterface caretakerInterface;
 
     private EditController() {
-        this.flip= VisitorFlip.getInstance();
-        this.negative= VisitorNegative.getInstance();
-        this.rotate= VisitorRotate.getInstance();
+        this.editInvoker= EditInvoker.getInstance();
         this.caretakerInterface= ImageCareTaker.getInstance();
     }
     public static EditController getInstance() {
@@ -30,15 +26,15 @@ public class EditController extends Controller implements EditControllerInterfac
 
     public void flip(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        imageFile.accept(flip);
+       this.editInvoker.flip(imageFile);
     }
     public void negative(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        imageFile.accept(negative);
+      this.editInvoker.negative(imageFile);
     }
     public void rotate(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        imageFile.accept(rotate);
+        this.editInvoker.rotate(imageFile);
     }
 
 }

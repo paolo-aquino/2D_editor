@@ -2,9 +2,7 @@ package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.ShowAboutMenuCommand;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCodeCombination;
 
@@ -23,14 +21,9 @@ public class HelpMenuDispatcher implements DispatcherHandler {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        helpAbout.setOnAction(this::showAbout);
+        helpAbout.setOnAction(e -> showAboutMenuCommand.execute());
 
         helpAbout.setText("About");
         helpAbout.setAccelerator(new KeyCodeCombination(javafx.scene.input.KeyCode.F1));
-    }
-
-    @FXML
-    public void showAbout(ActionEvent e) {
-        showAboutMenuCommand.execute();
     }
 }

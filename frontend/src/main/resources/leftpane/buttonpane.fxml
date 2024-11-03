@@ -5,10 +5,9 @@
 <?import javafx.scene.layout.*?>
 
 <HBox spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ch.supsi.project.frontend.dispatcher.leftpane.ButtonPaneDispatcher"
       style="-fx-background-color: gray; -fx-border-width: 5px 5px 5px 5px; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-style: solid; -fx-border-color: transparent;">
 
-    <Button fx:id="flipButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#FlipDescription">
+    <Button fx:id="flipButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
         <tooltip>
             <Tooltip text="Flip" />
         </tooltip>
@@ -19,7 +18,7 @@
         </graphic>
     </Button>
 
-    <Button fx:id="negativeButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#NegativeDescription">
+    <Button fx:id="negativeButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
         <tooltip>
             <Tooltip text="Negative" />
         </tooltip>
@@ -30,7 +29,7 @@
         </graphic>
     </Button>
 
-    <Button fx:id="rotateButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray" onAction="#RotateDescription">
+    <Button fx:id="rotateButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
         <tooltip>
             <Tooltip text="Rotate" />
         </tooltip>

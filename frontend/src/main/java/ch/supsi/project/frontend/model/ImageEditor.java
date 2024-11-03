@@ -1,19 +1,22 @@
 package ch.supsi.project.frontend.model;
 
-import ch.supsi.project.backend.Controller.LoadSaveController;
-import ch.supsi.project.backend.Controller.LoadSaveControllerInterface;
+import ch.supsi.project.backend.Controller.*;
 import ch.supsi.project.backend.images.type.ImageFile;
 
 import java.nio.file.Path;
 
-public class ImageEditor implements ImageEditorHandler{
+public class ImageEditor implements ImageEditorHandler, ImageOperationHandler, ImageUndoHandler{
     private static ImageEditor instance;
 
     private Path currentImagePath;
     private final LoadSaveControllerInterface loadSaveController;
+    private final EditControllerInterface editController;
+    private final UndoControllerInterface undoController;
 
     private ImageEditor() {
         loadSaveController = LoadSaveController.getInstance();
+        editController = EditController.getInstance();
+        undoController = UndoController.getInstance();
     }
 
     public static ImageEditor getInstance() {
@@ -49,4 +52,23 @@ public class ImageEditor implements ImageEditorHandler{
     }
 
 
+    @Override
+    public void flip(ImageFile imageFile) {
+        editController.flip(imageFile);
+    }
+
+    @Override
+    public void negative(ImageFile imageFile) {
+        editController.negative(imageFile);
+    }
+
+    @Override
+    public void rotate(ImageFile imageFile) {
+        editController.rotate(imageFile);
+    }
+
+    @Override
+    public void undo(ImageFile imageFile) {
+        undoController.undo(imageFile);
+    }
 }

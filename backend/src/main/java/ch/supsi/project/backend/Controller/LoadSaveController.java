@@ -2,22 +2,19 @@ package ch.supsi.project.backend.Controller;
 
 import ch.supsi.project.backend.images.memento.CaretakerInterface;
 import ch.supsi.project.backend.images.memento.ImageCareTaker;
-import ch.supsi.project.backend.images.persistance.FileSystemManager;
-import ch.supsi.project.backend.images.persistance.FileSystemManagerInterface;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-import java.io.IOException;
 import java.nio.file.Path;
 
 public class LoadSaveController extends Controller implements LoadSaveControllerInterface {
     private static LoadSaveController instance;
 
-    private static FileSystemManagerInterface fileSystemManagerInterface;
-    private static CaretakerInterface caretakerInterface;
+    private LoadSaveInvoker loadSaveInvoker;
+    private CaretakerInterface caretakerInterface;
 
     private LoadSaveController() {
-        fileSystemManagerInterface = FileSystemManager.getInstance();
-        caretakerInterface = ImageCareTaker.getInstance();
+        this.loadSaveInvoker = LoadSaveInvoker.getInstance();
+        this.caretakerInterface = ImageCareTaker.getInstance();
     }
 
     public static LoadSaveController getInstance() {
@@ -28,27 +25,15 @@ public class LoadSaveController extends Controller implements LoadSaveController
     }
 
      public ImageFile loadImage(Path filePath) {
-        try {
-            return fileSystemManagerInterface.loadImage(filePath.toAbsolutePath().toString());
-        }  catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
+        caretakerInterface.reInitialize();
+        return this.loadSaveInvoker.loadImage(filePath);
     }
 
     public void saveImage(ImageFile image, Path filePath) {
-        try {
-            fileSystemManagerInterface.saveImage(image, filePath.toAbsolutePath().toString());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        this.loadSaveInvoker.saveImage(image, filePath.toAbsolutePath());
     }
 
     public void saveImageAs(ImageFile imageFile, Path filePath) {
-        try {
-            fileSystemManagerInterface.saveImageAs(imageFile, filePath.toAbsolutePath().toString());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        this.loadSaveInvoker.saveImageAs(imageFile, filePath.toAbsolutePath());
     }
 }
