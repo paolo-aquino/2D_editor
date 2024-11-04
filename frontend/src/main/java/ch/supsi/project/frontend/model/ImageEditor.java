@@ -31,6 +31,11 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
     }
 
     @Override
+    public void setCurrentImagePath(Path currentImagePath) {
+        this.currentImagePath = currentImagePath;
+    }
+
+    @Override
     public void newPage() {
 
     }

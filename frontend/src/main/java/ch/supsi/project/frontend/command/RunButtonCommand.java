@@ -17,9 +17,10 @@ public class RunButtonCommand implements MenuCommand {
     @Override
     public void execute() {
         for(ImageOperation operation : listViewController.getOperations()) {
-            System.out.println(operation);
             operation.execute(imageController.getImage());
             imageController.notifyObservers();
         }
+
+        listViewController.resetImageOperation();
     }
 }

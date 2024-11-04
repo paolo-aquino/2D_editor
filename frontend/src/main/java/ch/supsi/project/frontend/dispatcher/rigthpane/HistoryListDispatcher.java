@@ -33,6 +33,9 @@ public class HistoryListDispatcher implements DispatcherHandler, HistoryListObse
 
     @Override
     public void update(ImageOperation imageOperation) {
-        list.add(imageOperation);
+        if(imageOperation != null)
+            list.add(imageOperation);
+        else
+            list.clear();
     }
 }

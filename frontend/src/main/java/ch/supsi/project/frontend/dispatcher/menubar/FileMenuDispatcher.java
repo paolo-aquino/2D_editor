@@ -30,8 +30,8 @@ public class FileMenuDispatcher implements DispatcherHandler {
     public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController) {
         this.newFileMenuCommand = new NewFileMenuCommand();
         this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor, imageController);
-        this.saveFileMenuCommand = new SaveFileMenuCommand();
-        this.saveFileAsMenuCommand = new SaveFileAsMenuCommand();
+        this.saveFileMenuCommand = new SaveFileMenuCommand(imageEditor, imageController);
+        this.saveFileAsMenuCommand = new SaveFileAsMenuCommand(imageEditor, imageController);
         this.quitMenuCommand = new QuitMenuCommand();
     }
 

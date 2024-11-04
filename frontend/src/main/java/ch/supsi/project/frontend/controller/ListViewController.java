@@ -36,6 +36,11 @@ public class ListViewController {
         notifyObservers();
     }
 
+    public void resetImageOperation() {
+        addImageOperation(null);
+        operations.clear();
+    }
+
     public List<ImageOperation> getOperations() {
         return operations;
     }

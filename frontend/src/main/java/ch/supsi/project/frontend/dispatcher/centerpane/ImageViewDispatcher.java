@@ -1,5 +1,6 @@
 package ch.supsi.project.frontend.dispatcher.centerpane;
 
+import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
 import ch.supsi.project.backend.images.type.ImageFile;
 import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
@@ -10,6 +11,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -32,6 +34,13 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
     @Override
     public void update(ImageFile imageFile) {
         message.setVisible(false);
+
+        PPMFileStrategy a = PPMFileStrategy.getInstance();
+        try {
+            imageFile = a.convert(imageFile, "");
+        } catch (IOException e) {
+
+        }
 
         // Set canvas size to match the image dimensions
         imageCanvas.setWidth(imageFile.getWidth());
@@ -56,7 +65,6 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
         imageCanvas.setVisible(true);
     }
 
-
     private Color getColorFromPixel(int[] pixelValues, int maxColor) {
         double red = (double) pixelValues[0] / maxColor;   // Ensure maxColor is 255 for typical RGB
         double green = (double) pixelValues[1] / maxColor;
@@ -69,5 +77,4 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
 
         return new Color(red, green, blue, 1.0);
     }
-
 }

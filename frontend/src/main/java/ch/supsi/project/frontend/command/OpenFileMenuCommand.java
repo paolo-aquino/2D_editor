@@ -35,6 +35,7 @@ public class OpenFileMenuCommand implements MenuCommand {
 
             if(file != null){
                 ImageFile imageFile = imageEditor.loadImage(file.toPath());
+                imageEditor.setCurrentImagePath(file.toPath());
                 imageController.setImage(imageFile);
             }
         }

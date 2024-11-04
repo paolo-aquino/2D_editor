@@ -7,6 +7,7 @@ import java.nio.file.Path;
 
 public interface ImageEditorHandler {
     Path getCurrentImagePath();
+    void setCurrentImagePath(Path currentImagePath);
     void newPage();
     public ImageFile loadImage(Path filePath);
     public void saveImage(ImageFile image);
