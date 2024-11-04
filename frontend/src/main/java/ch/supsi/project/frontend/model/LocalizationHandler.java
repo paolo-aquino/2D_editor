@@ -9,4 +9,5 @@ public interface LocalizationHandler{
     Locale getLocale();
     ResourceBundle getResourceBundle();
     String localize(String key);
+    boolean isInitialized();
 }

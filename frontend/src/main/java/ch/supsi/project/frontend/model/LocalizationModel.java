@@ -8,6 +8,8 @@ public class LocalizationModel implements LocalizationHandler{
 
     private static LocalizationModel instance;
 
+    private boolean initialized;
+
     private String bundleName;
 
     private Locale locale;
@@ -15,7 +17,7 @@ public class LocalizationModel implements LocalizationHandler{
     private ResourceBundle resourceBundle;
 
     protected LocalizationModel() {
-
+        this.initialized = false;
     }
 
     public static LocalizationModel getInstance() {
@@ -30,6 +32,7 @@ public class LocalizationModel implements LocalizationHandler{
         this.bundleName = bundleName;
         this.locale = locale;
         this.resourceBundle = ResourceBundle.getBundle(bundleName, locale);
+        this.initialized = true;
     }
 
     @Override
@@ -58,6 +61,11 @@ public class LocalizationModel implements LocalizationHandler{
         }
 
         return translation;
+    }
+
+    @Override
+    public boolean isInitialized() {
+        return this.initialized;
     }
 
 }
