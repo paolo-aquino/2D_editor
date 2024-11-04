@@ -56,6 +56,7 @@ public class AppFx extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        System.out.println("START");
         BorderPane borderPane = new BorderPane();
 
         StackPane imageView = imageViewInit();
