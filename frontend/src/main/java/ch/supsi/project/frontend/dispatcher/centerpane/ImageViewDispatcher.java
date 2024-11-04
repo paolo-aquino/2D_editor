@@ -14,12 +14,12 @@ import java.util.ResourceBundle;
 public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
     private final ImageController imageController;
 
+    @FXML private Label message;
+    @FXML private ImageView imageView;
+
     public ImageViewDispatcher(ImageController imageController) {
         this.imageController = imageController;
     }
-
-    @FXML private Label message;
-    @FXML private ImageView imageView;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" prefHeight="200.0" maxHeight="200.0">
+    <ScrollPane fitToWidth="true" prefHeight="200.0" maxHeight="200.0">
+        <ListView fx:id="listView" />
+    </ScrollPane>
+</VBox>

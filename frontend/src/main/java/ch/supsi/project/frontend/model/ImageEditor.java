@@ -5,17 +5,16 @@ import ch.supsi.project.backend.images.type.ImageFile;
 
 import java.nio.file.Path;
 
-public class ImageEditor implements ImageEditorHandler, ImageOperationHandler, ImageUndoHandler{
+public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
     private static ImageEditor instance;
 
     private Path currentImagePath;
     private final LoadSaveControllerInterface loadSaveController;
-    private final EditControllerInterface editController;
     private final UndoControllerInterface undoController;
+
 
     private ImageEditor() {
         loadSaveController = LoadSaveController.getInstance();
-        editController = EditController.getInstance();
         undoController = UndoController.getInstance();
     }
 
@@ -48,23 +47,7 @@ public class ImageEditor implements ImageEditorHandler, ImageOperationHandler, I
 
     @Override
     public void saveImageAs(ImageFile imageFile, Path filePath) {
-        loadSaveController.saveImageAs(imageFile,filePath);
-    }
-
-
-    @Override
-    public void flip(ImageFile imageFile) {
-        editController.flip(imageFile);
-    }
-
-    @Override
-    public void negative(ImageFile imageFile) {
-        editController.negative(imageFile);
-    }
-
-    @Override
-    public void rotate(ImageFile imageFile) {
-        editController.rotate(imageFile);
+        loadSaveController.saveImageAs(imageFile, filePath);
     }
 
     @Override
