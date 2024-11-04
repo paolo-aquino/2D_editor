@@ -1,7 +1,6 @@
 package ch.supsi.project.frontend.controller;
 
 import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.frontend.logic.ImageFx;
 import ch.supsi.project.frontend.observer.ImageObserver;
 
 import java.util.ArrayList;
@@ -24,7 +23,7 @@ public class ImageController {
     // Notify all observers about the image update
     public void notifyObservers() {
         for (ImageObserver observer : observers) {
-            observer.update(ImageFx.toWritableImage(image));
+            observer.update(image);
         }
     }
 

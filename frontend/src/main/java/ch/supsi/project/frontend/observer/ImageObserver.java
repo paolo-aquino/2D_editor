@@ -1,7 +1,7 @@
 package ch.supsi.project.frontend.observer;
 
-import javafx.scene.image.WritableImage;
+import ch.supsi.project.backend.images.type.ImageFile;
 
 public interface ImageObserver {
-    void update(WritableImage image);
+    void update(ImageFile image);
 }

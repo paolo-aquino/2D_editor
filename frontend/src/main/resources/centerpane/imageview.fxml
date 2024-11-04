@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.image.Image?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
 
-<?import javafx.scene.control.Label?>
 <StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
     <!-- Placeholder text when no image is present -->
     <Label fx:id="message"/>
 
-    <!-- ImageView for displaying the image -->
-    <ImageView fx:id="imageView" fitWidth="400" preserveRatio="true" visible="false">
-    </ImageView>
+    <!-- Canvas for displaying the image -->
+    <Canvas fx:id="imageCanvas" width="400" height="400" visible="false"/>
 </StackPane>

@@ -6,7 +6,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class LocalizationController {
-
+//
 //    private LocalizationHandler localizationHandler;
 //
 //    public LocalizationController(LocalizationHandler localizationHandler) {
