@@ -15,7 +15,8 @@ public class LocalizationTest {
     @BeforeEach
     void setUp() {
         localizationModel = LocalizationModel.getInstance();
-        localizationController = new LocalizationController(localizationModel);
+        localizationController = LocalizationController.getInstance();
+        localizationController.init(localizationModel);
     }
 
     @Test
