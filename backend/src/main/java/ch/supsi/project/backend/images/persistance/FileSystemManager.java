@@ -31,7 +31,7 @@ public class FileSystemManager implements FileSystemManagerInterface{
 
     public void saveImageAs(ImageFile imageFile, String filePath) throws IOException {
         FileOperationStrategy imageStrategy = FileType.getFromFilePath(filePath).getStrategy();
-        ImageFile image = imageStrategy.convert(imageFile, filePath);
+        ImageFile image = imageStrategy.convert(imageFile);
         saveImage(image, filePath);
     }
 }

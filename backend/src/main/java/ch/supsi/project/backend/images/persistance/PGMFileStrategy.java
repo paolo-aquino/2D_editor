@@ -107,7 +107,7 @@ public class PGMFileStrategy implements FileOperationStrategy, Converter<PGMImag
     }
 
     @Override
-    public ImageFile convert(ImageFile image, String filePath) throws IOException {
+    public ImageFile convert(ImageFile image) throws IOException {
         return image.accept(this);
     }
 
