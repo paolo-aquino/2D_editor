@@ -37,7 +37,7 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
 
         PPMFileStrategy a = PPMFileStrategy.getInstance();
         try {
-            imageFile = a.convert(imageFile, "");
+            imageFile = a.convert(imageFile);
         } catch (IOException e) {
 
         }
