@@ -36,21 +36,6 @@ public class LocalizationModel implements LocalizationHandler{
     }
 
     @Override
-    public String getBundleName() {
-        return this.bundleName;
-    }
-
-    @Override
-    public Locale getLocale() {
-        return this.locale;
-    }
-
-    @Override
-    public ResourceBundle getResourceBundle() {
-        return this.resourceBundle;
-    }
-
-    @Override
     public String localize(String key) {
         String translation;
 

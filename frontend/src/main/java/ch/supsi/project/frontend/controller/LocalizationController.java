@@ -13,29 +13,6 @@ public class LocalizationController {
         this.localizationHandler = localizationHandler;
     }
 
-    public String getBundleName(){
-        if (localizationHandler.isInitialized()){
-            return localizationHandler.getBundleName();
-        }
-
-        return null;
-    }
-
-    public Locale getLocale(){
-        if (localizationHandler.isInitialized()){
-            return localizationHandler.getLocale();
-        }
-        return null;
-    }
-
-    public ResourceBundle getBundle(){
-        if (localizationHandler.isInitialized()){
-            return localizationHandler.getResourceBundle();
-        }
-
-        return null;
-    }
-
     public String localize(String key){
         if (key == null || key.isEmpty()){
             return "";
