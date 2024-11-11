@@ -23,13 +23,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 public class AppFx extends Application {
-    private static final String DARK_STYLE = "-fx-background-color: #3b3b3b;";
-    private static final String BORDER_STYLE = "-fx-border-width: 1px; -fx-border-radius: 10px; " +
-            "-fx-background-radius: 10px; -fx-border-style: solid;";
-
     private static final int SIDE_PANE_WIDTH = 180;
 
     private final UserPreferences userPreferences;
@@ -67,7 +62,7 @@ public class AppFx extends Application {
         stage.setMinWidth(900);
 
         BorderPane borderPane = new BorderPane();
-        borderPane.setStyle("-fx-background-color: gray");
+        borderPane.getStyleClass().add("border-pane");
         Scene scene = new Scene(borderPane, 900, 600);
 
         MenuBar menuBar = menuBarInit();
@@ -80,7 +75,9 @@ public class AppFx extends Application {
         borderPane.setCenter(centerPane);
         borderPane.setRight(rightPane);
 
-        scene.getStylesheets().add(getStylesheetUrl());
+        scene.getStylesheets().add(getStylesheetUrl("/styles/menubar_style.css"));
+        scene.getStylesheets().add(getStylesheetUrl("/styles/borderpane_style.css"));
+        scene.getStylesheets().add(getStylesheetUrl("/styles/panes_style.css"));
 
         stage.setTitle("2D Image Editor");
         stage.setScene(scene);
@@ -108,22 +105,20 @@ public class AppFx extends Application {
         leftPane.prefHeightProperty().bind(stage.heightProperty().subtract(menuBar.heightProperty()));
         leftPane.setPrefWidth(SIDE_PANE_WIDTH);
         leftPane.setMaxWidth(SIDE_PANE_WIDTH);
+        leftPane.getStyleClass().add("side-pane");
 
-        leftPane.setStyle(DARK_STYLE + ";" + BORDER_STYLE);
         leftPane.setAlignment(Pos.TOP_CENTER);
         leftPane.setSpacing(20);
 
         HBox toolbar = loadFXML(
                 "/leftpane/toolbar.fxml",
-                new ToolbarDispatcher(imageEditor, imageController, instructionController, localizationController),
-                HBox.class
+                new ToolbarDispatcher(imageEditor, imageController, instructionController, localizationController)
         );
         toolbar.setAlignment(Pos.CENTER);
 
         VBox instructionBox = loadFXML(
                 "/leftpane/instruction.fxml",
-                new InstructionDispatcher(instructionController, pipelineListController, uiElementController, localizationController),
-                VBox.class
+                new InstructionDispatcher(instructionController, pipelineListController, uiElementController, localizationController)
         );
         instructionBox.setAlignment(Pos.CENTER);
 
@@ -150,27 +145,25 @@ public class AppFx extends Application {
 
         StackPane imagePane = loadFXML(
                 "/centerpane/imageview.fxml",
-                new ImageViewDispatcher(imageController, imageVisibleController, localizationController),
-                StackPane.class,
-                node -> node.setStyle("-fx-background-color: gray;")
+                new ImageViewDispatcher(imageController, imageVisibleController, localizationController)
         );
+        imagePane.getStyleClass().add("object-background");
 
         VBox vBox = new VBox();
+        vBox.getStyleClass().add("side-pane");
         vBox.setAlignment(Pos.TOP_CENTER);
-        vBox.setStyle(DARK_STYLE + ";" + BORDER_STYLE);
         vBox.setPrefWidth(300);
 
         Pane resizableLine = new Pane();
         resizableLine.setMaxWidth(vBox.prefWidthProperty().get());
-        resizableLine.setStyle(DARK_STYLE + ";" + BORDER_STYLE); // Styling for visibility
+        resizableLine.getStyleClass().add("side-pane");
         vBox.getChildren().addAll(resizableLine);
 
         VBox logBox = loadFXML(
                 "/centerpane/logHistory.fxml",
-                new LogHistoryDispatcher(logListController),
-                VBox.class,
-                node -> node.setStyle("-fx-background-color: gray;")
+                new LogHistoryDispatcher(logListController)
         );
+        logBox.getStyleClass().add("object-background");
 
         vBox.getChildren().addAll(logBox);
 
@@ -206,28 +199,25 @@ public class AppFx extends Application {
         rightPane.setPrefWidth(SIDE_PANE_WIDTH);
         rightPane.setMaxWidth(SIDE_PANE_WIDTH);
 
-        rightPane.setStyle(DARK_STYLE + ";" + BORDER_STYLE);
+        rightPane.getStyleClass().add("side-pane");
         rightPane.setAlignment(Pos.TOP_CENTER);
 
         addSpacing(rightPane, 10);
 
         VBox historyList = loadFXML(
                 "/rigthpane/historyList.fxml",
-                new PipelineListDispatcher(pipelineListController, pipelineViewController),
-                VBox.class
+                new PipelineListDispatcher(pipelineListController, pipelineViewController)
         );
 
         HBox historyButton = loadFXML(
                 "/rigthpane/historyButton.fxml",
-                new HistoryButtonDispatcher(pipelineViewController, localizationController),
-                HBox.class
+                new HistoryButtonDispatcher(pipelineViewController, localizationController)
         );
         historyButton.setAlignment(Pos.CENTER);
 
         VBox runButton = loadFXML(
                 "/rigthpane/runButton.fxml",
-                new RunButtonDispatcher(pipelineListController, imageController, imageEditor, uiElementController, logListController),
-                VBox.class
+                new RunButtonDispatcher(pipelineListController, imageController, imageEditor, uiElementController, logListController)
         );
         runButton.setAlignment(Pos.CENTER);
 
@@ -241,25 +231,20 @@ public class AppFx extends Application {
         return rightPane;
     }
 
-    private String getStylesheetUrl() {
+    private String getStylesheetUrl(String stylesheetPath) {
         return Objects.requireNonNull(
-                AppFx.class.getResource("/menubar/menuStyle.css")
+                AppFx.class.getResource(stylesheetPath)
         ).toExternalForm();
     }
 
     private Menu createMenu(String fxmlPath, String menuTitle, DispatcherHandler controller)
             throws IOException {
-        Menu menu = loadFXML(fxmlPath, controller, Menu.class);
+        Menu menu = loadFXML(fxmlPath, controller);
         menu.setText(menuTitle);
         return menu;
     }
 
-    private <T> T loadFXML(String fxmlPath, Object controller, Class<T> type) throws IOException {
-        return loadFXML(fxmlPath, controller, type, null);
-    }
-
-    private <T> T loadFXML(String fxmlPath, Object controller, Class<T> type,
-                           Consumer<T> postProcessor) throws IOException {
+    private <T> T loadFXML(String fxmlPath, Object controller) throws IOException {
         URL resource = AppFx.class.getResource(fxmlPath);
         if (resource == null) {
             throw new IOException("FXML file not found: " + fxmlPath);
@@ -267,13 +252,8 @@ public class AppFx extends Application {
 
         FXMLLoader loader = new FXMLLoader(resource);
         loader.setController(controller);
-        T node = loader.load();
 
-        if (postProcessor != null) {
-            postProcessor.accept(node);
-        }
-
-        return node;
+        return loader.load();
     }
 
     private void addSpacing(VBox container, double height) {
