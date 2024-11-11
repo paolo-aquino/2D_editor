@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.text.Text?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
+
+    <Text fx:id="description"  wrappingWidth="150" style="-fx-fill: white"/>
+
+    <Region prefHeight="25"/>
+
+    <VBox fx:id="imageContainer" spacing="10" visible="false" alignment="CENTER">
+        <ImageView fitHeight="100" fitWidth="100" preserveRatio="true">
+            <Image url="@/assets/images/instructionBar/gioconda.png" />
+        </ImageView>
+
+        <Text text="▼"/>
+
+        <ImageView fx:id="image" fitHeight="100" fitWidth="100" preserveRatio="true" />
+    </VBox>
+
+    <Region prefHeight="25"/>
+
+    <Button fx:id="addFunction" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-radius: 10 0 10;" visible="false">
+        <graphic>
+            <ImageView fitHeight="10" fitWidth="10" pickOnBounds="true" preserveRatio="true">
+                <Image url="@/assets/images/plus.png" />
+            </ImageView>
+        </graphic>
+    </Button>
+
+    <Button fx:id="addSecondaryFunction" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-radius: 10 0 10;" visible="false">
+        <graphic>
+            <ImageView fitHeight="10" fitWidth="10" pickOnBounds="true" preserveRatio="true">
+                <Image url="@/assets/images/plus.png" />
+            </ImageView>
+        </graphic>
+    </Button>
+</VBox>

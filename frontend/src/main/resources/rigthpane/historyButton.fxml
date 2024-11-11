@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" style="-fx-background-color: gray; -fx-padding: 0; -fx-spacing: 0;">
+    <Label fx:id="textField"
+               style="-fx-background-color: transparent; -fx-padding: 1px; -fx-border-width: 0;"/>
+
+    <Button fx:id="dropdownButton" text="▼"
+            style="-fx-background-color: gray; -fx-border-width: 0; -fx-padding: 0;"
+            prefWidth="20" alignment="CENTER_RIGHT"/>
+</HBox>
