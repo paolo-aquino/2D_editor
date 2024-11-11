@@ -5,14 +5,14 @@ import ch.supsi.project.backend.images.type.PBMImage;
 import ch.supsi.project.backend.images.type.PGMImage;
 import ch.supsi.project.backend.images.type.PPMImage;
 
-public class VisitorRotate implements Visitor{
-    private static VisitorRotate instance;
+public class VisitorRotateLeft implements Visitor{
+    private static VisitorRotateLeft instance;
 
-    private VisitorRotate() {
+    private VisitorRotateLeft() {
     }
-    public static VisitorRotate getInstance() {
+    public static VisitorRotateLeft getInstance() {
         if (instance == null) {
-            instance = new VisitorRotate();
+            instance = new VisitorRotateLeft();
         }
         return instance;
     }
@@ -41,9 +41,7 @@ public class VisitorRotate implements Visitor{
         for(int y = 0; y<height; ++y){
             for(int x = 0; x<width; ++x){
                 //anticlock wise
-                //tempMatrix[y][(width-1) - x] = image.getPixel(x, y);
-                //clock wise
-                tempMatrix[(height-1)-y][ x] = image.getPixel(x, y);
+                tempMatrix[y][(width-1) - x] = image.getPixel(x, y);
             }
         }
         int newWidth = height;

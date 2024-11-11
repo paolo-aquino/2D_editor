@@ -12,7 +12,6 @@ public class InstructionController {
     private String imagePath;
     private ImageOperation imageOperation;
 
-
     // Add an observer to the list
     public void registerObserver(InstructionObserver observer) {
         observers.add(observer);

@@ -2,15 +2,28 @@ package ch.supsi.project.frontend.controller;
 
 import ch.supsi.project.frontend.model.LocalizationHandler;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class LocalizationController {
 
-    private LocalizationHandler localizationHandler;
+    private static LocalizationHandler localizationHandler;
+    private static LocalizationController localizationController;
 
-    public LocalizationController(LocalizationHandler localizationHandler) {
-        this.localizationHandler = localizationHandler;
+    private LocalizationController(LocalizationHandler localizationHandler) {
+        LocalizationController.localizationHandler = localizationHandler;
+    }
+
+    public static LocalizationController createLocalizationController(LocalizationHandler localizationHandler) {
+        if (localizationController == null) {
+            localizationController = new LocalizationController(localizationHandler);
+        }
+        return localizationController;
+    }
+
+    public static LocalizationController getLocalizationController() {
+        return localizationController;
     }
 
     public String getBundleName(){
@@ -21,11 +34,17 @@ public class LocalizationController {
         return null;
     }
 
-    public Locale getLocale(){
+    public List<Locale> getLocale(){
         if (localizationHandler.isInitialized()){
             return localizationHandler.getLocale();
         }
         return null;
+    }
+
+    public void setLocale(Locale locale) {
+        if (localizationHandler.isInitialized()) {
+            localizationHandler.setLocale(locale);
+        }
     }
 
     public ResourceBundle getBundle(){

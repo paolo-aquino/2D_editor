@@ -5,12 +5,27 @@ package ch.supsi.project.backend.images.type;
 import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.persistance.Converter;
 
+import java.awt.*;
+
 public class PGMImage extends ImageFile {
     private int[][] pixels;
     public PGMImage(ImageType imageType, String fileName, int width, int height, int maxColor) {
         super(imageType, fileName, width, height, maxColor);
         pixels = new int[width][height];
     }
+
+    @Override
+    protected Color getColorForPixel(int x, int y) {
+        int[] pixelValues = this.getPixel(x, y);
+        double grayValue = (double) pixelValues[0] / this.getMaxColor();
+        grayValue = Math.min(1.0, Math.max(0.0, grayValue));  // Clamp value
+
+        // Convert to 0-255 range and cast to int
+        int intGrayValue = (int) (grayValue * 255);
+
+        return new Color(intGrayValue, intGrayValue, intGrayValue);  // RGB values as integers in range [0, 255]
+    }
+
 
     @Override
     public void setPixel(int x, int y, int[] pixelValues) {

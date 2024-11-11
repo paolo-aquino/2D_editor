@@ -5,7 +5,7 @@ package ch.supsi.project.backend.images.type;
 import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.persistance.Converter;
 
-import ch.supsi.project.backend.images.memento.MementoImageFile;
+import java.awt.Color;
 
 public class PBMImage extends ImageFile {
     private boolean[][] pixels;
@@ -14,6 +14,11 @@ public class PBMImage extends ImageFile {
         this.pixels = new boolean[width][height];
     }
 
+    @Override
+    protected Color getColorForPixel(int x, int y) {
+        int[] pixelValues = this.getPixel(x, y);
+        return pixelValues[0] == 1 ? Color.WHITE : Color.BLACK;
+    }
 
     @Override
     public void setPixel(int x, int y, int[] pixelValues) {

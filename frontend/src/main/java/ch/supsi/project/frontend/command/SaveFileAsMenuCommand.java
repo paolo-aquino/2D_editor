@@ -20,7 +20,7 @@ public class SaveFileAsMenuCommand implements MenuCommand {
     @Override
     public void execute() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setInitialDirectory(UserPreferences.getInstance().getUserPreferencesDirectoryPath().toFile());
+        fileChooser.setInitialDirectory(UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile());
         fileChooser.setInitialFileName("test");
         File file = fileChooser.showSaveDialog(null);
 

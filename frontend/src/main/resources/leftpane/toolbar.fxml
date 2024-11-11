@@ -4,38 +4,61 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<HBox spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
-      style="-fx-background-color: gray; -fx-border-width: 5px 5px 5px 5px; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-style: solid; -fx-border-color: transparent;">
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      style="-fx-background-color: gray; -fx-border-width: 5px 5px 5px 5px; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-style: solid; -fx-border-color: transparent;"
+      stylesheets="@/button_style.css">
 
-    <Button fx:id="flipButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
+    <Button fx:id="flipButtonH" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
         <tooltip>
-            <Tooltip text="Flip" />
+            <Tooltip/>
         </tooltip>
         <graphic>
             <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
-                <Image url="@/assets/images/flip_icon.png"/>
+                <Image url="@/assets/images/flip_horizontal.png" smooth="true"/>
             </ImageView>
         </graphic>
     </Button>
 
-    <Button fx:id="negativeButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
+    <Button fx:id="flipButtonV" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
         <tooltip>
-            <Tooltip text="Negative" />
+            <Tooltip/>
         </tooltip>
         <graphic>
             <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
-                <Image url="@/assets/images/negative_icon.png"/>
+                <Image url="@/assets/images/flip_vertical.png" smooth="true"/>
             </ImageView>
         </graphic>
     </Button>
 
-    <Button fx:id="rotateButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0" style="-fx-background-radius: 5; -fx-background-color: gray">
+    <Button fx:id="negativeButton" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
         <tooltip>
-            <Tooltip text="Rotate" />
+            <Tooltip/>
         </tooltip>
         <graphic>
             <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
-                <Image url="@/assets/images/rotate_icon.png"/>
+                <Image url="@/assets/images/negative_icon.png" smooth="true"/>
+            </ImageView>
+        </graphic>
+    </Button>
+
+    <Button fx:id="rotateButtonL" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
+        <tooltip>
+            <Tooltip/>
+        </tooltip>
+        <graphic>
+            <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
+                <Image url="@/assets/images/rotate_left.png" smooth="true"/>
+            </ImageView>
+        </graphic>
+    </Button>
+
+    <Button fx:id="rotateButtonR" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
+        <tooltip>
+            <Tooltip/>
+        </tooltip>
+        <graphic>
+            <ImageView fitHeight="15" fitWidth="15" preserveRatio="true">
+                <Image url="@/assets/images/rotate_right.png" smooth="true"/>
             </ImageView>
         </graphic>
     </Button>

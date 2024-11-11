@@ -1,15 +1,7 @@
 package ch.supsi.project.frontend.model;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-
-public class FlipOperation extends ImageOperation {
-
-    public FlipOperation() {
-        super("Flip image");
-    }
-
-    @Override
-    public void execute(ImageFile imageFile) {
-        getEditController().flip(imageFile);
+public abstract class FlipOperation extends ImageOperation{
+    protected FlipOperation(String nameOperation, String operationDescription, String logName) {
+        super(nameOperation, operationDescription, logName);
     }
 }

@@ -1,6 +1,7 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.ShowAboutMenuCommand;
+import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuItem;
@@ -15,15 +16,17 @@ public class HelpMenuDispatcher implements DispatcherHandler {
     @FXML
     private MenuItem helpAbout;
 
-    public HelpMenuDispatcher() {
-        this.showAboutMenuCommand = new ShowAboutMenuCommand();
+    public HelpMenuDispatcher(LocalizationController localizationController) {
+        this.showAboutMenuCommand = new ShowAboutMenuCommand(localizationController);
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         helpAbout.setOnAction(e -> showAboutMenuCommand.execute());
 
-        helpAbout.setText("About");
+        LocalizationController localizationController = LocalizationController.getLocalizationController();
+
+        helpAbout.setText(localizationController.localize("ui.help.about"));
         helpAbout.setAccelerator(new KeyCodeCombination(javafx.scene.input.KeyCode.F1));
     }
 }

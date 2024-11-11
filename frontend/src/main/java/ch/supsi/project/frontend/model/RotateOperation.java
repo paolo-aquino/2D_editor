@@ -1,14 +1,7 @@
 package ch.supsi.project.frontend.model;
 
-import ch.supsi.project.backend.images.type.ImageFile;
-
-public class RotateOperation extends ImageOperation{
-    public RotateOperation() {
-        super("Rotate image");
-    }
-
-    @Override
-    public void execute(ImageFile imageFile) {
-        getEditController().rotate(imageFile);
+public abstract class RotateOperation extends ImageOperation{
+    protected RotateOperation(final String nameOperation, final String operationDescription, final String logName) {
+        super(nameOperation, operationDescription, logName);
     }
 }

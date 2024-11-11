@@ -33,6 +33,10 @@ public class ImageController {
         notifyObservers();
     }
 
+    public void resetImage() {
+        image = null;
+    }
+
     public ImageFile getImage() {
         return image;
     }

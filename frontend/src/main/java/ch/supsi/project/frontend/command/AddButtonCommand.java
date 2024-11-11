@@ -1,15 +1,15 @@
 package ch.supsi.project.frontend.command;
 
-import ch.supsi.project.frontend.controller.ListViewController;
+import ch.supsi.project.frontend.controller.PipelineListController;
 import ch.supsi.project.frontend.model.ImageOperation;
 
 public class AddButtonCommand implements MenuCommand {
     private ImageOperation imageOperation;
-    private final ListViewController listViewController;
+    private final PipelineListController pipelineListController;
 
 
-    public AddButtonCommand(ListViewController listViewController) {
-        this.listViewController = listViewController;
+    public AddButtonCommand(PipelineListController pipelineListController) {
+        this.pipelineListController = pipelineListController;
     }
 
     public void setImageOperation(ImageOperation imageOperation) {
@@ -18,6 +18,6 @@ public class AddButtonCommand implements MenuCommand {
 
     @Override
     public void execute() {
-        listViewController.addImageOperation(imageOperation);
+        pipelineListController.addImageOperation(imageOperation);
     }
 }

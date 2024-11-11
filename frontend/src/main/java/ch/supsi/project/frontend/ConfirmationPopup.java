@@ -1,6 +1,5 @@
 package ch.supsi.project.frontend;
 
-import javafx.beans.binding.StringBinding;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
