@@ -12,20 +12,19 @@ import java.util.ResourceBundle;
 
 public class HelpMenuDispatcher implements DispatcherHandler {
     private final ShowAboutMenuCommand showAboutMenuCommand;
+    private final LocalizationController localizationController;
 
     @FXML
     private MenuItem helpAbout;
 
     public HelpMenuDispatcher(LocalizationController localizationController) {
         this.showAboutMenuCommand = new ShowAboutMenuCommand(localizationController);
+        this.localizationController = localizationController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         helpAbout.setOnAction(e -> showAboutMenuCommand.execute());
-
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
-
         helpAbout.setText(localizationController.localize("ui.help.about"));
         helpAbout.setAccelerator(new KeyCodeCombination(javafx.scene.input.KeyCode.F1));
     }

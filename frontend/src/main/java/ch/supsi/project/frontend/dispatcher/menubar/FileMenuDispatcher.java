@@ -23,6 +23,7 @@ public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver 
     private final QuitMenuCommand quitMenuCommand;
 
     private final UIElementController uiElementController;
+    private final LocalizationController localizationController;
 
     private @FXML MenuItem fileNew;
     private @FXML MenuItem fileOpen;
@@ -37,6 +38,7 @@ public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver 
         this.saveFileAsMenuCommand = new SaveFileAsMenuCommand(imageEditor, imageController);
         this.quitMenuCommand = new QuitMenuCommand(localizationController, imageEditor);
         this.uiElementController = uiElementController;
+        this.localizationController = localizationController;
     }
 
     @Override
@@ -50,8 +52,6 @@ public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver 
         fileSave.setOnAction(e-> saveFileMenuCommand.execute());
         fileSaveAs.setOnAction(e -> saveFileAsMenuCommand.execute());
         fileQuit.setOnAction(e -> quitMenuCommand.execute());
-
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
 
         fileNew.setText(localizationController.localize("ui.file.new"));
         fileOpen.setText(localizationController.localize("ui.file.open"));

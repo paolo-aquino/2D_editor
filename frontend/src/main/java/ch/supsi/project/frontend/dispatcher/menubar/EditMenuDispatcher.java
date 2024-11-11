@@ -26,14 +26,16 @@ public class EditMenuDispatcher implements DispatcherHandler, UIElementObserver 
     private final LocalePreferencesHandler localePreferencesHandler;
     private final EditUndoCommand editUndoCommand;
     private final UIElementController uiElementController;
+    private final LocalizationController localizationController;
 
     @FXML private MenuItem editUndo;
     @FXML private Menu editLanguage;
 
-    public EditMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final UserPreferences userPreferences, final UIElementController uiElementController, final LogListController logListController) {
+    public EditMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final UserPreferences userPreferences, final UIElementController uiElementController, final LogListController logListController, final LocalizationController localizationController) {
         this.editUndoCommand = new EditUndoCommand(imageEditor, imageController, logListController);
         this.localePreferencesHandler = userPreferences;
         this.uiElementController = uiElementController;
+        this.localizationController = localizationController;
     }
 
     @Override
@@ -41,8 +43,6 @@ public class EditMenuDispatcher implements DispatcherHandler, UIElementObserver 
         uiElementController.registerObserver(EditorStatus.IN_PROGRESS,this);
         editUndo.setOnAction(e -> editUndoCommand.execute());
         editUndo.setDisable(true);
-
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
 
         editUndo.setText(localizationController.localize("ui.edit.undo"));
         editLanguage.setText(localizationController.localize("ui.edit.language"));
@@ -57,8 +57,6 @@ public class EditMenuDispatcher implements DispatcherHandler, UIElementObserver 
     }
 
     private void buildLanguageMenu() {
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
-
         Objects.requireNonNull(localizationController.getLocale()).forEach((locale) -> {
             MenuItem languages = new MenuItem(locale.getDisplayLanguage(locale));
             languages.setOnAction((event) -> {

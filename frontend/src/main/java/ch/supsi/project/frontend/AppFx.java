@@ -48,7 +48,8 @@ public class AppFx extends Application {
         userPreferences = UserPreferences.getInstance();
         LocalizationModel localizationModel = LocalizationModel.getInstance();
         localizationModel.init("i18n.translations", userPreferences.getLocale());
-        localizationController = LocalizationController.createLocalizationController(localizationModel);
+        localizationController = LocalizationController.getInstance();
+        localizationController.init(localizationModel);
 
         imageEditor = ImageEditor.getInstance();
         imageController = new ImageController();
@@ -94,7 +95,7 @@ public class AppFx extends Application {
                 createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"),
                         new FileMenuDispatcher(imageEditor, imageController, localizationController, imageVisibleController, pipelineListController, uiElementController)),
                 createMenu("/menubar/editmenu.fxml", localizationController.localize("ui.menu.edit"),
-                        new EditMenuDispatcher(imageEditor, imageController, userPreferences, uiElementController, logListController)),
+                        new EditMenuDispatcher(imageEditor, imageController, userPreferences, uiElementController, logListController, localizationController)),
                 createMenu("/menubar/helpmenu.fxml", localizationController.localize("ui.menu.help"),
                         new HelpMenuDispatcher(localizationController))
         );
@@ -121,7 +122,7 @@ public class AppFx extends Application {
 
         VBox instructionBox = loadFXML(
                 "/leftpane/instruction.fxml",
-                new InstructionDispatcher(instructionController, pipelineListController, uiElementController),
+                new InstructionDispatcher(instructionController, pipelineListController, uiElementController, localizationController),
                 VBox.class
         );
         instructionBox.setAlignment(Pos.CENTER);
@@ -149,7 +150,7 @@ public class AppFx extends Application {
 
         StackPane imagePane = loadFXML(
                 "/centerpane/imageview.fxml",
-                new ImageViewDispatcher(imageController, imageVisibleController),
+                new ImageViewDispatcher(imageController, imageVisibleController, localizationController),
                 StackPane.class,
                 node -> node.setStyle("-fx-background-color: gray;")
         );
@@ -218,7 +219,7 @@ public class AppFx extends Application {
 
         HBox historyButton = loadFXML(
                 "/rigthpane/historyButton.fxml",
-                new HistoryButtonDispatcher(pipelineViewController),
+                new HistoryButtonDispatcher(pipelineViewController, localizationController),
                 HBox.class
         );
         historyButton.setAlignment(Pos.CENTER);

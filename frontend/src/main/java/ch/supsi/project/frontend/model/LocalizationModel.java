@@ -1,6 +1,8 @@
 package ch.supsi.project.frontend.model;
 
 import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.MissingResourceException;
@@ -11,13 +13,7 @@ public class LocalizationModel implements LocalizationHandler{
     private static LocalizationModel instance;
 
     private boolean initialized;
-
-    private String bundleName;
-
-    private Locale locale;
-
     private ResourceBundle resourceBundle;
-
     private ObjectProperty<Locale> locale;
 
     protected LocalizationModel() {
@@ -33,8 +29,7 @@ public class LocalizationModel implements LocalizationHandler{
 
     @Override
     public void init(String bundleName, Locale locale) {
-        this.bundleName = bundleName;
-        this.locale = locale;
+        this.locale = new SimpleObjectProperty<>(locale);
         this.resourceBundle = ResourceBundle.getBundle(bundleName, locale);
         this.initialized = true;
     }

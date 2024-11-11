@@ -21,21 +21,21 @@ import java.util.ResourceBundle;
 public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, ImageVisibleObserver {
     private final ImageController imageController;
     private final ImageVisibleController imageVisibleController;
+    private final LocalizationController localizationController;
 
     @FXML private Label message;
     @FXML private Canvas imageCanvas;
 
-    public ImageViewDispatcher(ImageController imageController, ImageVisibleController imageVisibleController) {
+    public ImageViewDispatcher(ImageController imageController, ImageVisibleController imageVisibleController, LocalizationController localizationController) {
         this.imageController = imageController;
         this.imageVisibleController = imageVisibleController;
+        this.localizationController = localizationController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         imageController.registerObserver(this);
         imageVisibleController.registerObserver(this);
-
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
         message.setText(localizationController.localize("ui.image.message"));
     }
 

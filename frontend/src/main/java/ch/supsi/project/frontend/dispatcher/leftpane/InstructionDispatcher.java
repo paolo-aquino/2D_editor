@@ -26,16 +26,18 @@ public class InstructionDispatcher implements DispatcherHandler, InstructionObse
     private final InstructionController controller;
     private final AddButtonCommand addButtonCommand;
     private final UIElementController uiElementController;
+    private final LocalizationController localizationController;
 
     @FXML private Text description;
     @FXML private VBox imageContainer;
     @FXML private ImageView image;
     @FXML private Button addFunction;
 
-    public InstructionDispatcher(InstructionController controller, PipelineListController pipelineListController, UIElementController uiElementController) {
+    public InstructionDispatcher(InstructionController controller, PipelineListController pipelineListController, UIElementController uiElementController, LocalizationController localizationController) {
         this.controller = controller;
         addButtonCommand = new AddButtonCommand(pipelineListController);
         this.uiElementController = uiElementController;
+        this.localizationController = localizationController;
     }
 
     @Override
@@ -44,7 +46,6 @@ public class InstructionDispatcher implements DispatcherHandler, InstructionObse
         addFunction.setDisable(true);
         controller.registerObserver(this);
 
-        LocalizationController localizationController = LocalizationController.getLocalizationController();
         description.setText(localizationController.localize("ui.instruction.information"));
         description.setTextAlignment(TextAlignment.CENTER);
         addFunction.setText(localizationController.localize("ui.instruction.button"));
