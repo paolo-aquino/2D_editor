@@ -5,6 +5,8 @@ package ch.supsi.project.backend.images.type;
 import ch.supsi.project.backend.images.edit.Visitor;
 import ch.supsi.project.backend.images.persistance.Converter;
 
+import java.awt.*;
+
 public class PPMImage extends ImageFile{
     private int[][][] pixels;
 
@@ -12,6 +14,31 @@ public class PPMImage extends ImageFile{
         super(imageType, fileName, width, height, maxColor);
         this.pixels = new int[width][height][3];
     }
+
+    @Override
+    protected Color getColorForPixel(int x, int y) {
+        int[] pixelValues = this.getPixel(x, y);
+
+        // Normalize each color component
+        double red = (double) pixelValues[0] / this.getMaxColor();
+        double green = (double) pixelValues[1] / this.getMaxColor();
+        double blue = (double) pixelValues[2] / this.getMaxColor();
+
+        // Clamp the values between 0 and 1
+        red = Math.min(1.0, Math.max(0.0, red));
+        green = Math.min(1.0, Math.max(0.0, green));
+        blue = Math.min(1.0, Math.max(0.0, blue));
+
+        // Convert normalized values back to the 0-255 range (int)
+        int r = (int) (red * 255);
+        int g = (int) (green * 255);
+        int b = (int) (blue * 255);
+
+        // Return the color with the correct int values
+        return new Color(r, g, b);
+    }
+
+
 
     @Override
     public void setPixel(int x, int y, int[] pixelValues) {

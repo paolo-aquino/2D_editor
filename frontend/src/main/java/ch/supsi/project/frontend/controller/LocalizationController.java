@@ -2,8 +2,8 @@ package ch.supsi.project.frontend.controller;
 
 import ch.supsi.project.frontend.model.LocalizationHandler;
 
+import java.util.List;
 import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class LocalizationController {
 
@@ -24,6 +24,19 @@ public class LocalizationController {
     public void init(LocalizationHandler localizationHandler) {
         this.localizationHandler = localizationHandler;
         initialized = true;
+    }
+
+    public List<Locale> getLocale(){
+        if (localizationHandler.isInitialized()){
+            return localizationHandler.getLocale();
+        }
+        return null;
+    }
+
+    public void setLocale(Locale locale) {
+        if (localizationHandler.isInitialized()) {
+            localizationHandler.setLocale(locale);
+        }
     }
 
     public String localize(String key){

@@ -1,80 +1,114 @@
 package ch.supsi.project.frontend.dispatcher.centerpane;
 
-import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
 import ch.supsi.project.backend.images.type.ImageFile;
 import ch.supsi.project.frontend.controller.ImageController;
+import ch.supsi.project.frontend.controller.ImageVisibleController;
+import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import ch.supsi.project.frontend.observer.ImageObserver;
+import ch.supsi.project.frontend.observer.ImageVisibleObserver;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class ImageViewDispatcher implements DispatcherHandler, ImageObserver {
+public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, ImageVisibleObserver {
     private final ImageController imageController;
+    private final ImageVisibleController imageVisibleController;
 
     @FXML private Label message;
     @FXML private Canvas imageCanvas;
 
-    public ImageViewDispatcher(ImageController imageController) {
+    public ImageViewDispatcher(ImageController imageController, ImageVisibleController imageVisibleController) {
         this.imageController = imageController;
+        this.imageVisibleController = imageVisibleController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         imageController.registerObserver(this);
-        message.setText("Open an image to start");
+        imageVisibleController.registerObserver(this);
+
+        LocalizationController localizationController = LocalizationController.getLocalizationController();
+        message.setText(localizationController.localize("ui.image.message"));
     }
 
     @Override
     public void update(ImageFile imageFile) {
         message.setVisible(false);
 
-        PPMFileStrategy a = PPMFileStrategy.getInstance();
-        try {
-            imageFile = a.convert(imageFile);
-        } catch (IOException e) {
-
-        }
-
-        // Set canvas size to match the image dimensions
-        imageCanvas.setWidth(imageFile.getWidth());
-        imageCanvas.setHeight(imageFile.getHeight());
-
-        GraphicsContext gc = imageCanvas.getGraphicsContext2D();
-
         // Clear the existing canvas
+        GraphicsContext gc = imageCanvas.getGraphicsContext2D();
         gc.clearRect(0, 0, imageCanvas.getWidth(), imageCanvas.getHeight());
 
-        // Draw each pixel from ImageFile onto the canvas
+        // Calculate scale to ensure the image fits within the canvas
+        double scale = getScale(imageFile);
+
+        // Calculate scaled width and height
+        double scaledWidth = imageFile.getWidth() * scale;
+        double scaledHeight = imageFile.getHeight() * scale;
+
+        // Ensure the canvas size is big enough to show the image at the scaled size
+        if (scaledWidth > imageCanvas.getWidth() || scaledHeight > imageCanvas.getHeight()) {
+            imageCanvas.setWidth(scaledWidth);
+            imageCanvas.setHeight(scaledHeight);
+        }
+
+        // Create a WritableImage to hold the scaled image
+        WritableImage writableImage = new WritableImage(imageFile.getWidth(), imageFile.getHeight());
+        PixelWriter pixelWriter = writableImage.getPixelWriter();
+
+        // Write pixel colors to the WritableImage
         for (int y = 0; y < imageFile.getHeight(); y++) {
             for (int x = 0; x < imageFile.getWidth(); x++) {
-                int[] pixelValues = imageFile.getPixel(x, y);
-                if (pixelValues.length >= 3) { // Ensure we have at least 3 values
-                    Color color = getColorFromPixel(pixelValues, imageFile.getMaxColor());
-                    gc.getPixelWriter().setColor(x, y, color);
-                }
+                double red = imageFile.getRedForPixel(x, y);
+                double green = imageFile.getGreenForPixel(x, y);
+                double blue = imageFile.getBlueForPixel(x, y);
+                double alpha = imageFile.getAlphaForPixel(x, y);
+
+                Color color = new Color(red, green, blue, alpha);
+                pixelWriter.setColor(x, y, color);
             }
         }
 
+        // Calculate the position to center the image on the canvas
+        double offsetX = (imageCanvas.getWidth() - scaledWidth) / 2;
+        double offsetY = (imageCanvas.getHeight() - scaledHeight) / 2;
+
+        // Draw the image onto the canvas
+        gc.drawImage(writableImage, offsetX, offsetY, scaledWidth, scaledHeight);
+
+        // Make the canvas visible
         imageCanvas.setVisible(true);
     }
 
-    private Color getColorFromPixel(int[] pixelValues, int maxColor) {
-        double red = (double) pixelValues[0] / maxColor;   // Ensure maxColor is 255 for typical RGB
-        double green = (double) pixelValues[1] / maxColor;
-        double blue = (double) pixelValues[2] / maxColor;
+    private double getScale(ImageFile imageFile) {
+        double canvasMaxWidth = imageCanvas.getParent().getBoundsInLocal().getWidth();
+        double canvasMaxHeight = imageCanvas.getParent().getBoundsInLocal().getHeight();
 
-        // Clamp values to be in the range [0.0, 1.0]
-        red = Math.min(1.0, Math.max(0.0, red));
-        green = Math.min(1.0, Math.max(0.0, green));
-        blue = Math.min(1.0, Math.max(0.0, blue));
+        // Avoid division by zero
+        if (imageFile.getWidth() == 0 || imageFile.getHeight() == 0) {
+            return 0;
+        }
 
-        return new Color(red, green, blue, 1.0);
+        // Calculate scale based on the canvas size to ensure image fits without clipping
+        double scaleX = canvasMaxWidth / imageFile.getWidth();
+        double scaleY = canvasMaxHeight / imageFile.getHeight();
+
+        // Choose the smaller scale to prevent image clipping
+        return Math.min(scaleX, scaleY);
+    }
+
+
+    @Override
+    public void updateVisible(boolean isMessageVisible, boolean isImageVisible) {
+        message.setVisible(isMessageVisible);
+        imageCanvas.setVisible(isImageVisible);
     }
 }

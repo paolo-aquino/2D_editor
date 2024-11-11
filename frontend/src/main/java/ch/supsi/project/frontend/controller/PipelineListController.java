@@ -1,30 +1,30 @@
 package ch.supsi.project.frontend.controller;
 
 import ch.supsi.project.frontend.model.ImageOperation;
-import ch.supsi.project.frontend.observer.HistoryListObserver;
+import ch.supsi.project.frontend.observer.PipelineListObserver;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListViewController {
-    private final List<HistoryListObserver> observers = new ArrayList<>();
+public class PipelineListController {
+    private final List<PipelineListObserver> observers = new ArrayList<>();
     private ImageOperation imageOperation;
 
     private final List<ImageOperation> operations = new ArrayList<>();
 
     // Add an observer to the list
-    public void registerObserver(HistoryListObserver observer) {
+    public void registerObserver(PipelineListObserver observer) {
         observers.add(observer);
     }
 
     // Remove an observer from the list
-    public void removeObserver(HistoryListObserver observer) {
+    public void removeObserver(PipelineListObserver observer) {
         observers.remove(observer);
     }
 
     // Notify all observers about the image update
     public void notifyObservers() {
-        for (HistoryListObserver observer : observers) {
+        for (PipelineListObserver observer : observers) {
             observer.update(imageOperation);
         }
     }

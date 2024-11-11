@@ -18,6 +18,7 @@ public class UndoController extends Controller implements UndoControllerInterfac
         }
         return instance;
     }
+    @Override
     public void undo(ImageFile imageFile){
         caretakerInterface.undo(imageFile);
     }

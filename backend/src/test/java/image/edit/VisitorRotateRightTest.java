@@ -1,21 +1,22 @@
 package image.edit;
 
+import ch.supsi.project.backend.images.edit.VisitorRotateRight;
 import ch.supsi.project.backend.images.type.ImageType;
 import ch.supsi.project.backend.images.type.PBMImage;
 import ch.supsi.project.backend.images.type.PGMImage;
 import ch.supsi.project.backend.images.type.PPMImage;
-import ch.supsi.project.backend.images.edit.VisitorRotate;
+import ch.supsi.project.backend.images.edit.VisitorRotateLeft;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class VisitorRotateTest {
-    private VisitorRotate visitorRotate;
+public class VisitorRotateRightTest {
+    private VisitorRotateRight visitorRotateRight;
 
     @BeforeEach
     public void setUp() {
-        visitorRotate = VisitorRotate.getInstance();
+        visitorRotateRight = VisitorRotateRight.getInstance();
     }
 
     @Test
@@ -26,7 +27,7 @@ public class VisitorRotateTest {
         pbmImage.setPixel(0, 2, new int[]{1}); pbmImage.setPixel(1, 2, new int[]{0}); pbmImage.setPixel(2, 2, new int[]{1});
         pbmImage.setPixel(0, 3, new int[]{1}); pbmImage.setPixel(1, 3, new int[]{0}); pbmImage.setPixel(2, 3, new int[]{1});
 
-        visitorRotate.visit(pbmImage);
+        visitorRotateRight.visit(pbmImage);
 
 
         int[][] expected = new int[4][3];
@@ -48,7 +49,7 @@ public class VisitorRotateTest {
         pgmImage.setPixel(0, 1, new int[]{40}); pgmImage.setPixel(1, 1, new int[]{50}); pgmImage.setPixel(2, 1, new int[]{60});
         pgmImage.setPixel(0, 2, new int[]{70}); pgmImage.setPixel(1, 2, new int[]{80}); pgmImage.setPixel(2, 2, new int[]{90});
 
-        visitorRotate.visit(pgmImage);
+        visitorRotateRight.visit(pgmImage);
 
         int[][] expected = new int[3][3];
         expected[0][0]=70; expected[1][0]=40; expected[2][0]=10;
@@ -69,7 +70,7 @@ public class VisitorRotateTest {
         ppmImage.setPixel(0, 1, new int[]{0, 255, 0}); ppmImage.setPixel(1, 1, new int[]{0, 0, 255}); ppmImage.setPixel(2, 1, new int[]{255, 0, 0});
         ppmImage.setPixel(0, 2, new int[]{0, 0, 255}); ppmImage.setPixel(1, 2, new int[]{255, 0, 0}); ppmImage.setPixel(2, 2, new int[]{0, 255, 0});
 
-        visitorRotate.visit(ppmImage);
+        visitorRotateRight.visit(ppmImage);
 
         int[][][] expected = new int[3][3][3];
         expected[0][0]=new int[]{0, 0, 255}; expected[1][0]=new int[]{0, 255, 0}; expected[2][0]=new int[]{255, 0, 0};

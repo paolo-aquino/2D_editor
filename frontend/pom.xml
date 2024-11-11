@@ -8,13 +8,26 @@
     <artifactId>frontend</artifactId>
     <version>1.0</version>
     <name>frontend</name>
-    <description>Paolo Aquino, Alex Petralli, Kevin Quarenghi</description>
+
+    <developers>
+        <developer>
+            <name>Paolo Aquino</name>
+        </developer>
+        <developer>
+            <name>Alex Petralli</name>
+        </developer>
+        <developer>
+            <name>Kevin Quarenghi</name>
+        </developer>
+    </developers>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <developers>Paolo Aquino: Developer, Alex Petralli: Developer, Kevin Quarenghi: Developer</developers>
     </properties>
+
 
     <build>
         <finalName>project</finalName>

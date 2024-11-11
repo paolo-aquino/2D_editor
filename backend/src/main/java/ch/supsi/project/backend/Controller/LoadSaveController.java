@@ -23,16 +23,16 @@ public class LoadSaveController extends Controller implements LoadSaveController
         }
         return instance;
     }
-
+    @Override
      public ImageFile loadImage(Path filePath) {
         caretakerInterface.reInitialize();
         return this.loadSaveInvoker.loadImage(filePath);
     }
-
+    @Override
     public void saveImage(ImageFile image, Path filePath) {
         this.loadSaveInvoker.saveImage(image, filePath.toAbsolutePath());
     }
-
+    @Override
     public void saveImageAs(ImageFile imageFile, Path filePath) {
         this.loadSaveInvoker.saveImageAs(imageFile, filePath.toAbsolutePath());
     }

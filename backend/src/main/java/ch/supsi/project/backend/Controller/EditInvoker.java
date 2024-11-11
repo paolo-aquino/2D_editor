@@ -1,21 +1,22 @@
 package ch.supsi.project.backend.Controller;
 
-import ch.supsi.project.backend.images.edit.Visitor;
-import ch.supsi.project.backend.images.edit.VisitorFlip;
-import ch.supsi.project.backend.images.edit.VisitorNegative;
-import ch.supsi.project.backend.images.edit.VisitorRotate;
+import ch.supsi.project.backend.images.edit.*;
 import ch.supsi.project.backend.images.type.ImageFile;
 
 public class EditInvoker extends Controller{
     private static EditInvoker instance;
-    private Visitor flip;
+    private Visitor flipHorizontal;
+    private Visitor flipVertical;
     private Visitor negative;
-    private Visitor rotate;
+    private Visitor rotateRight;
+    private Visitor rotateLeft;
 
     private EditInvoker() {
-        this.flip= VisitorFlip.getInstance();
+        this.flipVertical= VisitorFlipVertical.getInstance();
+        this.flipHorizontal= VisitorFlipHorizontal.getInstance();
         this.negative= VisitorNegative.getInstance();
-        this.rotate= VisitorRotate.getInstance();
+        this.rotateLeft= VisitorRotateLeft.getInstance();
+        this.rotateRight= VisitorRotateRight.getInstance();
     }
     public static EditInvoker getInstance() {
         if (instance == null) {
@@ -23,14 +24,21 @@ public class EditInvoker extends Controller{
         }
         return instance;
     }
-
-    public void flip(ImageFile imageFile){
-        imageFile.accept(flip);
+    public void flipVerticaly(ImageFile imageFile){
+        imageFile.accept(flipVertical);
     }
+    public void flipHorizontaly(ImageFile imageFile){
+        imageFile.accept(flipHorizontal);
+    }
+
+    public void rotateRight(ImageFile imageFile){
+        imageFile.accept(rotateRight);
+    }
+    public void rotateLeft(ImageFile imageFile) {
+        imageFile.accept(rotateLeft);
+    }
+
     public void negative(ImageFile imageFile){
         imageFile.accept(negative);
-    }
-    public void rotate(ImageFile imageFile){
-        imageFile.accept(rotate);
     }
 }

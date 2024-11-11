@@ -7,18 +7,18 @@ public class ControllerEditOperation {
 
     private static ControllerEditOperation instance;
 
-    private static VisitorFlip visitorFlip;
+    private static VisitorFlipVertical visitorFlipVertical;
     private static VisitorNegative visitorNegative;
-    private static VisitorRotate visitorRotate;
+    private static VisitorRotateLeft visitorRotateLeft;
 
     private ControllerEditOperation() {
     }
     public static ControllerEditOperation getInstance() {
         if (instance == null) {
             instance = new ControllerEditOperation();
-            visitorFlip = VisitorFlip.getInstance();
+            visitorFlipVertical = VisitorFlipVertical.getInstance();
             visitorNegative = VisitorNegative.getInstance();
-            visitorRotate = VisitorRotate.getInstance();
+            visitorRotateLeft = VisitorRotateLeft.getInstance();
         }
         return instance;
     }

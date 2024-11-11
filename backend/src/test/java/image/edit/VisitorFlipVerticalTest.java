@@ -4,18 +4,18 @@ import ch.supsi.project.backend.images.type.ImageType;
 import ch.supsi.project.backend.images.type.PBMImage;
 import ch.supsi.project.backend.images.type.PGMImage;
 import ch.supsi.project.backend.images.type.PPMImage;
-import ch.supsi.project.backend.images.edit.VisitorFlip;
+import ch.supsi.project.backend.images.edit.VisitorFlipVertical;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class VisitorFlipTest {
+public class VisitorFlipVerticalTest {
 
-    private VisitorFlip visitorFlip;
+    private VisitorFlipVertical visitorFlipVertical;
 
     @BeforeEach
     public void setUp() {
-        visitorFlip = VisitorFlip.getInstance();
+        visitorFlipVertical = VisitorFlipVertical.getInstance();
     }
 
     @Test
@@ -25,13 +25,13 @@ public class VisitorFlipTest {
         pbmImage.setPixel(0, 1, new int[]{0}); pbmImage.setPixel(1, 1, new int[]{0}); pbmImage.setPixel(2, 1, new int[]{1});
         pbmImage.setPixel(0, 2, new int[]{0}); pbmImage.setPixel(1, 2, new int[]{0}); pbmImage.setPixel(2, 2, new int[]{1});
 
-        visitorFlip.visit(pbmImage);
+        visitorFlipVertical.visit(pbmImage);
 
 
         int[][] expected = new int[3][3];
-        expected[0][0]=0; expected[1][0]=1; expected[2][0]=1;
-        expected[0][1]=1; expected[1][1]=0; expected[2][1]=0;
-        expected[0][2]=1; expected[1][2]=0; expected[2][2]=0;
+        expected[0][0]=0; expected[1][0]=0; expected[2][0]=1;
+        expected[0][1]=0; expected[1][1]=0; expected[2][1]=1;
+        expected[0][2]=1; expected[1][2]=1; expected[2][2]=0;
 
         for (int y = 0; y < pbmImage.getHeight(); y++) {
             for (int x = 0; x < pbmImage.getWidth(); x++) {
@@ -47,12 +47,12 @@ public class VisitorFlipTest {
         pgmImage.setPixel(0, 1, new int[]{40}); pgmImage.setPixel(1, 1, new int[]{50}); pgmImage.setPixel(2, 1, new int[]{60});
         pgmImage.setPixel(0, 2, new int[]{70}); pgmImage.setPixel(1, 2, new int[]{80}); pgmImage.setPixel(2, 2, new int[]{90});
 
-        visitorFlip.visit(pgmImage);
+        visitorFlipVertical.visit(pgmImage);
 
         int[][] expected = new int[3][3];
-        expected[0][0]=30; expected[1][0]=20; expected[2][0]=10;
-        expected[0][1]=60; expected[1][1]=50; expected[2][1]=40;
-        expected[0][2]=90; expected[1][2]=80; expected[2][2]=70;
+        expected[0][0]=70; expected[1][0]=80; expected[2][0]=90;
+        expected[0][1]=40; expected[1][1]=50; expected[2][1]=60;
+        expected[0][2]=10; expected[1][2]=20; expected[2][2]=30;
 
         for (int y = 0; y < pgmImage.getHeight(); y++) {
             for (int x = 0; x < pgmImage.getWidth(); x++) {
@@ -68,12 +68,12 @@ public class VisitorFlipTest {
         ppmImage.setPixel(0, 1, new int[]{0, 255, 0}); ppmImage.setPixel(1, 1, new int[]{0, 0, 255}); ppmImage.setPixel(2, 1, new int[]{255, 0, 0});
         ppmImage.setPixel(0, 2, new int[]{0, 0, 255}); ppmImage.setPixel(1, 2, new int[]{255, 0, 0}); ppmImage.setPixel(2, 2, new int[]{0, 255, 0});
 
-        visitorFlip.visit(ppmImage);
+        visitorFlipVertical.visit(ppmImage);
 
         int[][][] expected = new int[3][3][3];
-        expected[0][0]=new int[]{0, 0, 255}; expected[1][0]=new int[]{0, 255, 0}; expected[2][0]=new int[]{255, 0, 0};
-        expected[0][1]=new int[]{255, 0, 0}; expected[1][1]=new int[]{0, 0, 255}; expected[2][1]=new int[]{0, 255, 0};
-        expected[0][2]=new int[]{0, 255, 0}; expected[1][2]=new int[]{255, 0, 0}; expected[2][2]=new int[]{0, 0, 255};
+        expected[0][0]=new int[]{0, 0, 255}; expected[1][0]=new int[]{255, 0, 0}; expected[2][0]=new int[]{0, 255, 0};
+        expected[0][1]=new int[]{0, 255, 0}; expected[1][1]=new int[]{0, 0, 255}; expected[2][1]=new int[]{255, 0, 0};
+        expected[0][2]=new int[]{255, 0, 0}; expected[1][2]=new int[]{0, 255, 0}; expected[2][2]=new int[]{0, 0, 255};
 
         for (int y = 0; y < ppmImage.getHeight(); y++) {
             for (int x = 0; x < ppmImage.getWidth(); x++) {

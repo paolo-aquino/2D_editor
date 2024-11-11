@@ -11,11 +11,13 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
     private Path currentImagePath;
     private final LoadSaveControllerInterface loadSaveController;
     private final UndoControllerInterface undoController;
+    private EditorStatus status;
 
 
     private ImageEditor() {
         loadSaveController = LoadSaveController.getInstance();
         undoController = UndoController.getInstance();
+        status = EditorStatus.NOT_STARTED;
     }
 
     public static ImageEditor getInstance() {
@@ -23,6 +25,10 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
             instance = new ImageEditor();
         }
         return instance;
+    }
+
+    public EditorStatus getStatus() {
+        return status;
     }
 
     @Override
@@ -36,23 +42,35 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
     }
 
     @Override
-    public void newPage() {
+    public void setStatusNotStarted() {
+        status = EditorStatus.NOT_STARTED;
+    }
 
+    public void setStatusInProgress() {
+        status = EditorStatus.IN_PROGRESS;
+    }
+
+    public void setStatusImageLoaded() {
+        status = EditorStatus.IMAGE_LOADED;
     }
 
     @Override
     public ImageFile loadImage(Path filePath) {
-        return loadSaveController.loadImage(filePath);
+        ImageFile imageFile = loadSaveController.loadImage(filePath);
+        setStatusImageLoaded();
+        return imageFile;
     }
 
     @Override
     public void saveImage(ImageFile image) {
         loadSaveController.saveImage(image,currentImagePath);
+        status = EditorStatus.IMAGE_SAVED;
     }
 
     @Override
     public void saveImageAs(ImageFile imageFile, Path filePath) {
         loadSaveController.saveImageAs(imageFile, filePath);
+        status = EditorStatus.IMAGE_SAVED;
     }
 
     @Override

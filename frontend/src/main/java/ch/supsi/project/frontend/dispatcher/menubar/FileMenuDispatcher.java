@@ -1,9 +1,11 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.*;
-import ch.supsi.project.frontend.controller.ImageController;
+import ch.supsi.project.frontend.controller.*;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.model.EditorStatus;
 import ch.supsi.project.frontend.model.ImageEditor;
+import ch.supsi.project.frontend.observer.UIElementObserver;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
@@ -13,13 +15,14 @@ import javafx.scene.input.KeyCombination;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class FileMenuDispatcher implements DispatcherHandler {
-
+public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver {
     private final NewFileMenuCommand newFileMenuCommand;
     private final OpenFileMenuCommand openFileMenuCommand;
     private final SaveFileMenuCommand saveFileMenuCommand;
     private final SaveFileAsMenuCommand saveFileAsMenuCommand;
     private final QuitMenuCommand quitMenuCommand;
+
+    private final UIElementController uiElementController;
 
     private @FXML MenuItem fileNew;
     private @FXML MenuItem fileOpen;
@@ -27,27 +30,34 @@ public class FileMenuDispatcher implements DispatcherHandler {
     private @FXML MenuItem fileSaveAs;
     private @FXML MenuItem fileQuit;
 
-    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController) {
-        this.newFileMenuCommand = new NewFileMenuCommand();
-        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor, imageController);
+    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final LocalizationController localizationController, final ImageVisibleController imageVisibleController, final PipelineListController pipelineListController, UIElementController uiElementController) {
+        this.newFileMenuCommand = new NewFileMenuCommand(imageEditor,imageVisibleController, imageController, pipelineListController, localizationController, uiElementController);
+        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor, imageController, localizationController, imageVisibleController, uiElementController);
         this.saveFileMenuCommand = new SaveFileMenuCommand(imageEditor, imageController);
         this.saveFileAsMenuCommand = new SaveFileAsMenuCommand(imageEditor, imageController);
-        this.quitMenuCommand = new QuitMenuCommand();
+        this.quitMenuCommand = new QuitMenuCommand(localizationController, imageEditor);
+        this.uiElementController = uiElementController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        uiElementController.registerObserver(EditorStatus.IN_PROGRESS,this);
+        fileSave.setDisable(true);
+        fileSaveAs.setDisable(true);
+
         fileNew.setOnAction(e -> newFileMenuCommand.execute());
         fileOpen.setOnAction(e -> openFileMenuCommand.execute());
         fileSave.setOnAction(e-> saveFileMenuCommand.execute());
         fileSaveAs.setOnAction(e -> saveFileAsMenuCommand.execute());
         fileQuit.setOnAction(e -> quitMenuCommand.execute());
 
-        fileNew.textProperty().set("new");
-        fileOpen.textProperty().set("open");
-        fileSave.textProperty().set("save");
-        fileSaveAs.textProperty().set("saveAs");
-        fileQuit.textProperty().set("quit");
+        LocalizationController localizationController = LocalizationController.getLocalizationController();
+
+        fileNew.setText(localizationController.localize("ui.file.new"));
+        fileOpen.setText(localizationController.localize("ui.file.open"));
+        fileSave.setText(localizationController.localize("ui.file.save"));
+        fileSaveAs.setText(localizationController.localize("ui.file.saveas"));
+        fileQuit.setText(localizationController.localize("ui.file.quit"));
 
         // CTRL + N on Windows, CMD + N on macOS
         fileNew.setAccelerator(new KeyCodeCombination(
@@ -72,5 +82,11 @@ public class FileMenuDispatcher implements DispatcherHandler {
                 KeyCombination.SHORTCUT_DOWN,
                 KeyCombination.SHIFT_DOWN
         ));
+    }
+
+    @Override
+    public void updateDisable(boolean enable) {
+        fileSave.setDisable(enable);
+        fileSaveAs.setDisable(enable);
     }
 }

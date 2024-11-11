@@ -7,11 +7,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Properties;
 
 public class UserPreferences implements LocalePreferencesHandler, PreferencesDirectoryHandler {
 
-    private static final String defaultPreferencesPath = "backend" + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "backend.properties";
+    private static final String defaultPreferencesPath = Objects.requireNonNull(UserPreferences.class.getClassLoader().getResource("project.properties")).getPath();
     private static final String userHomeDirectory = System.getProperty("user.home");
     private static final String preferencesDirectory = ".osPreference";
     private static final String preferencesFile = "preferences.properties";
@@ -59,12 +60,12 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
     }
 
     private boolean userPreferencesDirectoryExists() {
-        return Files.exists(this.getUserPreferencesDirectoryPath());
+        return Files.exists(this.getUserDefaultDirectoryPath());
     }
 
     private void createUserPreferencesDirectory() {
         try {
-            Files.createDirectories(this.getUserPreferencesDirectoryPath());
+            Files.createDirectories(this.getUserDefaultDirectoryPath());
 
         } catch (IOException ignoredForDemoPurposes) {
             //do nothing
@@ -107,7 +108,6 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
         return properties;
     }
 
-
     private void savePreferences() {
         try (FileOutputStream outputStream = new FileOutputStream(String.valueOf(this.getUserPreferencesFilePath()))) {
             properties.store(outputStream, null);
@@ -130,7 +130,7 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
         savePreferences();
     }
     @Override
-    public Path getUserPreferencesDirectoryPath() {
+    public Path getUserDefaultDirectoryPath() {
         return Path.of(userHomeDirectory, preferencesDirectory);
     }
 }
