@@ -6,7 +6,7 @@
 
 <HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
       style="-fx-background-color: gray; -fx-border-width: 5px 5px 5px 5px; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-style: solid; -fx-border-color: transparent;"
-      stylesheets="@/button_style.css">
+      stylesheets="@/styles/button_style.css">
 
     <Button fx:id="flipButtonH" mnemonicParsing="false" prefHeight="31.0" prefWidth="31.0">
         <tooltip>
