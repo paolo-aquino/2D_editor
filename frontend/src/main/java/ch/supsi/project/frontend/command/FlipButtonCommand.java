@@ -9,11 +9,11 @@ import ch.supsi.project.frontend.model.ImageEditor;
 import java.util.Objects;
 
 public class FlipButtonCommand implements MenuCommand {
-    final private ImageEditor editor;
-    final private ImageController controller;
-    final private InstructionController instructionController;
-    final private LocalizationController localizationController;
-    final private FlipOperation flipOperation;
+    final protected ImageEditor editor;
+    final protected ImageController controller;
+    final protected InstructionController instructionController;
+    final protected LocalizationController localizationController;
+    final protected FlipOperation flipOperation;
 
     public FlipButtonCommand(ImageEditor editor, ImageController controller, InstructionController instructionController, LocalizationController localizationController, FlipOperation flipOperation) {
         this.editor = editor;
