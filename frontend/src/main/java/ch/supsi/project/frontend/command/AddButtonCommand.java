@@ -5,8 +5,7 @@ import ch.supsi.project.frontend.model.ImageOperation;
 
 public class AddButtonCommand implements MenuCommand {
     private ImageOperation imageOperation;
-    private final PipelineListController pipelineListController;
-
+    final protected PipelineListController pipelineListController;
 
     public AddButtonCommand(PipelineListController pipelineListController) {
         this.pipelineListController = pipelineListController;

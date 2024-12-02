@@ -6,9 +6,9 @@ import ch.supsi.project.frontend.model.ImageEditor;
 
 public class EditUndoCommand implements MenuCommand {
 
-    final private ImageEditor editor;
-    final private ImageController controller;
-    final private LogListController listController;
+    final protected ImageEditor editor;
+    final protected ImageController controller;
+    final protected LogListController listController;
 
     public EditUndoCommand(ImageEditor editor, ImageController controller, LogListController listController) {
         this.editor = editor;

@@ -30,12 +30,4 @@
             </ImageView>
         </graphic>
     </Button>
-
-    <Button fx:id="addSecondaryFunction" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-radius: 10 0 10;" visible="false">
-        <graphic>
-            <ImageView fitHeight="10" fitWidth="10" pickOnBounds="true" preserveRatio="true">
-                <Image url="@/assets/images/plus.png" />
-            </ImageView>
-        </graphic>
-    </Button>
 </VBox>
