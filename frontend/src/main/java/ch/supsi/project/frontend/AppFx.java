@@ -89,11 +89,11 @@ public class AppFx extends Application {
         menuBar.setUseSystemMenuBar(true);
 
         menuBar.getMenus().addAll(
-                createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"),
+                createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"), "fileMenu",
                         new FileMenuDispatcher(imageEditor, imageController, localizationController, imageVisibleController, pipelineListController, uiElementController)),
-                createMenu("/menubar/editmenu.fxml", localizationController.localize("ui.menu.edit"),
+                createMenu("/menubar/editmenu.fxml", localizationController.localize("ui.menu.edit"), "editMenu",
                         new EditMenuDispatcher(imageEditor, imageController, userPreferences, uiElementController, logListController, localizationController)),
-                createMenu("/menubar/helpmenu.fxml", localizationController.localize("ui.menu.help"),
+                createMenu("/menubar/helpmenu.fxml", localizationController.localize("ui.menu.help"), "helpMenu",
                         new HelpMenuDispatcher(localizationController))
         );
 
@@ -237,9 +237,10 @@ public class AppFx extends Application {
         ).toExternalForm();
     }
 
-    private Menu createMenu(String fxmlPath, String menuTitle, DispatcherHandler controller)
+    private Menu createMenu(String fxmlPath, String menuTitle, String menuID, DispatcherHandler controller)
             throws IOException {
         Menu menu = loadFXML(fxmlPath, controller);
+        menu.setId(menuID);
         menu.setText(menuTitle);
         return menu;
     }
