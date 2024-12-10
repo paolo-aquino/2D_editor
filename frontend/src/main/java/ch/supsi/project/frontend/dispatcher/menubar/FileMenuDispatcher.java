@@ -11,16 +11,17 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
+import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver {
-    private final NewFileMenuCommand newFileMenuCommand;
-    private final OpenFileMenuCommand openFileMenuCommand;
-    private final SaveFileMenuCommand saveFileMenuCommand;
-    private final SaveFileAsMenuCommand saveFileAsMenuCommand;
-    private final QuitMenuCommand quitMenuCommand;
+    private final NewFileCommand newFileMenuCommand;
+    private final OpenFileCommand openFileMenuCommand;
+    private final SaveFileCommand saveFileMenuCommand;
+    private final SaveFileAsCommand saveFileAsMenuCommand;
+    private final QuitCommand quitMenuCommand;
 
     private final UIElementController uiElementController;
     private final LocalizationController localizationController;
@@ -31,12 +32,12 @@ public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver 
     private @FXML MenuItem fileSaveAs;
     private @FXML MenuItem fileQuit;
 
-    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final LocalizationController localizationController, final ImageVisibleController imageVisibleController, final PipelineListController pipelineListController, UIElementController uiElementController) {
-        this.newFileMenuCommand = new NewFileMenuCommand(imageEditor,imageVisibleController, imageController, pipelineListController, localizationController, uiElementController);
-        this.openFileMenuCommand = new OpenFileMenuCommand(imageEditor, imageController, localizationController, imageVisibleController, uiElementController);
-        this.saveFileMenuCommand = new SaveFileMenuCommand(imageEditor, imageController);
-        this.saveFileAsMenuCommand = new SaveFileAsMenuCommand(imageEditor, imageController);
-        this.quitMenuCommand = new QuitMenuCommand(localizationController, imageEditor);
+    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final LocalizationController localizationController, final ImageVisibleController imageVisibleController, final PipelineListController pipelineListController, UIElementController uiElementController, Stage primaryStage) {
+        this.newFileMenuCommand = new NewFileCommand(imageEditor,imageVisibleController, imageController, pipelineListController, localizationController, uiElementController);
+        this.openFileMenuCommand = new OpenFileCommand(imageEditor, imageController, localizationController, imageVisibleController, uiElementController, primaryStage);
+        this.saveFileMenuCommand = new SaveFileCommand(imageEditor, imageController);
+        this.saveFileAsMenuCommand = new SaveFileAsCommand(imageEditor, imageController, primaryStage);
+        this.quitMenuCommand = new QuitCommand(localizationController, imageEditor);
         this.uiElementController = uiElementController;
         this.localizationController = localizationController;
     }

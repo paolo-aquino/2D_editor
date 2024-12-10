@@ -1,4 +1,4 @@
-package ch.supsi.project.frontend;
+package ch.supsi.project.frontend.component;
 
 import ch.supsi.project.frontend.model.PropertiesHandler;
 import javafx.scene.control.Alert;
@@ -25,9 +25,10 @@ public class AboutPopup {
                 propertiesHandler.getAppDevelopers()
         );
 
-        Alert alert = new Alert(Alert.AlertType.NONE, aboutInfo, ButtonType.CLOSE);
+        Alert alert = new Alert(Alert.AlertType.NONE, aboutInfo,ButtonType.CLOSE);
         alert.setTitle(title);
         alert.setHeaderText(header);
+        //alert.setContentText(aboutInfo);
         alert.showAndWait();
         if (alert.getResult() == ButtonType.CANCEL) {
             alert.close();

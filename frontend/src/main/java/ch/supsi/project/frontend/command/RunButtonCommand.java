@@ -9,9 +9,8 @@ import ch.supsi.project.frontend.model.ImageEditor;
 import ch.supsi.project.frontend.model.ImageOperation;
 
 import java.util.ArrayList;
-import java.util.List;
 
-public class RunButtonCommand implements MenuCommand {
+public class RunButtonCommand implements Command {
     private final ImageEditor imageEditor;
     private final PipelineListController pipelineListController;
     private final ImageController imageController;

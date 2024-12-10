@@ -1,10 +1,10 @@
 package ch.supsi.project.frontend.command;
 
-import ch.supsi.project.frontend.ConfirmationPopup;
+import ch.supsi.project.frontend.component.ConfirmationPopup;
 import ch.supsi.project.frontend.controller.*;
 import ch.supsi.project.frontend.model.ImageEditor;
 
-public class NewFileMenuCommand implements MenuCommand {
+public class NewFileCommand implements Command {
     private final ImageEditor editor;
 
     private final ImageVisibleController imageVisibleController;
@@ -14,7 +14,7 @@ public class NewFileMenuCommand implements MenuCommand {
     private final UIElementController uiElementController;
 
 
-    public NewFileMenuCommand(ImageEditor editor, ImageVisibleController imageVisibleController, ImageController imageController, PipelineListController pipelineListController, LocalizationController localizationController, UIElementController uiElementController) {
+    public NewFileCommand(ImageEditor editor, ImageVisibleController imageVisibleController, ImageController imageController, PipelineListController pipelineListController, LocalizationController localizationController, UIElementController uiElementController) {
         this.editor = editor;
         this.imageVisibleController = imageVisibleController;
         this.imageController = imageController;

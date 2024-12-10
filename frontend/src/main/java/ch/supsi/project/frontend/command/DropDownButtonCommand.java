@@ -2,7 +2,7 @@ package ch.supsi.project.frontend.command;
 
 import ch.supsi.project.frontend.controller.PipelineViewController;
 
-public class DropDownButtonCommand implements MenuCommand{
+public class DropDownButtonCommand implements Command {
     private final PipelineViewController controller;
 
     public DropDownButtonCommand(PipelineViewController controller) {

@@ -1,4 +1,4 @@
-package ch.supsi.project.frontend.preference;
+package ch.supsi.project.frontend.model;
 
 import java.util.Locale;
 

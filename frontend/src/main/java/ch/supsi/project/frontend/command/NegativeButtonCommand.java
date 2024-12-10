@@ -2,13 +2,12 @@ package ch.supsi.project.frontend.command;
 
 import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.controller.InstructionController;
-import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.model.ImageEditor;
 import ch.supsi.project.frontend.model.NegativeOperation;
 
 import java.util.Objects;
 
-public class NegativeButtonCommand implements MenuCommand{
+public class NegativeButtonCommand implements Command {
     final private ImageEditor editor;
     final private ImageController controller;
     final private InstructionController instructionController;

@@ -7,11 +7,13 @@ import java.util.logging.Logger;
 
 abstract public class AbstractMainGUITest extends ApplicationTest {
 
-    protected static final int SLEEP_INTERVAL = 0;
+    protected static final int SLEEP_INTERVAL = 100;
 
     protected static final Logger LOGGER = Logger.getAnonymousLogger();
 
     protected int stepNo;
+
+    protected Stage stage;
 
     @BeforeAll
     public static void setupSpec() {
@@ -32,6 +34,7 @@ abstract public class AbstractMainGUITest extends ApplicationTest {
     }
 
     public void start(final Stage stage) throws Exception {
+        this.stage = stage;
         final AppFx appFx = new AppFx();
         stage.toFront();
         appFx.start(stage);

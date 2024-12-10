@@ -8,7 +8,7 @@ import ch.supsi.project.frontend.model.ImageEditor;
 
 import java.util.Objects;
 
-public class FlipButtonCommand implements MenuCommand {
+public class FlipButtonCommand implements Command {
     final protected ImageEditor editor;
     final protected ImageController controller;
     final protected InstructionController instructionController;
