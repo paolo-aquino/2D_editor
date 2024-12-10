@@ -1,6 +1,5 @@
-package ch.supsi.project.frontend.preference;
+package ch.supsi.project.frontend.model;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -12,7 +11,15 @@ import java.util.Properties;
 
 public class UserPreferences implements LocalePreferencesHandler, PreferencesDirectoryHandler {
 
-    private static final String defaultPreferencesPath = Objects.requireNonNull(UserPreferences.class.getClassLoader().getResource("project.properties")).getPath();
+    private static final Path defaultPreferencesPath;
+    static {
+        try {
+            defaultPreferencesPath = Path.of(Objects.requireNonNull(UserPreferences.class.getClassLoader().getResource("project.properties")).toURI());
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to load default preferences path", e);
+        }
+    }
+
     private static final String userHomeDirectory = System.getProperty("user.home");
     private static final String preferencesDirectory = ".osPreference";
     private static final String preferencesFile = "preferences.properties";
@@ -54,7 +61,7 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
     private Properties loadDefaultPreferences() {
         Properties defaultPreferences = new Properties();
         try {
-            defaultPreferences.load(Files.newInputStream(Path.of(defaultPreferencesPath)));
+            defaultPreferences.load(Files.newInputStream(defaultPreferencesPath));
         } catch (IOException ignored) {}
         return defaultPreferences;
     }

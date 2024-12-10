@@ -4,12 +4,11 @@ import ch.supsi.project.frontend.controller.ImageController;
 import ch.supsi.project.frontend.controller.InstructionController;
 import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.model.ImageEditor;
-import ch.supsi.project.frontend.model.RotateLeftOperation;
 import ch.supsi.project.frontend.model.RotateOperation;
 
 import java.util.Objects;
 
-public class RotateButtonCommand implements MenuCommand{
+public class RotateButtonCommand implements Command {
     final private ImageEditor editor;
     final private ImageController controller;
     final private InstructionController instructionController;

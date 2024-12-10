@@ -1,4 +1,4 @@
-package ch.supsi.project.frontend;
+package ch.supsi.project.frontend.component;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -23,7 +23,7 @@ public class ConfirmationPopup {
         Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
         Button cancelButton = (Button) alert.getDialogPane().lookupButton(ButtonType.CANCEL);
         okButton.setDefaultButton(false);
-        cancelButton.setDefaultButton(true);
+        cancelButton.setDefaultButton(false);
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(content);

@@ -1,10 +1,5 @@
 package preference;
 
-import ch.supsi.project.frontend.preference.UserPreferences;
-
-import java.nio.file.Path;
-import java.util.Locale;
-
 public class PreferenceTest {
     /*
     @Override

@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.command;
 import ch.supsi.project.frontend.controller.PipelineListController;
 import ch.supsi.project.frontend.model.ImageOperation;
 
-public class AddButtonCommand implements MenuCommand {
+public class AddButtonCommand implements Command {
     private ImageOperation imageOperation;
     final protected PipelineListController pipelineListController;
 

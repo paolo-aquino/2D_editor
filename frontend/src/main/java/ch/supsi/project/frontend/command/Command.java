@@ -1,5 +1,5 @@
 package ch.supsi.project.frontend.command;
 
-public interface MenuCommand {
+public interface Command {
     void execute();
 }

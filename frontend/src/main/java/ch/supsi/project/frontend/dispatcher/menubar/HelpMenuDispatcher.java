@@ -1,6 +1,6 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
-import ch.supsi.project.frontend.command.ShowAboutMenuCommand;
+import ch.supsi.project.frontend.command.ShowAboutCommand;
 import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
 import javafx.fxml.FXML;
@@ -11,14 +11,14 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class HelpMenuDispatcher implements DispatcherHandler {
-    private final ShowAboutMenuCommand showAboutMenuCommand;
+    private final ShowAboutCommand showAboutMenuCommand;
     private final LocalizationController localizationController;
 
     @FXML
     private MenuItem helpAbout;
 
     public HelpMenuDispatcher(LocalizationController localizationController) {
-        this.showAboutMenuCommand = new ShowAboutMenuCommand(localizationController);
+        this.showAboutMenuCommand = new ShowAboutCommand(localizationController);
         this.localizationController = localizationController;
     }
 

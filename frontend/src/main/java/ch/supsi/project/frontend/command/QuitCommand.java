@@ -1,7 +1,7 @@
 package ch.supsi.project.frontend.command;
 
 
-import ch.supsi.project.frontend.ConfirmationPopup;
+import ch.supsi.project.frontend.component.ConfirmationPopup;
 import ch.supsi.project.frontend.controller.LocalizationController;
 import ch.supsi.project.frontend.model.EditorStatus;
 import ch.supsi.project.frontend.model.ImageEditor;
@@ -9,11 +9,11 @@ import javafx.application.Platform;
 
 import java.util.Objects;
 
-public class QuitMenuCommand implements MenuCommand {
+public class QuitCommand implements Command {
     final private LocalizationController localizationController;
     private final ImageEditor imageEditor;
 
-    public QuitMenuCommand(LocalizationController localizationController, ImageEditor imageEditor) {
+    public QuitCommand(LocalizationController localizationController, ImageEditor imageEditor) {
         this.localizationController = localizationController;
         this.imageEditor = imageEditor;
     }

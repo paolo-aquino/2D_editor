@@ -9,7 +9,7 @@ import ch.supsi.project.frontend.dispatcher.menubar.*;
 import ch.supsi.project.frontend.dispatcher.rigthpane.*;
 import ch.supsi.project.frontend.model.ImageEditor;
 import ch.supsi.project.frontend.model.LocalizationModel;
-import ch.supsi.project.frontend.preference.UserPreferences;
+import ch.supsi.project.frontend.model.UserPreferences;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -65,7 +65,7 @@ public class AppFx extends Application {
         borderPane.getStyleClass().add("border-pane");
         Scene scene = new Scene(borderPane, 900, 600);
 
-        MenuBar menuBar = menuBarInit();
+        MenuBar menuBar = menuBarInit(stage);
         VBox leftPane = leftPaneInit(stage, menuBar);
         StackPane centerPane = centerPaneInit(stage, menuBar);
         VBox rightPane = rightPaneInit(stage, menuBar);
@@ -84,13 +84,13 @@ public class AppFx extends Application {
         stage.show();
     }
 
-    private MenuBar menuBarInit() throws IOException {
+    private MenuBar menuBarInit(Stage stage) throws IOException {
         MenuBar menuBar = new MenuBar();
         menuBar.setUseSystemMenuBar(true);
 
         menuBar.getMenus().addAll(
                 createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"), "fileMenu",
-                        new FileMenuDispatcher(imageEditor, imageController, localizationController, imageVisibleController, pipelineListController, uiElementController)),
+                        new FileMenuDispatcher(imageEditor, imageController, localizationController, imageVisibleController, pipelineListController, uiElementController, stage)),
                 createMenu("/menubar/editmenu.fxml", localizationController.localize("ui.menu.edit"), "editMenu",
                         new EditMenuDispatcher(imageEditor, imageController, userPreferences, uiElementController, logListController, localizationController)),
                 createMenu("/menubar/helpmenu.fxml", localizationController.localize("ui.menu.help"), "helpMenu",

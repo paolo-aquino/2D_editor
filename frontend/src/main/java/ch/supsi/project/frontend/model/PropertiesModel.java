@@ -25,7 +25,7 @@ public class PropertiesModel implements PropertiesHandler {
 
             // Parse developers string
             String developersStr = properties.getProperty("developers");
-            System.out.println(developersStr);
+            System.out.println("aaaa" + developersStr);
             if (developersStr != null && !developersStr.isEmpty()) {
                 String[] developerEntries = developersStr.split(",");
                 for (String entry : developerEntries) {
