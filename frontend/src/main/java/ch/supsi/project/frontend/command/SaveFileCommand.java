@@ -2,20 +2,20 @@ package ch.supsi.project.frontend.command;
 
 
 import ch.supsi.project.frontend.composite.DispatcherComponent;
-import ch.supsi.project.frontend.controller.SaveFileController;
+import ch.supsi.project.frontend.controller.SaveFileMediator;
 import ch.supsi.project.frontend.model.Image;
 
 public class SaveFileCommand implements Command {
-    private final SaveFileController controller;
+    private final SaveFileMediator controller;
 
     private Image image;
     private DispatcherComponent component;
 
-    protected SaveFileCommand(SaveFileController controller) {
+    protected SaveFileCommand(SaveFileMediator controller) {
         this.controller = controller;
     }
 
-    public static SaveFileCommand create(SaveFileController controller) throws InstantiationException {
+    public static SaveFileCommand create(SaveFileMediator controller) throws InstantiationException {
         if (controller == null) {
             throw new InstantiationException("command controller cannot be null!");
         }

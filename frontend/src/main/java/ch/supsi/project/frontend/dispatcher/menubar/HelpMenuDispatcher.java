@@ -14,8 +14,7 @@ public class HelpMenuDispatcher extends AbstractDispatcher {
     private final AboutCommand aboutCommand;
     private final LocalizationController localizationController;
 
-    @FXML
-    private MenuItem helpAbout;
+    @FXML private MenuItem helpAbout;
 
     public HelpMenuDispatcher(AboutCommand aboutCommand, LocalizationController localizationController) {
         this.aboutCommand = aboutCommand;

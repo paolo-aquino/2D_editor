@@ -3,7 +3,7 @@ package ch.supsi.project.backend.Controller;
 import ch.supsi.project.backend.images.edit.*;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-public class EditInvoker extends Controller{
+public class EditInvoker implements Controller{
     private static EditInvoker instance;
     private Visitor flipHorizontal;
     private Visitor flipVertical;

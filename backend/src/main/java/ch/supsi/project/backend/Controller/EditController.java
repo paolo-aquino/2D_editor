@@ -4,7 +4,7 @@ import ch.supsi.project.backend.images.memento.CaretakerInterface;
 import ch.supsi.project.backend.images.memento.ImageCareTaker;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-public class EditController extends Controller implements EditControllerInterface{
+public class EditController implements EditControllerInterface{
     private static EditController instance;
     private EditInvoker editInvoker;
     private CaretakerInterface caretakerInterface;

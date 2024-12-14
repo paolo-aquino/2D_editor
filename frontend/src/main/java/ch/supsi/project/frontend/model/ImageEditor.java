@@ -3,7 +3,9 @@ package ch.supsi.project.frontend.model;
 import ch.supsi.project.backend.Controller.*;
 import ch.supsi.project.backend.images.type.ImageFile;
 
+import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 
 public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler {
     private static ImageEditor instance;
@@ -13,6 +15,7 @@ public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler
     private final EditControllerInterface editController;
     private final LoadSaveControllerInterface loadSaveController;
     private final UndoControllerInterface undoController;
+    private final SupportedExtensionController supportedExtensionController;
 
     private ImageEditor() {
         isInProgress = false;
@@ -20,6 +23,7 @@ public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler
         editController = EditController.getInstance();
         loadSaveController = LoadSaveController.getInstance();
         undoController = UndoController.getInstance();
+        supportedExtensionController = SupportedExtensionController.getInstance();
     }
 
     public static ImageEditor getInstance() {
@@ -48,17 +52,17 @@ public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler
     }
 
     @Override
-    public ImageFile loadImage(Path filePath) {
+    public ImageFile loadImage(Path filePath) throws IOException {
         return loadSaveController.loadImage(filePath);
     }
 
     @Override
-    public void saveImage(ImageFile image) {
+    public void saveImage(ImageFile image) throws IOException {
         loadSaveController.saveImage(image,currentImagePath);
     }
 
     @Override
-    public void saveImageAs(ImageFile imageFile, Path filePath) {
+    public void saveImageAs(ImageFile imageFile, Path filePath) throws IOException {
         loadSaveController.saveImageAs(imageFile, filePath);
     }
 
@@ -92,4 +96,8 @@ public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler
         undoController.undo(imageFile);
     }
 
+    @Override
+    public List<String> getSupportedExtensions() {
+        return supportedExtensionController.getSupportedExtensions();
+    }
 }

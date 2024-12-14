@@ -18,7 +18,7 @@ public class FileMenuDispatcher extends AbstractMenuDispatcher implements Contro
     private final NewFileCommand newFileMenuCommand;
     private final OpenFileCommand openFileMenuCommand;
     private final SaveFileCommand saveFileMenuCommand;
-    private final SaveFileAsCommand saveFileAsMenuCommand;
+    private final SaveAsFileCommand saveFileAsMenuCommand;
     private final QuitCommand quitMenuCommand;
 
     private final LocalizationController localizationController;
@@ -38,7 +38,7 @@ public class FileMenuDispatcher extends AbstractMenuDispatcher implements Contro
     private @FXML MenuItem fileQuit;
 
 
-    public FileMenuDispatcher(final NewFileCommand newFileMenuCommand, final OpenFileCommand openFileMenuCommand, final SaveFileCommand saveFileMenuCommand, final SaveFileAsCommand saveFileAsMenuCommand, final QuitCommand quitMenuCommand, final LocalizationController localizationController) {
+    public FileMenuDispatcher(final NewFileCommand newFileMenuCommand, final OpenFileCommand openFileMenuCommand, final SaveFileCommand saveFileMenuCommand, final SaveAsFileCommand saveFileAsMenuCommand, final QuitCommand quitMenuCommand, final LocalizationController localizationController) {
         super();
         this.newFileMenuCommand = newFileMenuCommand;
         this.openFileMenuCommand = openFileMenuCommand;

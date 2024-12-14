@@ -8,6 +8,8 @@ import ch.supsi.project.backend.images.persistance.PGMFileStrategy;
 import ch.supsi.project.backend.images.persistance.PPMFileStrategy;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public enum FileType {
     PBM(ImageType.PBM, PBMFileStrategy.getInstance(), ".pbm"),
@@ -53,4 +55,14 @@ public enum FileType {
         }
         throw new IllegalArgumentException("Unsupported magic number: " + imageType.getMagicNumber());
     }
+
+    public static List<String> getSupportedExtensions(){
+        FileType[] values= FileType.values();
+        List<String> supportedExtension= new ArrayList<>();
+        for(FileType f : values){
+            supportedExtension.add(f.getExtension());
+        }
+        return supportedExtension;
+    }
+
 }

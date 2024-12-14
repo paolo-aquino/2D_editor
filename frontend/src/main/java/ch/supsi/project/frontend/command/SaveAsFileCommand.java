@@ -1,22 +1,22 @@
 package ch.supsi.project.frontend.command;
 
-import ch.supsi.project.frontend.controller.SaveFileAsMediator;
+import ch.supsi.project.frontend.controller.SaveAsFileMediator;
 import ch.supsi.project.frontend.model.Image;
 
-public class SaveFileAsCommand implements Command {
-    private final SaveFileAsMediator controller;
+public class SaveAsFileCommand implements Command {
+    private final SaveAsFileMediator controller;
 
     private Image image;
 
-    protected SaveFileAsCommand(SaveFileAsMediator controller) {
+    protected SaveAsFileCommand(SaveAsFileMediator controller) {
         this.controller = controller;
     }
 
-    public static SaveFileAsCommand create(SaveFileAsMediator controller) throws InstantiationException {
+    public static SaveAsFileCommand create(SaveAsFileMediator controller) throws InstantiationException {
         if (controller == null) {
             throw new InstantiationException("command controller cannot be null!");
         }
-        return new SaveFileAsCommand(controller);
+        return new SaveAsFileCommand(controller);
     }
 
     public void setImage(Image image) {

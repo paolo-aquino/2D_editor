@@ -89,23 +89,7 @@ public abstract class ImageFile implements MementoImageFile {
         }
     }
 
-    public double getRedForPixel(int x, int y) {
-        return getColorForPixel(x, y).getRed() / 255.0;
-    }
-
-    public double getGreenForPixel(int x, int y) {
-        return getColorForPixel(x, y).getGreen() / 255.0;
-    }
-
-    public double getBlueForPixel(int x, int y) {
-        return getColorForPixel(x, y).getBlue() / 255.0;
-    }
-
-    public double getAlphaForPixel(int x, int y) {
-        return getColorForPixel(x, y).getAlpha() / 255.0;
-    }
-
-    protected abstract Color getColorForPixel(int x, int y);
+    public abstract Color getColorForPixel(int x, int y);
 
     public abstract ImageFile save();
 

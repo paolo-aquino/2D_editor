@@ -15,7 +15,7 @@ public class PBMImage extends ImageFile {
     }
 
     @Override
-    protected Color getColorForPixel(int x, int y) {
+    public Color getColorForPixel(int x, int y) {
         int[] pixelValues = this.getPixel(x, y);
         return pixelValues[0] == 1 ? Color.WHITE : Color.BLACK;
     }

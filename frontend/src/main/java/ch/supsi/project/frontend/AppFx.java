@@ -29,6 +29,7 @@ public class AppFx extends Application {
 
     private final ImageEditor imageEditor;
     private final UserPreferences userPreferences;
+    private final PropertiesModel propertiesModel;
 
     private final Image image;
     private final Instruction instruction;
@@ -51,11 +52,11 @@ public class AppFx extends Application {
     private final EditUndoController editUndoController;
     private final LocalizationController localizationController;
     private final RunButtonController runButtonController;
-    private final SaveFileController saveFileController;
+    private final SaveFileMediator saveFileMediator;
 
     private final NewFileMediator newFileMediator;
     private final OpenFileMediator openFileMediator;
-    private final SaveFileAsMediator saveFileAsMediator;
+    private final SaveAsFileMediator saveAsFileMediator;
     private final QuitMediator quitMediator;
     private final AboutMediator aboutMediator;
     //private final HelpMediator helpMediator;
@@ -71,6 +72,7 @@ public class AppFx extends Application {
         userPreferences = UserPreferences.getInstance();
         LocalizationModel localizationModel = LocalizationModel.getInstance();
         localizationModel.init("i18n.translations", userPreferences.getLocale());
+        propertiesModel = PropertiesModel.getInstance();
 
         imageEditor = ImageEditor.getInstance();
         image = new Image();
@@ -96,15 +98,15 @@ public class AppFx extends Application {
         dropDrownButtonController = DropDrownButtonController.create(pipeline);
         editUndoController = EditUndoController.create(imageEditor);
         runButtonController = RunButtonController.create(imageEditor);
-        saveFileController = SaveFileController.create(imageEditor);
         localizationController = LocalizationController.getInstance();
         localizationController.init(localizationModel);
 
         newFileMediator = NewFileMediator.create(imageEditor);
         openFileMediator = OpenFileMediator.create(imageEditor);
-        saveFileAsMediator = SaveFileAsMediator.create(imageEditor);
+        saveFileMediator = SaveFileMediator.create(imageEditor);
+        saveAsFileMediator = SaveAsFileMediator.create(imageEditor);
         quitMediator = QuitMediator.create(imageEditor);
-        aboutMediator = new AboutMediator();
+        aboutMediator = AboutMediator.create(propertiesModel);
     }
 
     @Override
@@ -119,7 +121,7 @@ public class AppFx extends Application {
 
         newFileMediator.setParentStage(stage);
         openFileMediator.setParentStage(stage);
-        saveFileAsMediator.setParentStage(stage);
+        saveAsFileMediator.setParentStage(stage);
         quitMediator.setParentStage(stage);
         //helpMediator.setParentStage(stage);
 
@@ -155,12 +157,12 @@ public class AppFx extends Application {
         openFileCommand.setImage(image);
         openFileCommand.setProcess(componentOnLoad);
 
-        SaveFileCommand saveFileCommand = SaveFileCommand.create(saveFileController);
+        SaveFileCommand saveFileCommand = SaveFileCommand.create(saveFileMediator);
         saveFileCommand.setImage(image);
         saveFileCommand.setComponent(componentOnModified);
 
-        SaveFileAsCommand saveFileAsCommand = SaveFileAsCommand.create(saveFileAsMediator);
-        saveFileAsCommand.setImage(image);
+        SaveAsFileCommand saveAsFileCommand = SaveAsFileCommand.create(saveAsFileMediator);
+        saveAsFileCommand.setImage(image);
 
         QuitCommand quitCommand = QuitCommand.create(quitMediator);
 
@@ -169,7 +171,7 @@ public class AppFx extends Application {
         editUndoCommand.setLog(log);
         editUndoCommand.setComponent(componentOnModified);
 
-        FileMenuDispatcher fileMenuDispatcher = new FileMenuDispatcher(newFileCommand, openFileCommand, saveFileCommand, saveFileAsCommand, quitCommand,localizationController);
+        FileMenuDispatcher fileMenuDispatcher = new FileMenuDispatcher(newFileCommand, openFileCommand, saveFileCommand, saveAsFileCommand, quitCommand,localizationController);
         componentOnLoad.addControlComponent(fileMenuDispatcher);
         componentOnModified.addControlComponent(fileMenuDispatcher);
 
