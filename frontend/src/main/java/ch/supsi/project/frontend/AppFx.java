@@ -59,6 +59,7 @@ public class AppFx extends Application {
     private final SaveAsFileMediator saveAsFileMediator;
     private final QuitMediator quitMediator;
     private final AboutMediator aboutMediator;
+    private final HelpMediator helpMediator;
     //private final HelpMediator helpMediator;
 
     //endregion
@@ -107,12 +108,17 @@ public class AppFx extends Application {
         saveAsFileMediator = SaveAsFileMediator.create(imageEditor);
         quitMediator = QuitMediator.create(imageEditor);
         aboutMediator = AboutMediator.create(propertiesModel);
+        helpMediator = new HelpMediator();
     }
 
     @Override
     public void start(Stage stage) throws IOException, InstantiationException {
         stage.setMinHeight(600);
         stage.setMinWidth(1000);
+
+        try {
+            stage.getIcons().add(new javafx.scene.image.Image(Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsi.png")).toExternalForm()));
+        } catch (NullPointerException ignored) {}
 
         menuBar = menuBarInit();
         leftPane = leftPaneInit();
@@ -123,7 +129,6 @@ public class AppFx extends Application {
         openFileMediator.setParentStage(stage);
         saveAsFileMediator.setParentStage(stage);
         quitMediator.setParentStage(stage);
-        //helpMediator.setParentStage(stage);
 
         BorderPane borderPane = new BorderPane();
         borderPane.getStyleClass().add("border-pane");
@@ -180,7 +185,8 @@ public class AppFx extends Application {
 
 
         AboutCommand aboutCommand = AboutCommand.create(aboutMediator);
-        HelpMenuDispatcher helpMenuDispatcher = new HelpMenuDispatcher(aboutCommand, localizationController);
+        HelpCommand helpCommand = HelpCommand.create(helpMediator);
+        HelpMenuDispatcher helpMenuDispatcher = new HelpMenuDispatcher(aboutCommand, helpCommand, localizationController);
 
         menuBar.getMenus().addAll(
                 createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"), "fileMenu",

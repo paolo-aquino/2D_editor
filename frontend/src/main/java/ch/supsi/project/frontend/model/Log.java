@@ -27,9 +27,17 @@ public class Log extends Observable<LogObserver, LogDTO> implements LogHandler {
     @Override
     public void removeLastOperation() {
         List<String> operations = getObject().operations();
-        setObject(new LogDTO(new ArrayList<>(operations.subList(0, operations.size()-1)), true));
+
+        if (operations == null || operations.isEmpty()) {
+            return;
+        }
+
+        List<String> updatedOperations = new ArrayList<>(operations.subList(0, operations.size() - 1));
+        setObject(new LogDTO(updatedOperations, true));
         notifyObservers();
     }
+
+
 
     @Override
     public void resetLog() {
