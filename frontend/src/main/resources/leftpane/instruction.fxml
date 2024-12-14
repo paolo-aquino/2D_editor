@@ -13,7 +13,7 @@
 
     <VBox fx:id="imageContainer" spacing="10" visible="false" alignment="CENTER">
         <ImageView fitHeight="100" fitWidth="100" preserveRatio="true">
-            <Image url="@/assets/images/instructionBar/gioconda.png" />
+            <Image url="@/assets/images/instructionBar/supsi.png" />
         </ImageView>
 
         <Text text="▼"/>

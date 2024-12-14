@@ -48,7 +48,7 @@
                 <executions>
                     <execution>
                         <id>copy-resources</id>
-                        <phase>process-resources</phase>
+                        <phase>dispatcherComponent-resources</phase>
                         <goals>
                             <goal>copy-resources</goal>
                         </goals>

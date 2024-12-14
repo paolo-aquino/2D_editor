@@ -1,20 +1,37 @@
 package ch.supsi.project.frontend.command;
 
 
-import ch.supsi.project.frontend.controller.ImageController;
-import ch.supsi.project.frontend.model.ImageEditor;
+import ch.supsi.project.frontend.composite.DispatcherComponent;
+import ch.supsi.project.frontend.controller.SaveFileController;
+import ch.supsi.project.frontend.model.Image;
 
 public class SaveFileCommand implements Command {
-    private final ImageEditor editor;
-    private final ImageController imageController;
+    private final SaveFileController controller;
 
-    public SaveFileCommand(ImageEditor editor, ImageController imageController) {
-        this.editor = editor;
-        this.imageController = imageController;
+    private Image image;
+    private DispatcherComponent component;
+
+    protected SaveFileCommand(SaveFileController controller) {
+        this.controller = controller;
+    }
+
+    public static SaveFileCommand create(SaveFileController controller) throws InstantiationException {
+        if (controller == null) {
+            throw new InstantiationException("command controller cannot be null!");
+        }
+        return new SaveFileCommand(controller);
+    }
+
+    public void setImage(Image image) {
+        this.image = image;
+    }
+
+    public void setComponent(DispatcherComponent component) {
+        this.component = component;
     }
 
     @Override
     public void execute() {
-        editor.saveImage(imageController.getImage());
+        controller.saveFile(image, component);
     }
 }

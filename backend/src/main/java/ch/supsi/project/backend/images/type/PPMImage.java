@@ -7,6 +7,9 @@ import ch.supsi.project.backend.images.persistance.Converter;
 
 import java.awt.*;
 
+/**
+ * @author Kevin
+ */
 public class PPMImage extends ImageFile{
     private int[][][] pixels;
 
@@ -37,8 +40,6 @@ public class PPMImage extends ImageFile{
         // Return the color with the correct int values
         return new Color(r, g, b);
     }
-
-
 
     @Override
     public void setPixel(int x, int y, int[] pixelValues) {

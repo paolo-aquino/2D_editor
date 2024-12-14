@@ -2,8 +2,7 @@ package ch.supsi.project.frontend.dispatcher.rigthpane;
 
 import ch.supsi.project.frontend.command.DropDownButtonCommand;
 import ch.supsi.project.frontend.controller.LocalizationController;
-import ch.supsi.project.frontend.controller.PipelineViewController;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.dispatcher.AbstractDispatcher;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button; // Ensure you import the JavaFX Button
 import javafx.scene.control.Label;
@@ -11,15 +10,15 @@ import javafx.scene.control.Label;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class HistoryButtonDispatcher implements DispatcherHandler {
+public class HistoryButtonDispatcher extends AbstractDispatcher {
     private final DropDownButtonCommand dropDownButtonCommand;
     private final LocalizationController localizationController;
 
-    @FXML private Label textField; // This should be JavaFX TextField
-    @FXML private Button dropdownButton; // This should be JavaFX Button
+    @FXML private Label textField;
+    @FXML private Button dropdownButton;
 
-    public HistoryButtonDispatcher(PipelineViewController controller, LocalizationController localizationController) {
-        this.dropDownButtonCommand = new DropDownButtonCommand(controller);
+    public HistoryButtonDispatcher(final DropDownButtonCommand dropDownButtonCommand, LocalizationController localizationController) {
+        this.dropDownButtonCommand = dropDownButtonCommand;
         this.localizationController = localizationController;
     }
 

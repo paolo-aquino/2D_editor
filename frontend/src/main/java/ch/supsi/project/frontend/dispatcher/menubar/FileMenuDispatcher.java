@@ -1,52 +1,64 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.*;
+import ch.supsi.project.frontend.composite.Component;
+import ch.supsi.project.frontend.composite.ControlComponent;
 import ch.supsi.project.frontend.controller.*;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
-import ch.supsi.project.frontend.model.EditorStatus;
-import ch.supsi.project.frontend.model.ImageEditor;
-import ch.supsi.project.frontend.observer.UIElementObserver;
+import ch.supsi.project.frontend.model.ProcessState;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
-import javafx.stage.Stage;
 
 import java.net.URL;
-import java.util.ResourceBundle;
+import java.util.*;
 
-public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver {
+public class FileMenuDispatcher extends AbstractMenuDispatcher implements ControlComponent {
     private final NewFileCommand newFileMenuCommand;
     private final OpenFileCommand openFileMenuCommand;
     private final SaveFileCommand saveFileMenuCommand;
     private final SaveFileAsCommand saveFileAsMenuCommand;
     private final QuitCommand quitMenuCommand;
 
-    private final UIElementController uiElementController;
     private final LocalizationController localizationController;
+    private final Map<String, MenuItem> menuItems;
 
     private @FXML MenuItem fileNew;
     private @FXML MenuItem fileOpen;
-    private @FXML MenuItem fileSave;
-    private @FXML MenuItem fileSaveAs;
+
+    @FXML
+    @Component(condition = ProcessState.MODIFIED)
+    private MenuItem fileSave;
+
+    @FXML
+    @Component(condition = ProcessState.LOADED)
+    private MenuItem fileSaveAs;
+
     private @FXML MenuItem fileQuit;
 
-    public FileMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final LocalizationController localizationController, final ImageVisibleController imageVisibleController, final PipelineListController pipelineListController, UIElementController uiElementController, Stage primaryStage) {
-        this.newFileMenuCommand = new NewFileCommand(imageEditor,imageVisibleController, imageController, pipelineListController, localizationController, uiElementController);
-        this.openFileMenuCommand = new OpenFileCommand(imageEditor, imageController, localizationController, imageVisibleController, uiElementController, primaryStage);
-        this.saveFileMenuCommand = new SaveFileCommand(imageEditor, imageController);
-        this.saveFileAsMenuCommand = new SaveFileAsCommand(imageEditor, imageController, primaryStage);
-        this.quitMenuCommand = new QuitCommand(localizationController, imageEditor);
-        this.uiElementController = uiElementController;
+
+    public FileMenuDispatcher(final NewFileCommand newFileMenuCommand, final OpenFileCommand openFileMenuCommand, final SaveFileCommand saveFileMenuCommand, final SaveFileAsCommand saveFileAsMenuCommand, final QuitCommand quitMenuCommand, final LocalizationController localizationController) {
+        super();
+        this.newFileMenuCommand = newFileMenuCommand;
+        this.openFileMenuCommand = openFileMenuCommand;
+        this.saveFileMenuCommand = saveFileMenuCommand;
+        this.saveFileAsMenuCommand = saveFileAsMenuCommand;
+        this.quitMenuCommand = quitMenuCommand;
         this.localizationController = localizationController;
+        menuItems = new HashMap<>();
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        uiElementController.registerObserver(EditorStatus.IN_PROGRESS,this);
         fileSave.setDisable(true);
         fileSaveAs.setDisable(true);
+
+        menuItems.computeIfAbsent(fileNew.getId(), v -> fileNew);
+        menuItems.computeIfAbsent(fileOpen.getId(), v -> fileOpen);
+        menuItems.computeIfAbsent(fileSave.getId(), v -> fileSave);
+        menuItems.computeIfAbsent(fileSaveAs.getId(), v -> fileSaveAs);
+        menuItems.computeIfAbsent(fileQuit.getId(), v -> fileQuit);
 
         fileNew.setOnAction(e -> newFileMenuCommand.execute());
         fileOpen.setOnAction(e -> openFileMenuCommand.execute());
@@ -86,8 +98,12 @@ public class FileMenuDispatcher implements DispatcherHandler, UIElementObserver 
     }
 
     @Override
-    public void updateDisable(boolean enable) {
-        fileSave.setDisable(enable);
-        fileSaveAs.setDisable(enable);
+    public void setEnable(ProcessState state) {
+        updateComponentState(state, false);
+    }
+
+    @Override
+    public void setDisable(ProcessState state) {
+        updateComponentState(state, true);
     }
 }

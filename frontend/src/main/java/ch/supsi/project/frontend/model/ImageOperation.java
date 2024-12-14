@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.model;
 import ch.supsi.project.backend.Controller.EditController;
 import ch.supsi.project.backend.Controller.EditControllerInterface;
 
-public abstract class ImageOperation implements ImageOperationHandler{
+public abstract class ImageOperation implements ImageOperationHandler {
     private final String nameOperation;
     private final String operationDescription;
     private final String logName;

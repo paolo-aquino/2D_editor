@@ -1,17 +1,16 @@
 package ch.supsi.project.frontend.controller;
 
-import javafx.scene.control.Alert;
+import javafx.stage.Stage;
 
 public class AbstractMediator {
-    protected Alert alert;
+    protected Stage parentStage;
+    protected LocalizationController localizationController;
 
-    public AbstractMediator() {}
-
-    public Alert getAlert() {
-        return alert;
+    public AbstractMediator() {
+        localizationController = LocalizationController.getInstance();
     }
 
-    public void setAlert(Alert alert) {
-        this.alert = alert;
+    public void setParentStage(Stage parentStage) {
+        this.parentStage = parentStage;
     }
 }

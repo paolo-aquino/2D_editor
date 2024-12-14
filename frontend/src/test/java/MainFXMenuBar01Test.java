@@ -23,28 +23,29 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     private static final String targetPath = "src/main/resources/assets/test_images/";
 
 
-    private static final String tmpPrefix="tmp_";
+    private static final String tmpPrefix="tmp";
     private static final String PPM ="blackbuck.ascii.ppm";
-    private static final String PGM = "cervino_pgm.pgm";
-    private static final String PBM = "cervp_pbm.pbm";
+    private static final String PGM = "cervinopgm.pgm";
+    private static final String PBM = "cervppbm.pbm";
 
     private static final Path userPreferenceFolder = UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile().toPath();
 
 
     @Test
     public void walkThrough() {
-        testViewWhenFile();
+      testVisibility();
+      testOpenFile();
+      testOperatrion();
+      testSaveAdnNew();
+      testUndo();
+      testAboutAndLanguage();
+      testQuit();
+
     }
 
-    private void testViewWhenFile() {
-        step("view when File", () -> {
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileMenu");
 
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileNew");
-            //verifyThat("#NewFileWindow", isVisible()); //TODO da verificare
-
+    private void testVisibility(){
+        step("test Visibility", () -> {
             sleep(SLEEP_INTERVAL);
             clickOn("#fileMenu");
             sleep(SLEEP_INTERVAL);
@@ -52,36 +53,141 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             verifyThat(stage, isNotFocused());
             push(KeyCode.ESCAPE);
             verifyThat(stage, isFocused());
-            try {
-                Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath+PBM), userPreferenceFolder);
-                sleep(SLEEP_INTERVAL);
-                clickOn("#fileMenu");
-                sleep(SLEEP_INTERVAL);
-                clickOn("#fileOpen");
-                verifyThat(stage, isNotFocused());
-
-                sleep(SLEEP_INTERVAL+100);
-                for (char c : path.getFileName().toString().toCharArray()) {
-                    if (Character.isLetterOrDigit(c)) {
-                        push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase())); // Handle letters and digits
-                    } else if (c == '_') {
-                        push(KeyCode.SHIFT, KeyCode.MINUS); // Simulate typing '_'
-                    } else if (c == '.') {
-                        push(KeyCode.PERIOD); // Simulate typing '.'
-                    } else {
-                        System.err.println("Unhandled character: " + c);
-                    }
-                }
-                sleep(1000);
-                push(KeyCode.ENTER);
-
-                MainFXMenuBar01Test.deleteFile(path);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
         });
     }
+    private void testOpenFile(){
+        step("test Open File",()->{
+        try {
+            Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath+PBM), userPreferenceFolder);
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileOpen");
+            verifyThat(stage, isNotFocused());
 
+            sleep(SLEEP_INTERVAL+100);
+            for (char c : path.getFileName().toString().toCharArray()) {
+                if (Character.isLetterOrDigit(c)) {
+                    push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase())); // Handle letters and digits
+                } else if (c == '.') {
+                    push(KeyCode.PERIOD); // Simulate typing '.'
+                } else {
+                    System.err.println("Unhandled character: " + c);
+                }
+            }
+            sleep(SLEEP_INTERVAL);
+            push(KeyCode.ENTER);
+
+            MainFXMenuBar01Test.deleteFile(path);
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+        });
+    }
+    private void testOperatrion() {
+        step("testOperation", () -> {
+            //DROPDOWN HISTORY
+            sleep(SLEEP_INTERVAL);
+            clickOn("#dropdownButton");
+
+            //FLIP
+            sleep(SLEEP_INTERVAL);
+            clickOn("#flipButtonH");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#addFunction");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#flipButtonV");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#addFunction");
+
+            //NEGATIVE
+            sleep(SLEEP_INTERVAL);
+            clickOn("#negativeButton");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#addFunction");
+
+            //ROTATE
+            sleep(SLEEP_INTERVAL);
+            clickOn("#rotateButtonL");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#addFunction");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#rotateButtonR");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#addFunction");
+
+            //EXECUTE
+            sleep(SLEEP_INTERVAL);
+            clickOn("#runButton");
+        });
+    }
+    private void testSaveAdnNew(){
+        step ("test Save, Save As and New", ()->{
+            //SAVE
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileSave");
+
+            //SAVE AS
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileSaveAs");
+            push(KeyCode.ESCAPE);
+
+            //NEW
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileNew");
+        });
+    }
+    private void testUndo(){
+        step("test Undo", ()->{
+            //UNDO
+            sleep(SLEEP_INTERVAL);
+            clickOn("#editMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#editUndo");
+        });
+    }
+    private void testAboutAndLanguage() {
+        step("test about and Language", () -> {
+            //ABOUT
+            sleep(SLEEP_INTERVAL);
+            clickOn("#helpMenu");
+            sleep(SLEEP_INTERVAL+1000);
+            clickOn("#helpAbout");
+            sleep(SLEEP_INTERVAL);
+            push(KeyCode.ESCAPE);
+
+            //EDITLANGUAGE
+            sleep(SLEEP_INTERVAL);
+            clickOn("#editMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#editLanguage");
+            sleep(SLEEP_INTERVAL);
+            push(KeyCode.ESCAPE);
+
+
+            sleep(SLEEP_INTERVAL);
+            drag("#logLine").moveBy(0, -100).drop();
+
+        });
+    }
+    private void testQuit() {
+        step("test Quit", () -> {
+
+            //QUIT
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileMenu");
+            sleep(SLEEP_INTERVAL);
+            clickOn("#fileQuit");
+
+
+        });
+    }
 
     private static Path copyFileToDirectory(Path sourcePath, Path destinationDir) throws IOException {
         if (!Files.exists(destinationDir)) {

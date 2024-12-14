@@ -1,13 +1,12 @@
 package ch.supsi.project.frontend.dispatcher.centerpane;
 
 import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.frontend.controller.ImageController;
-import ch.supsi.project.frontend.controller.ImageVisibleController;
 import ch.supsi.project.frontend.controller.LocalizationController;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.dispatcher.AbstractDispatcher;
+import ch.supsi.project.frontend.model.ObservableHandler;
 import ch.supsi.project.frontend.observer.ImageObserver;
-import ch.supsi.project.frontend.observer.ImageVisibleObserver;
 import javafx.fxml.FXML;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
@@ -18,32 +17,41 @@ import javafx.scene.paint.Color;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, ImageVisibleObserver {
-    private final ImageController imageController;
-    private final ImageVisibleController imageVisibleController;
+public class ImageViewDispatcher extends AbstractDispatcher implements ImageObserver {
+    private final ObservableHandler<ImageObserver> image;
     private final LocalizationController localizationController;
 
     @FXML private Label message;
     @FXML private Canvas imageCanvas;
 
-    public ImageViewDispatcher(ImageController imageController, ImageVisibleController imageVisibleController, LocalizationController localizationController) {
-        this.imageController = imageController;
-        this.imageVisibleController = imageVisibleController;
+    public ImageViewDispatcher(ObservableHandler<ImageObserver> image, LocalizationController localizationController) {
+        this.image = image;
         this.localizationController = localizationController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        imageController.registerObserver(this);
-        imageVisibleController.registerObserver(this);
+        image.registerObserver(this);
+
         message.setText(localizationController.localize("ui.image.message"));
+
+        imageCanvas.setVisible(false);
+        message.setVisible(true);
     }
 
     @Override
     public void update(ImageFile imageFile) {
-        message.setVisible(false);
+        if(imageFile == null) {
+            GraphicsContext gc = imageCanvas.getGraphicsContext2D();
+            gc.clearRect(0, 0, imageCanvas.getWidth(), imageCanvas.getHeight());
+            imageCanvas.setVisible(false);
+            message.setVisible(true);
+            return;
+        }
 
-        // Clear the existing canvas
+        if(message.isVisible())
+            message.setVisible(false);
+
         GraphicsContext gc = imageCanvas.getGraphicsContext2D();
         gc.clearRect(0, 0, imageCanvas.getWidth(), imageCanvas.getHeight());
 
@@ -54,7 +62,6 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, Im
         double scaledWidth = imageFile.getWidth() * scale;
         double scaledHeight = imageFile.getHeight() * scale;
 
-        // Ensure the canvas size is big enough to show the image at the scaled size
         if (scaledWidth > imageCanvas.getWidth() || scaledHeight > imageCanvas.getHeight()) {
             imageCanvas.setWidth(scaledWidth);
             imageCanvas.setHeight(scaledHeight);
@@ -64,7 +71,6 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, Im
         WritableImage writableImage = new WritableImage(imageFile.getWidth(), imageFile.getHeight());
         PixelWriter pixelWriter = writableImage.getPixelWriter();
 
-        // Write pixel colors to the WritableImage
         for (int y = 0; y < imageFile.getHeight(); y++) {
             for (int x = 0; x < imageFile.getWidth(); x++) {
                 double red = imageFile.getRedForPixel(x, y);
@@ -77,14 +83,11 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, Im
             }
         }
 
-        // Calculate the position to center the image on the canvas
         double offsetX = (imageCanvas.getWidth() - scaledWidth) / 2;
         double offsetY = (imageCanvas.getHeight() - scaledHeight) / 2;
 
-        // Draw the image onto the canvas
         gc.drawImage(writableImage, offsetX, offsetY, scaledWidth, scaledHeight);
 
-        // Make the canvas visible
         imageCanvas.setVisible(true);
     }
 
@@ -103,12 +106,5 @@ public class ImageViewDispatcher implements DispatcherHandler, ImageObserver, Im
 
         // Choose the smaller scale to prevent image clipping
         return Math.min(scaleX, scaleY);
-    }
-
-
-    @Override
-    public void updateVisible(boolean isMessageVisible, boolean isImageVisible) {
-        message.setVisible(isMessageVisible);
-        imageCanvas.setVisible(isImageVisible);
     }
 }

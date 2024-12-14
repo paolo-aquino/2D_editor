@@ -1,48 +1,46 @@
 package ch.supsi.project.frontend.command;
 
-import ch.supsi.project.frontend.component.ConfirmationPopup;
+import ch.supsi.project.frontend.composite.DispatcherComponent;
 import ch.supsi.project.frontend.controller.*;
-import ch.supsi.project.frontend.model.ImageEditor;
+import ch.supsi.project.frontend.model.*;
 
 public class NewFileCommand implements Command {
-    private final ImageEditor editor;
+    protected NewFileMediator controller;
 
-    private final ImageVisibleController imageVisibleController;
-    private final ImageController imageController;
-    private final PipelineListController pipelineListController;
-    private final LocalizationController localizationController;
-    private final UIElementController uiElementController;
+    private Image image;
+    private Pipeline pipeline;
+    private Log log;
+    private DispatcherComponent dispatcherComponent;
 
+    protected NewFileCommand(NewFileMediator controller) {
+        this.controller = controller;
+    }
 
-    public NewFileCommand(ImageEditor editor, ImageVisibleController imageVisibleController, ImageController imageController, PipelineListController pipelineListController, LocalizationController localizationController, UIElementController uiElementController) {
-        this.editor = editor;
-        this.imageVisibleController = imageVisibleController;
-        this.imageController = imageController;
-        this.pipelineListController = pipelineListController;
-        this.localizationController = localizationController;
-        this.uiElementController = uiElementController;
+    public static NewFileCommand create(NewFileMediator controller) throws InstantiationException {
+        if (controller == null) {
+            throw new InstantiationException("command controller cannot be null!");
+        }
+        return new NewFileCommand(controller);
+    }
+
+    public void setImage(Image image) {
+        this.image = image;
+    }
+
+    public void setPipeline(Pipeline pipeline) {
+        this.pipeline = pipeline;
+    }
+
+    public void setLog(Log log) {
+        this.log = log;
+    }
+
+    public void setProcess(DispatcherComponent dispatcherComponent) {
+        this.dispatcherComponent = dispatcherComponent;
     }
 
     @Override
     public void execute() {
-        switch (editor.getStatus()) {
-            case IN_PROGRESS:
-                ConfirmationPopup popup = new ConfirmationPopup(
-                        localizationController.localize("ui.alert.newfile.title"),
-                        localizationController.localize("ui.alert.newfile.header"),
-                        localizationController.localize("ui.alert.newfile.content")
-                );
-
-                if(!popup.show())
-                    break;
-
-            case IMAGE_LOADED:
-                imageVisibleController.setOnNewPage();
-                imageController.resetImage();
-                pipelineListController.resetImageOperation();
-                editor.setStatusNotStarted();
-                uiElementController.setAllDisable();
-            default:
-        }
+        controller.newPage(image, pipeline, log, dispatcherComponent);
     }
 }

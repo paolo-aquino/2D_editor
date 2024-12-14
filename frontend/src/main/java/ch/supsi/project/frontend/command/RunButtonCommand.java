@@ -1,51 +1,53 @@
 package ch.supsi.project.frontend.command;
 
-import ch.supsi.project.frontend.controller.ImageController;
-import ch.supsi.project.frontend.controller.LogListController;
-import ch.supsi.project.frontend.controller.PipelineListController;
-import ch.supsi.project.frontend.controller.UIElementController;
-import ch.supsi.project.frontend.model.EditorStatus;
-import ch.supsi.project.frontend.model.ImageEditor;
-import ch.supsi.project.frontend.model.ImageOperation;
-
-import java.util.ArrayList;
+import ch.supsi.project.frontend.composite.DispatcherComponent;
+import ch.supsi.project.frontend.controller.RunButtonController;
+import ch.supsi.project.frontend.model.Image;
+import ch.supsi.project.frontend.model.Log;
+import ch.supsi.project.frontend.model.Pipeline;
 
 public class RunButtonCommand implements Command {
-    private final ImageEditor imageEditor;
-    private final PipelineListController pipelineListController;
-    private final ImageController imageController;
-    private final UIElementController uiElementController;
-    private final LogListController logListController;
+    private final RunButtonController controller;
 
+    private Pipeline pipeline;
+    private Image image;
+    private Log log;
+    private DispatcherComponent componentOnProgress;
+    private DispatcherComponent componentOnModified;
 
-    public RunButtonCommand(PipelineListController pipelineListController, ImageController imageController, ImageEditor imageEditor, UIElementController uiElementController, LogListController logListController) {
-        this.pipelineListController = pipelineListController;
-        this.imageController = imageController;
-        this.imageEditor = imageEditor;
-        this.uiElementController = uiElementController;
-        this.logListController = logListController;
+    protected RunButtonCommand(RunButtonController controller) {
+        this.controller = controller;
+    }
+
+    public static RunButtonCommand create(RunButtonController controller) throws InstantiationException {
+        if (controller == null) {
+            throw new InstantiationException("command controller cannot be null!");
+        }
+        return new RunButtonCommand(controller);
+    }
+
+    public void setPipeline(Pipeline pipeline) {
+        this.pipeline = pipeline;
+    }
+
+    public void setImage(Image image) {
+        this.image = image;
+    }
+
+    public void setComponentOnProgress(DispatcherComponent componentOnProgress) {
+        this.componentOnProgress = componentOnProgress;
+    }
+
+    public void setComponentOnModified(DispatcherComponent componentOnModified) {
+        this.componentOnModified = componentOnModified;
+    }
+
+    public void setLog(Log log) {
+        this.log = log;
     }
 
     @Override
     public void execute() {
-        if(imageEditor.getStatus() == EditorStatus.IMAGE_LOADED) {
-            imageEditor.setStatusInProgress();
-            uiElementController.setEnable(EditorStatus.IN_PROGRESS);
-        }
-
-        for(ImageOperation operation : pipelineListController.getOperations()) {
-            operation.execute(imageController.getImage());
-            imageController.notifyObservers();
-        }
-
-        logListController.addOperations(
-                new ArrayList<>() {{
-                    for (ImageOperation operation : pipelineListController.getOperations()) {
-                        add(operation.getLogName());
-                    }
-                }}
-        );
-
-        pipelineListController.resetImageOperation();
+        controller.runButton(pipeline, image, log, componentOnProgress, componentOnModified);
     }
 }
