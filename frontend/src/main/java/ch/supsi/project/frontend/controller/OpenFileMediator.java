@@ -1,7 +1,7 @@
 package ch.supsi.project.frontend.controller;
 
 import ch.supsi.project.backend.images.type.ImageFile;
-import ch.supsi.project.frontend.component.AlertPopup;
+import ch.supsi.project.frontend.model.AlertPopup;
 import ch.supsi.project.frontend.composite.DispatcherComponent;
 import ch.supsi.project.frontend.model.*;
 import javafx.scene.control.Alert;

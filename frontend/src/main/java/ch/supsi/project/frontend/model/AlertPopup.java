@@ -1,4 +1,4 @@
-package ch.supsi.project.frontend.component;
+package ch.supsi.project.frontend.model;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
