@@ -1,35 +1,23 @@
 package ch.supsi.project.frontend.command;
 
-
-import ch.supsi.project.frontend.component.ConfirmationPopup;
-import ch.supsi.project.frontend.controller.LocalizationController;
-import ch.supsi.project.frontend.model.EditorStatus;
-import ch.supsi.project.frontend.model.ImageEditor;
-import javafx.application.Platform;
-
-import java.util.Objects;
+import ch.supsi.project.frontend.controller.QuitMediator;
 
 public class QuitCommand implements Command {
-    final private LocalizationController localizationController;
-    private final ImageEditor imageEditor;
+    private final QuitMediator controller;
 
-    public QuitCommand(LocalizationController localizationController, ImageEditor imageEditor) {
-        this.localizationController = localizationController;
-        this.imageEditor = imageEditor;
+    protected QuitCommand(QuitMediator controller) {
+        this.controller = controller;
+    }
+
+    public static QuitCommand create(QuitMediator controller) throws InstantiationException {
+        if (controller == null) {
+            throw new InstantiationException("command controller cannot be null!");
+        }
+        return new QuitCommand(controller);
     }
 
     @Override
     public void execute() {
-        if (Objects.requireNonNull(imageEditor.getStatus()) == EditorStatus.IN_PROGRESS) {
-            ConfirmationPopup popup = new ConfirmationPopup(
-                    localizationController.localize("ui.alert.quit.title"),
-                    localizationController.localize("ui.alert.quit.header"),
-                    localizationController.localize("ui.alert.quit.content")
-            );
-
-            if (!popup.show())
-                return;
-        }
-        Platform.exit();
+        controller.quit();
     }
 }

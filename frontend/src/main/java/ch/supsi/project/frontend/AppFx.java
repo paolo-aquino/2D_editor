@@ -1,5 +1,7 @@
 package ch.supsi.project.frontend;
 
+import ch.supsi.project.frontend.command.*;
+import ch.supsi.project.frontend.composite.DispatcherComponent;
 import ch.supsi.project.frontend.controller.*;
 import ch.supsi.project.frontend.dispatcher.*;
 import ch.supsi.project.frontend.dispatcher.centerpane.ImageViewDispatcher;
@@ -7,9 +9,7 @@ import ch.supsi.project.frontend.dispatcher.centerpane.LogHistoryDispatcher;
 import ch.supsi.project.frontend.dispatcher.leftpane.*;
 import ch.supsi.project.frontend.dispatcher.menubar.*;
 import ch.supsi.project.frontend.dispatcher.rigthpane.*;
-import ch.supsi.project.frontend.model.ImageEditor;
-import ch.supsi.project.frontend.model.LocalizationModel;
-import ch.supsi.project.frontend.model.UserPreferences;
+import ch.supsi.project.frontend.model.*;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -25,50 +25,107 @@ import java.net.URL;
 import java.util.Objects;
 
 public class AppFx extends Application {
-    private static final int SIDE_PANE_WIDTH = 180;
+    private static final int SIDE_PANE_WIDTH = 196;
 
-    private final UserPreferences userPreferences;
     private final ImageEditor imageEditor;
+    private final UserPreferences userPreferences;
 
-    private final ImageController imageController;
-    private final ImageVisibleController imageVisibleController;
-    private final InstructionController instructionController;
-    private final PipelineListController pipelineListController;
-    private final PipelineViewController pipelineViewController;
+    private final Image image;
+    private final Instruction instruction;
+    private final Pipeline pipeline;
+    private final Log log;
+
+    private final DispatcherComponent componentParent;
+    private final DispatcherComponent componentOnLoad;
+    private final DispatcherComponent componentInProgress;
+    private final DispatcherComponent componentOnModified;
+
+    //region Controllers
+    private final ButtonOperationController negativeController;
+    private final ButtonOperationController rotateLeftController;
+    private final ButtonOperationController rotateRightController;
+    private final ButtonOperationController flipHorizontalController;
+    private final ButtonOperationController flipVerticalController;
+    private final ButtonAddController buttonAddController;
+    private final DropDrownButtonController dropDrownButtonController;
+    private final EditUndoController editUndoController;
     private final LocalizationController localizationController;
-    private final UIElementController uiElementController;
-    private final LogListController logListController;
+    private final RunButtonController runButtonController;
+    private final SaveFileController saveFileController;
 
-    public AppFx() {
+    private final NewFileMediator newFileMediator;
+    private final OpenFileMediator openFileMediator;
+    private final SaveFileAsMediator saveFileAsMediator;
+    private final QuitMediator quitMediator;
+    private final AboutMediator aboutMediator;
+    //private final HelpMediator helpMediator;
+
+    //endregion
+
+    private MenuBar menuBar;
+    private VBox leftPane;
+    private StackPane centerPane;
+    private VBox rightPane;
+
+    public AppFx() throws IOException, InstantiationException {
         userPreferences = UserPreferences.getInstance();
         LocalizationModel localizationModel = LocalizationModel.getInstance();
         localizationModel.init("i18n.translations", userPreferences.getLocale());
+
+        imageEditor = ImageEditor.getInstance();
+        image = new Image();
+        instruction = new Instruction();
+        pipeline = new Pipeline();
+        log = new Log();
+
+        componentParent = new DispatcherComponent(ProcessState.NOT_STARTED);
+        componentOnLoad = new DispatcherComponent(ProcessState.LOADED);
+        componentInProgress = new DispatcherComponent(ProcessState.IN_PROGRESS);
+        componentOnModified = new DispatcherComponent(ProcessState.MODIFIED);
+
+        componentParent.addControlComponent(componentOnLoad);
+        componentParent.addControlComponent(componentInProgress);
+        componentParent.addControlComponent(componentOnModified);
+
+        negativeController = ButtonOperationController.create(instruction);
+        rotateLeftController = ButtonOperationController.create(instruction);
+        rotateRightController = ButtonOperationController.create(instruction);
+        flipHorizontalController = ButtonOperationController.create(instruction);
+        flipVerticalController = ButtonOperationController.create(instruction);
+        buttonAddController = ButtonAddController.create(pipeline);
+        dropDrownButtonController = DropDrownButtonController.create(pipeline);
+        editUndoController = EditUndoController.create(imageEditor);
+        runButtonController = RunButtonController.create(imageEditor);
+        saveFileController = SaveFileController.create(imageEditor);
         localizationController = LocalizationController.getInstance();
         localizationController.init(localizationModel);
 
-        imageEditor = ImageEditor.getInstance();
-        imageController = new ImageController();
-        imageVisibleController = new ImageVisibleController();
-        instructionController = new InstructionController();
-        pipelineListController = new PipelineListController();
-        pipelineViewController = new PipelineViewController();
-        uiElementController = new UIElementController();
-        logListController = new LogListController();
+        newFileMediator = NewFileMediator.create(imageEditor);
+        openFileMediator = OpenFileMediator.create(imageEditor);
+        saveFileAsMediator = SaveFileAsMediator.create(imageEditor);
+        quitMediator = QuitMediator.create(imageEditor);
+        aboutMediator = new AboutMediator();
     }
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) throws IOException, InstantiationException {
         stage.setMinHeight(600);
-        stage.setMinWidth(900);
+        stage.setMinWidth(1000);
+
+        menuBar = menuBarInit();
+        leftPane = leftPaneInit();
+        centerPane = centerPaneInit(stage);
+        rightPane = rightPaneInit();
+
+        newFileMediator.setParentStage(stage);
+        openFileMediator.setParentStage(stage);
+        saveFileAsMediator.setParentStage(stage);
+        quitMediator.setParentStage(stage);
+        //helpMediator.setParentStage(stage);
 
         BorderPane borderPane = new BorderPane();
         borderPane.getStyleClass().add("border-pane");
         Scene scene = new Scene(borderPane, 900, 600);
-
-        MenuBar menuBar = menuBarInit(stage);
-        VBox leftPane = leftPaneInit(stage, menuBar);
-        StackPane centerPane = centerPaneInit(stage, menuBar);
-        VBox rightPane = rightPaneInit(stage, menuBar);
 
         borderPane.setTop(menuBar);
         borderPane.setLeft(leftPane);
@@ -78,31 +135,65 @@ public class AppFx extends Application {
         scene.getStylesheets().add(getStylesheetUrl("/styles/menubar_style.css"));
         scene.getStylesheets().add(getStylesheetUrl("/styles/borderpane_style.css"));
         scene.getStylesheets().add(getStylesheetUrl("/styles/panes_style.css"));
-        
+
         stage.setTitle("2D Image Editor");
         stage.setScene(scene);
         stage.show();
     }
 
-    private MenuBar menuBarInit(Stage stage) throws IOException {
+    private MenuBar menuBarInit() throws IOException, InstantiationException {
         MenuBar menuBar = new MenuBar();
         menuBar.setUseSystemMenuBar(true);
 
+        NewFileCommand newFileCommand = NewFileCommand.create(newFileMediator);
+        newFileCommand.setImage(image);
+        newFileCommand.setPipeline(pipeline);
+        newFileCommand.setLog(log);
+        newFileCommand.setProcess(componentParent);
+
+        OpenFileCommand openFileCommand = OpenFileCommand.create(openFileMediator);
+        openFileCommand.setImage(image);
+        openFileCommand.setProcess(componentOnLoad);
+
+        SaveFileCommand saveFileCommand = SaveFileCommand.create(saveFileController);
+        saveFileCommand.setImage(image);
+        saveFileCommand.setComponent(componentOnModified);
+
+        SaveFileAsCommand saveFileAsCommand = SaveFileAsCommand.create(saveFileAsMediator);
+        saveFileAsCommand.setImage(image);
+
+        QuitCommand quitCommand = QuitCommand.create(quitMediator);
+
+        EditUndoCommand editUndoCommand = EditUndoCommand.create(editUndoController);
+        editUndoCommand.setImage(image);
+        editUndoCommand.setLog(log);
+        editUndoCommand.setComponent(componentOnModified);
+
+        FileMenuDispatcher fileMenuDispatcher = new FileMenuDispatcher(newFileCommand, openFileCommand, saveFileCommand, saveFileAsCommand, quitCommand,localizationController);
+        componentOnLoad.addControlComponent(fileMenuDispatcher);
+        componentOnModified.addControlComponent(fileMenuDispatcher);
+
+        EditMenuDispatcher editMenuDispatcher = new EditMenuDispatcher(editUndoCommand, userPreferences, localizationController);
+        componentOnModified.addControlComponent(editMenuDispatcher);
+
+
+        AboutCommand aboutCommand = AboutCommand.create(aboutMediator);
+        HelpMenuDispatcher helpMenuDispatcher = new HelpMenuDispatcher(aboutCommand, localizationController);
+
         menuBar.getMenus().addAll(
                 createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"), "fileMenu",
-                        new FileMenuDispatcher(imageEditor, imageController, localizationController, imageVisibleController, pipelineListController, uiElementController, stage)),
+                        fileMenuDispatcher),
                 createMenu("/menubar/editmenu.fxml", localizationController.localize("ui.menu.edit"), "editMenu",
-                        new EditMenuDispatcher(imageEditor, imageController, userPreferences, uiElementController, logListController, localizationController)),
+                        editMenuDispatcher),
                 createMenu("/menubar/helpmenu.fxml", localizationController.localize("ui.menu.help"), "helpMenu",
-                        new HelpMenuDispatcher(localizationController))
+                        helpMenuDispatcher)
         );
 
         return menuBar;
     }
 
-    private VBox leftPaneInit(final Stage stage, final MenuBar menuBar) throws IOException {
+    private VBox leftPaneInit() throws IOException, InstantiationException {
         VBox leftPane = new VBox();
-        leftPane.prefHeightProperty().bind(stage.heightProperty().subtract(menuBar.heightProperty()));
         leftPane.setPrefWidth(SIDE_PANE_WIDTH);
         leftPane.setMaxWidth(SIDE_PANE_WIDTH);
         leftPane.getStyleClass().add("side-pane");
@@ -110,15 +201,26 @@ public class AppFx extends Application {
         leftPane.setAlignment(Pos.TOP_CENTER);
         leftPane.setSpacing(20);
 
-        HBox toolbar = loadFXML(
+        ButtonOperationCommand flipHorizontalOperationCommand = ButtonOperationCommand.create(flipHorizontalController);
+        ButtonOperationCommand flipVerticalOperationCommand = ButtonOperationCommand.create(flipVerticalController);
+        ButtonOperationCommand negativeOperationCommand = ButtonOperationCommand.create(negativeController);
+        ButtonOperationCommand rotateLeftOperationCommand = ButtonOperationCommand.create(rotateLeftController);
+        ButtonOperationCommand rotateRightOperationCommand = ButtonOperationCommand.create(rotateRightController);
+
+        ToolBar toolbar = loadFXML(
                 "/leftpane/toolbar.fxml",
-                new ToolbarDispatcher(imageEditor, imageController, instructionController, localizationController)
+                new ToolbarDispatcher(flipHorizontalOperationCommand, flipVerticalOperationCommand, negativeOperationCommand, rotateLeftOperationCommand, rotateRightOperationCommand, localizationController, imageEditor)
         );
-        toolbar.setAlignment(Pos.CENTER);
+
+        ButtonAddCommand buttonAddCommand = ButtonAddCommand.create(buttonAddController);
+        buttonAddCommand.setProcess(componentInProgress);
+
+        InstructionDispatcher instructionDispatcher = new InstructionDispatcher(buttonAddCommand, instruction, localizationController);
+        componentOnLoad.addControlComponent(instructionDispatcher);
 
         VBox instructionBox = loadFXML(
                 "/leftpane/instruction.fxml",
-                new InstructionDispatcher(instructionController, pipelineListController, uiElementController, localizationController)
+                instructionDispatcher
         );
         instructionBox.setAlignment(Pos.CENTER);
 
@@ -127,7 +229,7 @@ public class AppFx extends Application {
         return leftPane;
     }
 
-    private StackPane centerPaneInit(final Stage stage, final MenuBar menuBar) throws IOException {
+    private StackPane centerPaneInit(final Stage stage) throws IOException {
         StackPane stackPane = new StackPane();
         stackPane.setAlignment(Pos.CENTER);
 
@@ -145,7 +247,7 @@ public class AppFx extends Application {
 
         StackPane imagePane = loadFXML(
                 "/centerpane/imageview.fxml",
-                new ImageViewDispatcher(imageController, imageVisibleController, localizationController)
+                new ImageViewDispatcher(image, localizationController)
         );
         imagePane.getStyleClass().add("object-background");
 
@@ -155,13 +257,14 @@ public class AppFx extends Application {
         vBox.setPrefWidth(300);
 
         Pane resizableLine = new Pane();
+        resizableLine.setId("logLine");
         resizableLine.setMaxWidth(vBox.prefWidthProperty().get());
         resizableLine.getStyleClass().add("side-pane");
         vBox.getChildren().addAll(resizableLine);
 
         VBox logBox = loadFXML(
                 "/centerpane/logHistory.fxml",
-                new LogHistoryDispatcher(logListController)
+                new LogHistoryDispatcher(log)
         );
         logBox.getStyleClass().add("object-background");
 
@@ -193,9 +296,8 @@ public class AppFx extends Application {
         return stackPane;
     }
 
-    private VBox rightPaneInit(final Stage stage, final MenuBar menuBar) throws IOException {
+    private VBox rightPaneInit() throws IOException, InstantiationException {
         VBox rightPane = new VBox();
-        rightPane.prefHeightProperty().bind(stage.heightProperty().subtract(menuBar.heightProperty()));
         rightPane.setPrefWidth(SIDE_PANE_WIDTH);
         rightPane.setMaxWidth(SIDE_PANE_WIDTH);
 
@@ -206,18 +308,29 @@ public class AppFx extends Application {
 
         VBox historyList = loadFXML(
                 "/rigthpane/historyList.fxml",
-                new PipelineListDispatcher(pipelineListController, pipelineViewController)
+                new PipelineDispatcher(pipeline)
         );
+
+        DropDownButtonCommand dropDownButtonCommand = DropDownButtonCommand.create(dropDrownButtonController);
 
         HBox historyButton = loadFXML(
                 "/rigthpane/historyButton.fxml",
-                new HistoryButtonDispatcher(pipelineViewController, localizationController)
+                new HistoryButtonDispatcher(dropDownButtonCommand, localizationController)
         );
         historyButton.setAlignment(Pos.CENTER);
 
+        RunButtonCommand runButtonCommand = RunButtonCommand.create(runButtonController);
+        runButtonCommand.setLog(log);
+        runButtonCommand.setImage(image);
+        runButtonCommand.setPipeline(pipeline);
+        runButtonCommand.setComponentOnProgress(componentInProgress);
+        runButtonCommand.setComponentOnModified(componentOnModified);
+
+        RunDispatcher runDispatcher = new RunDispatcher(runButtonCommand);
+        componentInProgress.addControlComponent(runDispatcher);
         VBox runButton = loadFXML(
                 "/rigthpane/runButton.fxml",
-                new RunButtonDispatcher(pipelineListController, imageController, imageEditor, uiElementController, logListController)
+                runDispatcher
         );
         runButton.setAlignment(Pos.CENTER);
 
@@ -237,7 +350,7 @@ public class AppFx extends Application {
         ).toExternalForm();
     }
 
-    private Menu createMenu(String fxmlPath, String menuTitle, String menuID, DispatcherHandler controller)
+    private Menu createMenu(String fxmlPath, String menuTitle, String menuID, AbstractDispatcher controller)
             throws IOException {
         Menu menu = loadFXML(fxmlPath, controller);
         menu.setId(menuID);

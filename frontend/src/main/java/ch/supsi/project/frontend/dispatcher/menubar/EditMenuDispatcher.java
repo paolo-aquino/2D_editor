@@ -1,15 +1,11 @@
 package ch.supsi.project.frontend.dispatcher.menubar;
 
 import ch.supsi.project.frontend.command.EditUndoCommand;
-import ch.supsi.project.frontend.controller.ImageController;
+import ch.supsi.project.frontend.composite.Component;
+import ch.supsi.project.frontend.composite.ControlComponent;
 import ch.supsi.project.frontend.controller.LocalizationController;
-import ch.supsi.project.frontend.controller.LogListController;
-import ch.supsi.project.frontend.controller.UIElementController;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
-import ch.supsi.project.frontend.model.EditorStatus;
-import ch.supsi.project.frontend.model.ImageEditor;
-import ch.supsi.project.frontend.observer.UIElementObserver;
 import ch.supsi.project.frontend.model.LocalePreferencesHandler;
+import ch.supsi.project.frontend.model.ProcessState;
 import ch.supsi.project.frontend.model.UserPreferences;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
@@ -22,25 +18,29 @@ import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
-public class EditMenuDispatcher implements DispatcherHandler, UIElementObserver {
-    private final LocalePreferencesHandler localePreferencesHandler;
+public class EditMenuDispatcher extends AbstractMenuDispatcher implements ControlComponent {
     private final EditUndoCommand editUndoCommand;
-    private final UIElementController uiElementController;
+
+    private final LocalePreferencesHandler localePreferencesHandler;
     private final LocalizationController localizationController;
 
-    @FXML private MenuItem editUndo;
+    @FXML
+    @Component(condition = ProcessState.MODIFIED)
+    private MenuItem editUndo;
+
     @FXML private Menu editLanguage;
 
-    public EditMenuDispatcher(final ImageEditor imageEditor, final ImageController imageController, final UserPreferences userPreferences, final UIElementController uiElementController, final LogListController logListController, final LocalizationController localizationController) {
-        this.editUndoCommand = new EditUndoCommand(imageEditor, imageController, logListController);
+    public EditMenuDispatcher(final EditUndoCommand editUndoCommand, final UserPreferences userPreferences, final LocalizationController localizationController) {
+        super();
+        this.editUndoCommand = editUndoCommand;
         this.localePreferencesHandler = userPreferences;
-        this.uiElementController = uiElementController;
         this.localizationController = localizationController;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        uiElementController.registerObserver(EditorStatus.IN_PROGRESS,this);
+
+
         editUndo.setOnAction(e -> editUndoCommand.execute());
         editUndo.setDisable(true);
 
@@ -68,7 +68,12 @@ public class EditMenuDispatcher implements DispatcherHandler, UIElementObserver 
     }
 
     @Override
-    public void updateDisable(boolean enable) {
-        editUndo.setDisable(enable);
+    public void setEnable(ProcessState state) {
+        updateComponentState(state, false);
+    }
+
+    @Override
+    public void setDisable(ProcessState state) {
+        updateComponentState(state, true);
     }
 }

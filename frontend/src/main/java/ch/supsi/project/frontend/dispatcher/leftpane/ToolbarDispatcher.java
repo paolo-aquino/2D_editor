@@ -1,12 +1,10 @@
 package ch.supsi.project.frontend.dispatcher.leftpane;
 
-import ch.supsi.project.frontend.command.FlipButtonCommand;
-import ch.supsi.project.frontend.command.NegativeButtonCommand;
-import ch.supsi.project.frontend.command.RotateButtonCommand;
-import ch.supsi.project.frontend.controller.ImageController;
-import ch.supsi.project.frontend.controller.InstructionController;
+import ch.supsi.project.backend.images.type.ImageFile;
+import ch.supsi.project.frontend.command.ButtonOperationCommand;
+import ch.supsi.project.frontend.dto.InstructionDTO;
 import ch.supsi.project.frontend.controller.LocalizationController;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
+import ch.supsi.project.frontend.dispatcher.AbstractDispatcher;
 import ch.supsi.project.frontend.model.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,14 +12,16 @@ import javafx.scene.image.ImageView;
 
 import java.net.URL;
 import java.util.List;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
-public class ToolbarDispatcher implements DispatcherHandler {
-    private final FlipButtonCommand flipHorizontalCommand;
-    private final FlipButtonCommand flipVerticalCommand;
-    private final NegativeButtonCommand negativeButtonCommand;
-    private final RotateButtonCommand rotateLeftCommand;
-    private final RotateButtonCommand rotateRightCommand;
+public class ToolbarDispatcher extends AbstractDispatcher {
+
+    private final ButtonOperationCommand flipHorizontalCommand;
+    private final ButtonOperationCommand flipVerticalCommand;
+    private final ButtonOperationCommand negativeButtonCommand;
+    private final ButtonOperationCommand rotateLeftCommand;
+    private final ButtonOperationCommand rotateRightCommand;
 
     private final LocalizationController localizationController;
     private List<Button> buttons;
@@ -32,12 +32,53 @@ public class ToolbarDispatcher implements DispatcherHandler {
     @FXML private Button rotateButtonL;
     @FXML private Button rotateButtonR;
 
-    public ToolbarDispatcher(final ImageEditor imageEditor, final ImageController imageController, final InstructionController instructionController, final LocalizationController localizationController) {
-        this.flipHorizontalCommand = new FlipButtonCommand(imageEditor, imageController, instructionController, localizationController, new FlipHorizontalOperation(localizationController.localize("ui.toolbar.tooltip.flipH"), localizationController.localize("ui.instruction.flipH"), localizationController.localize("ui.log.flipH")));
-        this.flipVerticalCommand = new FlipButtonCommand(imageEditor, imageController, instructionController, localizationController, new FlipVerticalOperation(localizationController.localize("ui.toolbar.tooltip.flipV"), localizationController.localize("ui.instruction.flipV"), localizationController.localize("ui.log.flipV")));
-        this.negativeButtonCommand = new NegativeButtonCommand(imageEditor, imageController, instructionController, new NegativeOperation(localizationController.localize("ui.toolbar.tooltip.negative"), localizationController.localize("ui.instruction.negative"), localizationController.localize("ui.log.negative")));
-        this.rotateLeftCommand = new RotateButtonCommand(imageEditor, imageController, instructionController, localizationController, new RotateLeftOperation(localizationController.localize("ui.toolbar.tooltip.rotateL"), localizationController.localize("ui.instruction.rotateL"), localizationController.localize("ui.log.rotateL")));
-        this.rotateRightCommand = new RotateButtonCommand(imageEditor, imageController, instructionController, localizationController, new RotateRightOperation(localizationController.localize("ui.toolbar.tooltip.rotateR"), localizationController.localize("ui.instruction.rotateR"), localizationController.localize("ui.log.rotateR")));
+    public ToolbarDispatcher(final ButtonOperationCommand flipHorizontalCommand, final ButtonOperationCommand flipVerticalCommand, final ButtonOperationCommand negativeButtonCommand, final ButtonOperationCommand rotateLeftCommand, final ButtonOperationCommand rotateRightCommand, final LocalizationController localizationController, EditHandler editHandler) throws InstantiationException {
+        String supsiFlipH = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiFlipH.png")).toExternalForm();
+        String supsiFlipV = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiFlipV.png")).toExternalForm();
+        String supsiNegative = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiNegative.png")).toExternalForm();
+        String supsiRotateL = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiRotateL.png")).toExternalForm();
+        String supsiRotateR = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiRotateR.png")).toExternalForm();
+
+        this.flipHorizontalCommand = flipHorizontalCommand;
+        flipHorizontalCommand.setInstruction(new InstructionDTO(supsiFlipH, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.flipH"), localizationController.localize("ui.instruction.flipH"), localizationController.localize("ui.log.flipH")) {
+            @Override
+            public void execute(ImageFile imageFile) {
+                editHandler.flipHorizontal(imageFile);
+            }
+        }));
+
+        this.flipVerticalCommand = flipVerticalCommand;
+        flipVerticalCommand.setInstruction(new InstructionDTO(supsiFlipV, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.flipV"), localizationController.localize("ui.instruction.flipV"), localizationController.localize("ui.log.flipV")) {
+            @Override
+            public void execute(ImageFile imageFile) {
+                editHandler.flipVertical(imageFile);
+            }
+        }));
+
+        this.negativeButtonCommand = negativeButtonCommand;
+        negativeButtonCommand.setInstruction(new InstructionDTO(supsiNegative, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.negative"), localizationController.localize("ui.instruction.negative"), localizationController.localize("ui.log.negative")) {
+            @Override
+            public void execute(ImageFile imageFile) {
+                editHandler.negative(imageFile);
+            }
+        }));
+
+        this.rotateLeftCommand = rotateLeftCommand;
+        rotateLeftCommand.setInstruction(new InstructionDTO(supsiRotateL, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.rotateL"), localizationController.localize("ui.instruction.rotateL"), localizationController.localize("ui.log.rotateL")) {
+            @Override
+            public void execute(ImageFile imageFile) {
+                editHandler.rotateLeft(imageFile);
+            }
+        }));
+
+        this.rotateRightCommand = rotateRightCommand;
+        rotateRightCommand.setInstruction(new InstructionDTO(supsiRotateR, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.rotateR"), localizationController.localize("ui.instruction.rotateR"), localizationController.localize("ui.log.rotateR")) {
+            @Override
+            public void execute(ImageFile imageFile) {
+                editHandler.rotateRight(imageFile);
+            }
+        }));
+
         this.localizationController = localizationController;
     }
 

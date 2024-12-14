@@ -1,8 +1,6 @@
 package ch.supsi.project.frontend.model;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Properties;
 
 public class PropertiesModel implements PropertiesHandler {
@@ -11,11 +9,10 @@ public class PropertiesModel implements PropertiesHandler {
     private String appName;
     private String version;
     private String buildTime;
-    private final List<Developer> developers;
+    private String developers;
 
     private PropertiesModel() {
         final Properties properties = new Properties();
-        developers = new ArrayList<>();
 
         try {
             properties.load(this.getClass().getClassLoader().getResourceAsStream("project.properties"));
@@ -23,20 +20,10 @@ public class PropertiesModel implements PropertiesHandler {
             appName = properties.getProperty("app.name");
             buildTime = parseBuildTime(properties.getProperty("build.time"));
 
-            // Parse developers string
-            String developersStr = properties.getProperty("developers");
-            System.out.println("aaaa" + developersStr);
-            if (developersStr != null && !developersStr.isEmpty()) {
-                String[] developerEntries = developersStr.split(",");
-                for (String entry : developerEntries) {
-                    String[] developerData = entry.split(":");
-                    if (developerData.length == 2) {
-                        String name = developerData[0].trim();
-                        String role = developerData[1].trim();
-                        developers.add(new Developer(name, role));
-                    }
-                }
-            }
+            developers = properties.getProperty("developers0") + System.lineSeparator() +
+                    properties.getProperty("developers1") + System.lineSeparator() +
+                    properties.getProperty("developers2");
+
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
@@ -65,17 +52,7 @@ public class PropertiesModel implements PropertiesHandler {
 
     @Override
     public String getAppDevelopers() {
-        StringBuilder formattedDevelopers = new StringBuilder();
-
-        for (Developer developer : developers) {
-            formattedDevelopers.append("Developer: ")
-                    .append(developer.getName())
-                    .append(", Role: ")
-                    .append(developer.getRole())
-                    .append("\n");
-        }
-
-        return formattedDevelopers.toString();
+        return developers;
     }
 
     @Override
@@ -95,25 +72,6 @@ public class PropertiesModel implements PropertiesHandler {
         } catch (StringIndexOutOfBoundsException e) {
             e.printStackTrace();
             return "Invalid build time format";
-        }
-    }
-    // Inner class for Developer
-    public static class Developer {
-
-        private String name;
-        private String role;
-
-        public Developer(String name, String role) {
-            this.name = name;
-            this.role = role;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public String getRole() {
-            return role;
         }
     }
 }

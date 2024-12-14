@@ -5,19 +5,21 @@ import ch.supsi.project.backend.images.type.ImageFile;
 
 import java.nio.file.Path;
 
-public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
+public class ImageEditor implements ImageEditorHandler, EditHandler, UndoHandler {
     private static ImageEditor instance;
-
     private Path currentImagePath;
+    private boolean isInProgress;
+
+    private final EditControllerInterface editController;
     private final LoadSaveControllerInterface loadSaveController;
     private final UndoControllerInterface undoController;
-    private EditorStatus status;
-
 
     private ImageEditor() {
+        isInProgress = false;
+
+        editController = EditController.getInstance();
         loadSaveController = LoadSaveController.getInstance();
         undoController = UndoController.getInstance();
-        status = EditorStatus.NOT_STARTED;
     }
 
     public static ImageEditor getInstance() {
@@ -27,8 +29,12 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
         return instance;
     }
 
-    public EditorStatus getStatus() {
-        return status;
+    public boolean isInProgress() {
+        return isInProgress;
+    }
+
+    public void setInProgress(boolean isInProgress) {
+        this.isInProgress = isInProgress;
     }
 
     @Override
@@ -42,39 +48,48 @@ public class ImageEditor implements ImageEditorHandler, ImageUndoHandler{
     }
 
     @Override
-    public void setStatusNotStarted() {
-        status = EditorStatus.NOT_STARTED;
-    }
-
-    public void setStatusInProgress() {
-        status = EditorStatus.IN_PROGRESS;
-    }
-
-    public void setStatusImageLoaded() {
-        status = EditorStatus.IMAGE_LOADED;
-    }
-
-    @Override
     public ImageFile loadImage(Path filePath) {
-        ImageFile imageFile = loadSaveController.loadImage(filePath);
-        setStatusImageLoaded();
-        return imageFile;
+        return loadSaveController.loadImage(filePath);
     }
 
     @Override
     public void saveImage(ImageFile image) {
         loadSaveController.saveImage(image,currentImagePath);
-        status = EditorStatus.IMAGE_SAVED;
     }
 
     @Override
     public void saveImageAs(ImageFile imageFile, Path filePath) {
         loadSaveController.saveImageAs(imageFile, filePath);
-        status = EditorStatus.IMAGE_SAVED;
+    }
+
+    @Override
+    public void flipVertical(ImageFile imageFile){
+        editController.flipVertical(imageFile);
+    }
+
+    @Override
+    public void flipHorizontal(ImageFile imageFile){
+        editController.flipHorizontal(imageFile);
+    }
+
+    @Override
+    public void rotateRight(ImageFile imageFile){
+        editController.rotateRight(imageFile);
+    }
+
+    @Override
+    public void rotateLeft(ImageFile imageFile){
+        editController.rotateLeft(imageFile);
+    }
+
+    @Override
+    public void negative(ImageFile imageFile){
+        editController.negative(imageFile);
     }
 
     @Override
     public void undo(ImageFile imageFile) {
         undoController.undo(imageFile);
     }
+
 }

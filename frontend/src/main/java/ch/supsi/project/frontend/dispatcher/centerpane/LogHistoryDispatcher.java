@@ -1,8 +1,9 @@
 package ch.supsi.project.frontend.dispatcher.centerpane;
 
-import ch.supsi.project.frontend.controller.LogListController;
-import ch.supsi.project.frontend.dispatcher.DispatcherHandler;
-import ch.supsi.project.frontend.observer.LogListObserver;
+import ch.supsi.project.frontend.dto.LogDTO;
+import ch.supsi.project.frontend.dispatcher.AbstractDispatcher;
+import ch.supsi.project.frontend.model.ObservableHandler;
+import ch.supsi.project.frontend.observer.LogObserver;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -13,18 +14,18 @@ import javafx.scene.layout.VBox;
 import javafx.util.Callback;
 
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
 
-public class LogHistoryDispatcher implements DispatcherHandler, LogListObserver {
-    final private LogListController logListController;
+public class LogHistoryDispatcher extends AbstractDispatcher implements LogObserver {
+    final private ObservableHandler<LogObserver> log;
+
     private ObservableList<String> list;
 
     @FXML private VBox logBox;
     @FXML private ListView<String> listView;
 
-    public LogHistoryDispatcher(LogListController logListController) {
-        this.logListController = logListController;
+    public LogHistoryDispatcher(ObservableHandler<LogObserver> log) {
+        this.log = log;
     }
 
     @Override
@@ -32,7 +33,7 @@ public class LogHistoryDispatcher implements DispatcherHandler, LogListObserver 
         logBox.setVisible(true);
         listView.setVisible(true);
 
-        logListController.registerObserver(this);
+        log.registerObserver(this);
         list = FXCollections.observableArrayList();
         listView.setItems(list);
 
@@ -60,18 +61,17 @@ public class LogHistoryDispatcher implements DispatcherHandler, LogListObserver 
     }
 
     @Override
-    public void update(List<String> operations, boolean undo) {
-        if (undo && !list.isEmpty()){
-            list.remove(0);
-            return;
-        }
-
-        if (operations == null) {
+    public void update(LogDTO logDTO) {
+        if (logDTO == null) {
             list.clear();
+            return;
         } else {
-            for (String operation : operations) {
+            for (String operation : logDTO.operations()) {
                 list.add(0, operation);
             }
         }
+
+        if (logDTO.undo() && !list.isEmpty())
+            list.remove(0);
     }
 }
