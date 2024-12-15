@@ -22,7 +22,10 @@ public class EditUndoController extends AbstractController {
         handler.undo(image.getImage());
         image.updateImage();
 
-        if (log.isListEmpty())
+
+        if (log.isListEmpty()) {
+            System.out.println(log.isListEmpty());
             component.setDisable(ProcessState.MODIFIED);
+        }
     }
 }
