@@ -7,7 +7,7 @@ import ch.supsi.project.frontend.model.PipelineHandler;
 import ch.supsi.project.frontend.model.ProcessState;
 
 public class ButtonAddController extends AbstractController {
-    private final PipelineHandler handler;
+    protected final PipelineHandler handler;
 
     protected ButtonAddController(PipelineHandler handler) {
         this.handler = handler;

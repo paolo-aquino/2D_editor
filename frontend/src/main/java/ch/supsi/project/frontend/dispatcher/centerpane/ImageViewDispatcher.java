@@ -73,10 +73,11 @@ public class ImageViewDispatcher extends AbstractDispatcher implements ImageObse
 
         for (int y = 0; y < imageFile.getHeight(); y++) {
             for (int x = 0; x < imageFile.getWidth(); x++) {
-                double red = imageFile.getRedForPixel(x, y);
-                double green = imageFile.getGreenForPixel(x, y);
-                double blue = imageFile.getBlueForPixel(x, y);
-                double alpha = imageFile.getAlphaForPixel(x, y);
+
+                double red = imageFile.getColorForPixel(x, y).getRed() / 255.0;
+                double green = imageFile.getColorForPixel(x, y).getGreen() / 255.0;
+                double blue = imageFile.getColorForPixel(x, y).getBlue() / 255.0;
+                double alpha = imageFile.getColorForPixel(x, y).getAlpha() / 255.0;
 
                 Color color = new Color(red, green, blue, alpha);
                 pixelWriter.setColor(x, y, color);

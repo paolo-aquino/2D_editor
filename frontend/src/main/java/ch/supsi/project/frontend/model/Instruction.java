@@ -15,8 +15,8 @@ public class Instruction extends Observable<InstructionObserver, InstructionDTO>
     }
 
     @Override
-    public void setInstruction(String description, ImageOperation imageOperation) {
-        setObject(new InstructionDTO(description, imageOperation));
+    public void setInstruction(String imagePath, ImageOperation imageOperation) {
+        setObject(new InstructionDTO(imagePath, imageOperation));
         notifyObservers();
     }
 }

@@ -4,9 +4,10 @@ import ch.supsi.project.backend.images.memento.CaretakerInterface;
 import ch.supsi.project.backend.images.memento.ImageCareTaker;
 import ch.supsi.project.backend.images.type.ImageFile;
 
+import java.io.IOException;
 import java.nio.file.Path;
 
-public class LoadSaveController extends Controller implements LoadSaveControllerInterface {
+public class LoadSaveController implements LoadSaveControllerInterface {
     private static LoadSaveController instance;
 
     private LoadSaveInvoker loadSaveInvoker;
@@ -24,16 +25,16 @@ public class LoadSaveController extends Controller implements LoadSaveController
         return instance;
     }
     @Override
-     public ImageFile loadImage(Path filePath) {
+     public ImageFile loadImage(Path filePath) throws IOException {
         caretakerInterface.reInitialize();
         return this.loadSaveInvoker.loadImage(filePath);
     }
     @Override
-    public void saveImage(ImageFile image, Path filePath) {
+    public void saveImage(ImageFile image, Path filePath) throws IOException {
         this.loadSaveInvoker.saveImage(image, filePath.toAbsolutePath());
     }
     @Override
-    public void saveImageAs(ImageFile imageFile, Path filePath) {
+    public void saveImageAs(ImageFile imageFile, Path filePath) throws IOException {
         this.loadSaveInvoker.saveImageAs(imageFile, filePath.toAbsolutePath());
     }
 }

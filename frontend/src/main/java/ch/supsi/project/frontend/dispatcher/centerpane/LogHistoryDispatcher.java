@@ -63,15 +63,19 @@ public class LogHistoryDispatcher extends AbstractDispatcher implements LogObser
     @Override
     public void update(LogDTO logDTO) {
         if (logDTO == null) {
-            list.clear();
+            list.clear(); // Clear the list if the logDTO is null
             return;
-        } else {
+        }
+
+        if (logDTO.operations() != null && !logDTO.undo()) {
             for (String operation : logDTO.operations()) {
-                list.add(0, operation);
+                list.add(0, operation); // Add operations to the start of the list
             }
         }
 
-        if (logDTO.undo() && !list.isEmpty())
-            list.remove(0);
+        if (logDTO.undo() && !list.isEmpty()) {
+            list.remove(0); // Remove the most recent operation if undo is true
+        }
     }
+
 }

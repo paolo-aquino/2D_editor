@@ -20,11 +20,15 @@ public class PropertiesModel implements PropertiesHandler {
             appName = properties.getProperty("app.name");
             buildTime = parseBuildTime(properties.getProperty("build.time"));
 
-            developers = properties.getProperty("developers0") + System.lineSeparator() +
-                    properties.getProperty("developers1") + System.lineSeparator() +
-                    properties.getProperty("developers2");
-
-        } catch (IOException ioe) {
+            developers = String.format("%s%n%s%n%s",
+                    properties.getProperty("developers0", ""),
+                    properties.getProperty("developers1", ""),
+                    properties.getProperty("developers2", ""));
+        } catch (IOException | NullPointerException ioe) {
+            version = null;
+            appName = null;
+            buildTime = "Invalid build time format";
+            developers = null;
             ioe.printStackTrace();
         }
     }
@@ -60,7 +64,11 @@ public class PropertiesModel implements PropertiesHandler {
         return instance != null;
     }
 
-    private String parseBuildTime(String buildTimeString) {
+    public String parseBuildTime(String buildTimeString) {
+        if (buildTimeString == null || buildTimeString.length() < 13) {
+            return "Invalid build time format";
+        }
+
         try {
             String year = buildTimeString.substring(0, 4);
             String month = buildTimeString.substring(4, 6);
@@ -70,7 +78,6 @@ public class PropertiesModel implements PropertiesHandler {
 
             return String.format("%s-%s-%s %s:%s", year, month, day, hour, minute);
         } catch (StringIndexOutOfBoundsException e) {
-            e.printStackTrace();
             return "Invalid build time format";
         }
     }

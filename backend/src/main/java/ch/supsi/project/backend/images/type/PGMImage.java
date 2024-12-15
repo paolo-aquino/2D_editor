@@ -15,7 +15,7 @@ public class PGMImage extends ImageFile {
     }
 
     @Override
-    protected Color getColorForPixel(int x, int y) {
+    public Color getColorForPixel(int x, int y) {
         int[] pixelValues = this.getPixel(x, y);
         double grayValue = (double) pixelValues[0] / this.getMaxColor();
         grayValue = Math.min(1.0, Math.max(0.0, grayValue));  // Clamp value

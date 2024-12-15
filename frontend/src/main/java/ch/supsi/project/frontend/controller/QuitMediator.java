@@ -1,6 +1,7 @@
 package ch.supsi.project.frontend.controller;
 
-import ch.supsi.project.frontend.component.AlertPopup;
+import ch.supsi.project.frontend.dto.AlertDTO;
+import ch.supsi.project.frontend.view.AlertView;
 import ch.supsi.project.frontend.model.ImageEditor;
 import javafx.scene.control.Alert;
 
@@ -21,15 +22,10 @@ public class QuitMediator extends AbstractMediator {
 
     public void quit() {
         if (handler.isInProgress()) {
-            AlertPopup popup = new AlertPopup(
-                    Alert.AlertType.CONFIRMATION,
-                    localizationController.localize("ui.alert.quit.title"),
-                    localizationController.localize("ui.alert.quit.header"),
-                    localizationController.localize("ui.alert.quit.content")
-            );
-
-            if (!popup.show())
+            AlertDTO alert = new AlertDTO(Alert.AlertType.CONFIRMATION, localizationController.localize("ui.alert.quit.title"), localizationController.localize("ui.alert.quit.header"), localizationController.localize("ui.alert.quit.content"));
+            if(!AlertView.show(alert)){
                 return;
+            }
         }
 
         handler.setInProgress(false);

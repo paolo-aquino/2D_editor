@@ -4,7 +4,7 @@ import ch.supsi.project.backend.images.memento.CaretakerInterface;
 import ch.supsi.project.backend.images.memento.ImageCareTaker;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-public class EditController extends Controller implements EditControllerInterface{
+public class EditController implements EditControllerInterface{
     private static EditController instance;
     private EditInvoker editInvoker;
     private CaretakerInterface caretakerInterface;
@@ -22,12 +22,12 @@ public class EditController extends Controller implements EditControllerInterfac
     @Override
     public void flipVertical(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        this.editInvoker.flipVerticaly(imageFile);
+        this.editInvoker.flipVertical(imageFile);
     }
     @Override
     public void flipHorizontal(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        this.editInvoker.flipHorizontaly(imageFile);
+        this.editInvoker.flipHorizontal(imageFile);
     }
     @Override
     public void rotateRight(ImageFile imageFile){

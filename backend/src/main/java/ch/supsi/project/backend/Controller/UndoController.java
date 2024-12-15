@@ -4,7 +4,7 @@ import ch.supsi.project.backend.images.memento.CaretakerInterface;
 import ch.supsi.project.backend.images.memento.ImageCareTaker;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-public class UndoController extends Controller implements UndoControllerInterface{
+public class UndoController implements UndoControllerInterface{
     private static UndoController instance;
 
     private static CaretakerInterface caretakerInterface;

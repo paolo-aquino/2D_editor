@@ -7,7 +7,7 @@ public class AboutCommand implements Command {
 
     protected AboutMediator mediator;
 
-    public AboutCommand(AboutMediator mediator) {
+    protected AboutCommand(AboutMediator mediator) {
         this.mediator = mediator;
     }
 

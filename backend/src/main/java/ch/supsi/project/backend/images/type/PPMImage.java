@@ -19,7 +19,7 @@ public class PPMImage extends ImageFile{
     }
 
     @Override
-    protected Color getColorForPixel(int x, int y) {
+    public Color getColorForPixel(int x, int y) {
         int[] pixelValues = this.getPixel(x, y);
 
         // Normalize each color component

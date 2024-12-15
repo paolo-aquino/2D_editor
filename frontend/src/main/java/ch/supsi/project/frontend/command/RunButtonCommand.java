@@ -7,7 +7,7 @@ import ch.supsi.project.frontend.model.Log;
 import ch.supsi.project.frontend.model.Pipeline;
 
 public class RunButtonCommand implements Command {
-    private final RunButtonController controller;
+    protected final RunButtonController controller;
 
     private Pipeline pipeline;
     private Image image;

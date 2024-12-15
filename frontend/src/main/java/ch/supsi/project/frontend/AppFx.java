@@ -29,6 +29,7 @@ public class AppFx extends Application {
 
     private final ImageEditor imageEditor;
     private final UserPreferences userPreferences;
+    private final PropertiesModel propertiesModel;
 
     private final Image image;
     private final Instruction instruction;
@@ -51,15 +52,14 @@ public class AppFx extends Application {
     private final EditUndoController editUndoController;
     private final LocalizationController localizationController;
     private final RunButtonController runButtonController;
-    private final SaveFileController saveFileController;
+    private final SaveFileMediator saveFileMediator;
 
     private final NewFileMediator newFileMediator;
     private final OpenFileMediator openFileMediator;
-    private final SaveFileAsMediator saveFileAsMediator;
+    private final SaveAsFileMediator saveAsFileMediator;
     private final QuitMediator quitMediator;
     private final AboutMediator aboutMediator;
-    //private final HelpMediator helpMediator;
-
+    private final HelpMediator helpMediator;
     //endregion
 
     private MenuBar menuBar;
@@ -67,10 +67,11 @@ public class AppFx extends Application {
     private StackPane centerPane;
     private VBox rightPane;
 
-    public AppFx() throws IOException, InstantiationException {
+    public AppFx() throws InstantiationException {
         userPreferences = UserPreferences.getInstance();
         LocalizationModel localizationModel = LocalizationModel.getInstance();
         localizationModel.init("i18n.translations", userPreferences.getLocale());
+        propertiesModel = PropertiesModel.getInstance();
 
         imageEditor = ImageEditor.getInstance();
         image = new Image();
@@ -96,21 +97,26 @@ public class AppFx extends Application {
         dropDrownButtonController = DropDrownButtonController.create(pipeline);
         editUndoController = EditUndoController.create(imageEditor);
         runButtonController = RunButtonController.create(imageEditor);
-        saveFileController = SaveFileController.create(imageEditor);
         localizationController = LocalizationController.getInstance();
         localizationController.init(localizationModel);
 
         newFileMediator = NewFileMediator.create(imageEditor);
         openFileMediator = OpenFileMediator.create(imageEditor);
-        saveFileAsMediator = SaveFileAsMediator.create(imageEditor);
+        saveFileMediator = SaveFileMediator.create(imageEditor);
+        saveAsFileMediator = SaveAsFileMediator.create(imageEditor);
         quitMediator = QuitMediator.create(imageEditor);
-        aboutMediator = new AboutMediator();
+        aboutMediator = AboutMediator.create(propertiesModel);
+        helpMediator = new HelpMediator();
     }
 
     @Override
     public void start(Stage stage) throws IOException, InstantiationException {
         stage.setMinHeight(600);
         stage.setMinWidth(1000);
+
+        try {
+            stage.getIcons().add(new javafx.scene.image.Image(Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsi.png")).toExternalForm()));
+        } catch (NullPointerException ignored) {}
 
         menuBar = menuBarInit();
         leftPane = leftPaneInit();
@@ -119,9 +125,8 @@ public class AppFx extends Application {
 
         newFileMediator.setParentStage(stage);
         openFileMediator.setParentStage(stage);
-        saveFileAsMediator.setParentStage(stage);
+        saveAsFileMediator.setParentStage(stage);
         quitMediator.setParentStage(stage);
-        //helpMediator.setParentStage(stage);
 
         BorderPane borderPane = new BorderPane();
         borderPane.getStyleClass().add("border-pane");
@@ -155,12 +160,12 @@ public class AppFx extends Application {
         openFileCommand.setImage(image);
         openFileCommand.setProcess(componentOnLoad);
 
-        SaveFileCommand saveFileCommand = SaveFileCommand.create(saveFileController);
+        SaveFileCommand saveFileCommand = SaveFileCommand.create(saveFileMediator);
         saveFileCommand.setImage(image);
         saveFileCommand.setComponent(componentOnModified);
 
-        SaveFileAsCommand saveFileAsCommand = SaveFileAsCommand.create(saveFileAsMediator);
-        saveFileAsCommand.setImage(image);
+        SaveAsFileCommand saveAsFileCommand = SaveAsFileCommand.create(saveAsFileMediator);
+        saveAsFileCommand.setImage(image);
 
         QuitCommand quitCommand = QuitCommand.create(quitMediator);
 
@@ -169,7 +174,7 @@ public class AppFx extends Application {
         editUndoCommand.setLog(log);
         editUndoCommand.setComponent(componentOnModified);
 
-        FileMenuDispatcher fileMenuDispatcher = new FileMenuDispatcher(newFileCommand, openFileCommand, saveFileCommand, saveFileAsCommand, quitCommand,localizationController);
+        FileMenuDispatcher fileMenuDispatcher = new FileMenuDispatcher(newFileCommand, openFileCommand, saveFileCommand, saveAsFileCommand, quitCommand,localizationController);
         componentOnLoad.addControlComponent(fileMenuDispatcher);
         componentOnModified.addControlComponent(fileMenuDispatcher);
 
@@ -178,7 +183,8 @@ public class AppFx extends Application {
 
 
         AboutCommand aboutCommand = AboutCommand.create(aboutMediator);
-        HelpMenuDispatcher helpMenuDispatcher = new HelpMenuDispatcher(aboutCommand, localizationController);
+        HelpCommand helpCommand = HelpCommand.create(helpMediator);
+        HelpMenuDispatcher helpMenuDispatcher = new HelpMenuDispatcher(aboutCommand, helpCommand, localizationController);
 
         menuBar.getMenus().addAll(
                 createMenu("/menubar/filemenu.fxml", localizationController.localize("ui.menu.file"), "fileMenu",
@@ -270,7 +276,6 @@ public class AppFx extends Application {
 
         vBox.getChildren().addAll(logBox);
 
-        // Add the VBox to the grid (on row 1)
         gridPane.add(imagePane, 0, 0);
         gridPane.add(vBox, 0, 1);
 
@@ -278,14 +283,14 @@ public class AppFx extends Application {
             resizableLine.setCursor(Cursor.N_RESIZE);
         });
 
+        bottomRow.setPrefHeight(Double.MAX_VALUE);
+
         resizableLine.setOnMouseDragged(event -> {
-            // Calculate the new height relative to the grid
             double newHeight = event.getSceneY() - gridPane.localToScene(gridPane.getBoundsInLocal()).getMinY();
             double totalHeight = stage.getHeight();
 
-            // Ensure the height remains within bounds
             if (newHeight > 0 && newHeight < totalHeight - bottomRow.getMinHeight()) {
-                bottomRow.setPrefHeight(totalHeight - newHeight); // Adjust the bottom row's height
+                bottomRow.setPrefHeight(totalHeight - newHeight);
             }
         });
 
