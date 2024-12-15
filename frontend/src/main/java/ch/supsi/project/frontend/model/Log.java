@@ -16,10 +16,19 @@ public class Log extends Observable<LogObserver, LogDTO> implements LogHandler {
 
     @Override
     public void addOperations(List<String> operations) {
-        if (operations == null)
+        if (operations == null) {
             setObject(new LogDTO(null, false));
-        else
-            setObject(new LogDTO(new ArrayList<>(operations), false));
+        } else {
+            LogDTO dto = getObject();
+            List<String> tmp = new ArrayList<>();
+            if(dto == null) {
+                setObject(new LogDTO(new ArrayList<>(operations), false));
+            } else {
+                tmp.addAll(dto.operations());
+                tmp.addAll(operations);
+                setObject(new LogDTO(tmp, false));
+            }
+        }
 
         notifyObservers();
     }
