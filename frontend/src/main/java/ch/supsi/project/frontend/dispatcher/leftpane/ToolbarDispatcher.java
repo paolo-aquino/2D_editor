@@ -40,7 +40,7 @@ public class ToolbarDispatcher extends AbstractDispatcher {
         String supsiRotateR = Objects.requireNonNull(getClass().getResource("/assets/images/instructionBar/supsiRotateR.png")).toExternalForm();
 
         this.flipHorizontalCommand = flipHorizontalCommand;
-        flipHorizontalCommand.setInstruction(new InstructionDTO(supsiFlipH, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.flipH"), localizationController.localize("ui.instruction.flipH"), localizationController.localize("ui.log.flipH")) {
+        flipHorizontalCommand.setInstruction(new InstructionDTO(supsiFlipH, new ImageOperation(localizationController.localize("ui.instruction.flipH"), localizationController.localize("ui.log.flipH")) {
             @Override
             public void execute(ImageFile imageFile) {
                 editHandler.flipHorizontal(imageFile);
@@ -48,7 +48,7 @@ public class ToolbarDispatcher extends AbstractDispatcher {
         }));
 
         this.flipVerticalCommand = flipVerticalCommand;
-        flipVerticalCommand.setInstruction(new InstructionDTO(supsiFlipV, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.flipV"), localizationController.localize("ui.instruction.flipV"), localizationController.localize("ui.log.flipV")) {
+        flipVerticalCommand.setInstruction(new InstructionDTO(supsiFlipV, new ImageOperation(localizationController.localize("ui.instruction.flipV"), localizationController.localize("ui.log.flipV")) {
             @Override
             public void execute(ImageFile imageFile) {
                 editHandler.flipVertical(imageFile);
@@ -56,7 +56,7 @@ public class ToolbarDispatcher extends AbstractDispatcher {
         }));
 
         this.negativeButtonCommand = negativeButtonCommand;
-        negativeButtonCommand.setInstruction(new InstructionDTO(supsiNegative, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.negative"), localizationController.localize("ui.instruction.negative"), localizationController.localize("ui.log.negative")) {
+        negativeButtonCommand.setInstruction(new InstructionDTO(supsiNegative, new ImageOperation(localizationController.localize("ui.instruction.negative"), localizationController.localize("ui.log.negative")) {
             @Override
             public void execute(ImageFile imageFile) {
                 editHandler.negative(imageFile);
@@ -64,7 +64,7 @@ public class ToolbarDispatcher extends AbstractDispatcher {
         }));
 
         this.rotateLeftCommand = rotateLeftCommand;
-        rotateLeftCommand.setInstruction(new InstructionDTO(supsiRotateL, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.rotateL"), localizationController.localize("ui.instruction.rotateL"), localizationController.localize("ui.log.rotateL")) {
+        rotateLeftCommand.setInstruction(new InstructionDTO(supsiRotateL, new ImageOperation(localizationController.localize("ui.instruction.rotateL"), localizationController.localize("ui.log.rotateL")) {
             @Override
             public void execute(ImageFile imageFile) {
                 editHandler.rotateLeft(imageFile);
@@ -72,7 +72,7 @@ public class ToolbarDispatcher extends AbstractDispatcher {
         }));
 
         this.rotateRightCommand = rotateRightCommand;
-        rotateRightCommand.setInstruction(new InstructionDTO(supsiRotateR, new ImageOperation(localizationController.localize("ui.toolbar.tooltip.rotateR"), localizationController.localize("ui.instruction.rotateR"), localizationController.localize("ui.log.rotateR")) {
+        rotateRightCommand.setInstruction(new InstructionDTO(supsiRotateR, new ImageOperation(localizationController.localize("ui.instruction.rotateR"), localizationController.localize("ui.log.rotateR")) {
             @Override
             public void execute(ImageFile imageFile) {
                 editHandler.rotateRight(imageFile);
@@ -119,7 +119,6 @@ public class ToolbarDispatcher extends AbstractDispatcher {
     }
 
     private void setActiveButton(Button activeButton) {
-        // Remove 'active' and 'gray-image' from all buttons
         buttons.forEach(button -> {
             button.getStyleClass().remove("active");
             ImageView imageView = (ImageView) button.getGraphic();

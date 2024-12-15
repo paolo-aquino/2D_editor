@@ -37,8 +37,6 @@ public class Log extends Observable<LogObserver, LogDTO> implements LogHandler {
         notifyObservers();
     }
 
-
-
     @Override
     public void resetLog() {
         setObject(null);

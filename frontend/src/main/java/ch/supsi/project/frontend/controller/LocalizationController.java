@@ -11,7 +11,7 @@ public class LocalizationController {
     private LocalizationHandler localizationHandler;
     private boolean initialized = false;
 
-    private LocalizationController() {
+    protected LocalizationController() {
     }
 
     public static LocalizationController getInstance() {

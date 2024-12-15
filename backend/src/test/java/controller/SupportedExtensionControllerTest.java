@@ -24,7 +24,7 @@ public class SupportedExtensionControllerTest {
 
     @Test
     void testGetSupportedExtensions() {
-        List<String> mockExtensions = Arrays.asList("jpg", "png", "bmp");
+        List<String> mockExtensions = Arrays.asList(".pbm", ".ppm", ".pgm");
 
         try (MockedStatic<FileType> fileTypeMockedStatic = mockStatic(FileType.class)) {
             fileTypeMockedStatic.when(FileType::getSupportedExtensions).thenReturn(mockExtensions);

@@ -21,7 +21,6 @@ public class MainFxMenuBar00Test extends AbstractMainGUITest {
             verifyThat("#editMenu", isVisible());
             verifyThat("#helpMenu", isVisible());
 
-
 //            // Center Pane
 //                //imageview
 //            verifyThat("#message", isVisible());

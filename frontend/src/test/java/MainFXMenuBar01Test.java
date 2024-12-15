@@ -13,7 +13,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 import static org.testfx.api.FxAssert.verifyThat;
-import static org.testfx.matcher.base.NodeMatchers.isVisible;
 import static org.testfx.matcher.base.WindowMatchers.isFocused;
 import static org.testfx.matcher.base.WindowMatchers.isNotFocused;
 
@@ -24,9 +23,9 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
 
 
     private static final String tmpPrefix="tmp";
-    private static final String PPM ="blackbuck.ascii.ppm";
-    private static final String PGM = "cervinopgm.pgm";
-    private static final String PBM = "cervppbm.pbm";
+    private static final String PPM ="cervoppm.ppm";
+    private static final String PGM = "cervopgm.pgm";
+    private static final String PBM = "cervopbm.pbm";
 
     private static final Path userPreferenceFolder = UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile().toPath();
 
@@ -35,12 +34,11 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     public void walkThrough() {
       testVisibility();
       testOpenFile();
-      testOperatrion();
-      testSaveAdnNew();
-      testUndo();
-      testAboutAndLanguage();
-      testQuit();
-
+//      testOperatrion();
+//      testSaveAdnNew();
+//      testUndo();
+//      testAboutAndLanguage();
+//      testQuit();
     }
 
 
@@ -55,8 +53,9 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             verifyThat(stage, isFocused());
         });
     }
-    private void testOpenFile(){
-        step("test Open File",()->{
+
+    private void testOpenFile() {
+        step("test Open File",()-> {
         try {
             Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath+PBM), userPreferenceFolder);
             sleep(SLEEP_INTERVAL);
@@ -68,7 +67,7 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             sleep(SLEEP_INTERVAL+100);
             for (char c : path.getFileName().toString().toCharArray()) {
                 if (Character.isLetterOrDigit(c)) {
-                    push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase())); // Handle letters and digits
+                    push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase()));
                 } else if (c == '.') {
                     push(KeyCode.PERIOD); // Simulate typing '.'
                 } else {

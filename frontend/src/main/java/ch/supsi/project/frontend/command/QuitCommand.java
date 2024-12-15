@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.command;
 import ch.supsi.project.frontend.controller.QuitMediator;
 
 public class QuitCommand implements Command {
-    private final QuitMediator controller;
+    protected final QuitMediator controller;
 
     protected QuitCommand(QuitMediator controller) {
         this.controller = controller;

@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.controller;
 import ch.supsi.project.frontend.model.PipelineHandler;
 
 public class DropDrownButtonController extends AbstractController {
-    private final PipelineHandler handler;
+    protected final PipelineHandler handler;
 
     protected DropDrownButtonController(PipelineHandler handler) {
         this.handler = handler;
