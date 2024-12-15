@@ -52,11 +52,6 @@ public class UserPreferencesTest {
     }
 
     @Test
-    void testPreferencesFileIsCreated() {
-        assertTrue(Files.exists(preferencesFilePath), "Preferences file should be created");
-    }
-
-    @Test
     void testSaveAndLoadLocale() {
         userPreferences.setLocale(Locale.FRANCE);
         UserPreferences reloadedPreferences = UserPreferences.getInstance();

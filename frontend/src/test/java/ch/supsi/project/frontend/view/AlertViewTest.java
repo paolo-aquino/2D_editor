@@ -1,9 +1,8 @@
 package ch.supsi.project.frontend.view;
 
 import ch.supsi.project.frontend.dto.AlertDTO;
-import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.stage.Stage;
+import javafx.embed.swing.JFXPanel;
 import javafx.scene.control.Alert;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -14,7 +13,7 @@ public class AlertViewTest {
 
     @BeforeAll
     public static void setup() {
-        TestApp.initToolkit();
+        JFXPanel fxPanel = new JFXPanel();
     }
 
     @Test
@@ -48,22 +47,5 @@ public class AlertViewTest {
         Platform.runLater(() -> AlertView.show(alertDTO));
 
         Thread.sleep(1000);
-    }
-
-    public static class TestApp extends Application {
-        @Override
-        public void start(Stage primaryStage) {
-        }
-
-        public static void initToolkit() {
-            Thread thread = new Thread(() -> Application.launch(TestApp.class));
-            thread.setDaemon(true);
-            thread.start();
-
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException ignored) {
-            }
-        }
     }
 }

@@ -24,7 +24,6 @@ public class EditUndoController extends AbstractController {
 
 
         if (log.isListEmpty()) {
-            System.out.println(log.isListEmpty());
             component.setDisable(ProcessState.MODIFIED);
         }
     }

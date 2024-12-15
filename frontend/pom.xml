@@ -48,7 +48,6 @@
                 <executions>
                     <execution>
                         <id>copy-resources</id>
-                        <phase>dispatcherComponent-resources</phase>
                         <goals>
                             <goal>copy-resources</goal>
                         </goals>
@@ -112,6 +111,67 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version>
+                <configuration>
+                    <!-- Explicitly list all test files in the desired order -->
+                    <includes>
+                        <!-- ch.supsi.project.frontend.command -->
+                        <include>**/AboutCommandTest.java</include>
+                        <include>**/ButtonAddCommandTest.java</include>
+                        <include>**/ButtonOperationCommandTest.java</include>
+                        <include>**/DropDownButtonCommandTest.java</include>
+                        <include>**/EditUndoCommandTest.java</include>
+                        <include>**/HelpCommandTest.java</include>
+                        <include>**/NewFileCommandTest.java</include>
+                        <include>**/OpenFileCommandTest.java</include>
+                        <include>**/QuitCommandTest.java</include>
+                        <include>**/RunButtonCommandTest.java</include>
+                        <include>**/SaveAsFileCommandTest.java</include>
+                        <include>**/SaveFileCommandTest.java</include>
+
+                        <!-- ch.supsi.project.frontend.composite -->
+                        <include>**/DispatcherComponentTest.java</include>
+
+                        <!-- ch.supsi.project.frontend.controller -->
+                        <include>**/AboutMediatorTest.java</include>
+                        <include>**/ButtonAddControllerTest.java</include>
+                        <include>**/ButtonOperationControllerTest.java</include>
+                        <include>**/DropDownButtonControllerTest.java</include>
+                        <include>**/EditUndoControllerTest.java</include>
+                        <include>**/HelpMediatorTest.java</include>
+                        <include>**/LocalizationControllerTest.java</include>
+                        <include>**/NewFileMediatorTest.java</include>
+                        <include>**/OpenFileMediatorTest.java</include>
+                        <include>**/QuitMediatorTest.java</include>
+                        <include>**/RunButtonControllerTest.java</include>
+                        <include>**/SaveAsFileMediatorTest.java</include>
+                        <include>**/SaveFileMediatorTest.java</include>
+
+                        <!-- ch.supsi.project.frontend.model -->
+                        <include>**/ImageEditorTest.java</include>
+                        <include>**/ImageOperationTest.java</include>
+                        <include>**/ImageTest.java</include>
+                        <include>**/InstructionTest.java</include>
+                        <include>**/LocalizationModelTest.java</include>
+                        <include>**/LogTest.java</include>
+                        <include>**/PipelineTest.java</include>
+                        <include>**/PropertiesModelTest.java</include>
+                        <include>**/UserPreferencesTest.java</include>
+
+                        <!-- ch.supsi.project.frontend.view -->
+                        <include>**/AlertViewTest.java</include>
+                        <include>**/AbstractMainGUITest.java</include>
+
+                        <!-- Run this LAST -->
+                        <include>**/MainFXMenuBar01Test.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 
