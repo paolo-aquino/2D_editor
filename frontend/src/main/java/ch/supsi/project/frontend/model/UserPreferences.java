@@ -1,33 +1,17 @@
 package ch.supsi.project.frontend.model;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Locale;
 import java.util.Properties;
 
 public class UserPreferences implements LocalePreferencesHandler, PreferencesDirectoryHandler {
 
-    private static final Path defaultPreferencesPath;
-
-    static {
-        try {
-            InputStream resourceStream = UserPreferences.class.getClassLoader().getResourceAsStream("project.properties");
-            if (resourceStream == null) {
-                throw new IllegalStateException("Resource 'project.properties' not found");
-            }
-            Path tempFile = Files.createTempFile("project", ".properties");
-            Files.copy(resourceStream, tempFile, StandardCopyOption.REPLACE_EXISTING);
-            resourceStream.close();
-
-            defaultPreferencesPath = tempFile;
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to load default preferences path", e);
-        }
-    }
-
+    private static final Path defaultPreferencesPath = Path.of("backend" + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "backend.properties");;
     private static final String userHomeDirectory = System.getProperty("user.home");
     private static final String preferencesDirectory = ".osPreference";
     private static final String preferencesFile = "preferences.properties";
@@ -56,21 +40,19 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
         }
 
         if (!userPreferencesFileExists()) {
-            try (var outputStream = Files.newOutputStream(getUserPreferencesFilePath())) {
+            try {
+                FileOutputStream outputStream = new FileOutputStream(String.valueOf(this.getUserPreferencesFilePath()));
                 defaultProperties.store(outputStream, null);
-            } catch (IOException e) {
-                System.err.println("Failed to create preferences file: " + e.getMessage());
+            } catch (IOException ignoredForDemoPurposes) {
             }
         }
     }
 
     private Properties loadDefaultPreferences() {
         Properties defaultPreferences = new Properties();
-        try (var inputStream = Files.newInputStream(defaultPreferencesPath)) {
-            defaultPreferences.load(inputStream);
-        } catch (IOException e) {
-            System.err.println("Failed to load default preferences: " + e.getMessage());
-        }
+        try {
+            defaultPreferences.load(Files.newInputStream(defaultPreferencesPath));
+        } catch (IOException ignored) {}
         return defaultPreferences;
     }
 
@@ -96,10 +78,11 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
 
     private Properties loadPreferences(Path path) {
         Properties preferences = new Properties();
-        try (var inputStream = Files.newInputStream(path)) {
-            preferences.load(inputStream);
-        } catch (IOException e) {
-            System.err.println("Failed to load preferences file: " + e.getMessage());
+        try {
+            preferences.load(new FileInputStream(String.valueOf(path)));
+
+        } catch (IOException ignoredForDemoPurposes) {
+            return null;
         }
         return preferences;
     }

@@ -22,16 +22,21 @@ public class OpenFileMediator extends AbstractMediator {
     }
 
     public static OpenFileMediator create(ImageEditor handler) throws InstantiationException {
-        if(handler == null)
-            throw new InstantiationException("controller handler cannot be null!");
-
+        if (handler == null) {
+            throw new InstantiationException("Handler cannot be null!");
+        }
         return new OpenFileMediator(handler);
     }
 
     public void openFile(Image image, DispatcherComponent dispatcherComponent) {
         if (handler.isInProgress()) {
-            AlertDTO alert = new AlertDTO(Alert.AlertType.CONFIRMATION, localizationController.localize("ui.alert.openfile.title"), localizationController.localize("ui.alert.openfile.header"), localizationController.localize("ui.alert.openfile.content"));
-            if(!AlertView.show(alert)){
+            AlertDTO alert = new AlertDTO(
+                Alert.AlertType.CONFIRMATION,
+                localizationController.localize("ui.alert.openfile.title"),
+                localizationController.localize("ui.alert.openfile.header"),
+                localizationController.localize("ui.alert.openfile.content")
+            );
+            if (!AlertView.show(alert)) {
                 return;
             }
         }
@@ -41,36 +46,43 @@ public class OpenFileMediator extends AbstractMediator {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setInitialDirectory(UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile());
 
-        List<FileChooser.ExtensionFilter> filters = new ArrayList<>();
-        List<String> extension = new ArrayList<>();
-        for (String fileType: handler.getSupportedExtensions()){
+        // Create extension filters for supported file types
+        List<String> supportedExtensions = new ArrayList<>();
+        for (String fileType : handler.getSupportedExtensions()) {
             try {
-                String ext = "*"+fileType;
-                extension.add(ext);
-                FileChooser.ExtensionFilter filter = new FileChooser.ExtensionFilter(ext,ext);
-                filters.add(filter);
-            }catch (Exception ignored){}
+                String wildcard = "*" + fileType;
+                supportedExtensions.add(wildcard);
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(fileType.toUpperCase() + " files", wildcard));
+            } catch (Exception ignored) {
+                System.err.println("Error adding file type filter: " + fileType);
+            }
         }
-        FileChooser.ExtensionFilter allImageFilter = new FileChooser.ExtensionFilter("All supported files",extension);
-        fileChooser.getExtensionFilters().addAll(allImageFilter);
 
-        fileChooser.getExtensionFilters().addAll(filters);
+        // Add an "All Supported Files" filter
+        if (!supportedExtensions.isEmpty()) {
+            fileChooser.getExtensionFilters().add(
+                0, // Add at the top of the list
+                new FileChooser.ExtensionFilter("All Supported Files", supportedExtensions)
+            );
+        }
 
         File file = fileChooser.showOpenDialog(parentStage);
-
         if (file != null) {
-            ImageFile imageFile = null;
             try {
-                imageFile = handler.loadImage(file.toPath());
+                ImageFile imageFile = handler.loadImage(file.toPath());
+                handler.setCurrentImagePath(file.toPath());
+                image.setImage(imageFile);
+                dispatcherComponent.setEnable(ProcessState.LOADED);
             } catch (IOException e) {
-                AlertDTO alert = new AlertDTO(Alert.AlertType.ERROR, localizationController.localize("ui.alert.errorload.title"), localizationController.localize("ui.alert.errorload.header"),e.getMessage());
+                AlertDTO alert = new AlertDTO(
+                    Alert.AlertType.ERROR,
+                    localizationController.localize("ui.alert.errorload.title"),
+                    localizationController.localize("ui.alert.errorload.header"),
+                    e.getMessage()
+                );
                 AlertView.show(alert);
             }
-
-            handler.setCurrentImagePath(file.toPath());
-            image.setImage(imageFile);
         }
-
-        dispatcherComponent.setEnable(ProcessState.LOADED);
     }
 }
+

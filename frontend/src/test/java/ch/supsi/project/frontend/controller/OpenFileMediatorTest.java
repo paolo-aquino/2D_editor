@@ -50,7 +50,7 @@ public class OpenFileMediatorTest {
                 InstantiationException.class,
                 () -> OpenFileMediator.create(null)
         );
-        assertEquals("controller handler cannot be null!", exception.getMessage());
+        assertEquals("Handler cannot be null!", exception.getMessage());
     }
 
     @Test

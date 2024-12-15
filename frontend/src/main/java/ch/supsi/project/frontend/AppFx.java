@@ -25,7 +25,7 @@ import java.net.URL;
 import java.util.Objects;
 
 public class AppFx extends Application {
-    private static final int SIDE_PANE_WIDTH = 196;
+    private static final int SIDE_PANE_WIDTH = 210;
 
     private final ImageEditor imageEditor;
     private final UserPreferences userPreferences;
