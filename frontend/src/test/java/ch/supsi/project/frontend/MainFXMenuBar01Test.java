@@ -20,9 +20,7 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     private static final Path targetPath = Paths.get("src", "main", "resources", "assets", "test_images");
 
     private static final String tmpPrefix = "tmp";
-    private static final String PPM = "cervoppm.ppm";
-    private static final String PGM = "cervopgm.pgm";
-    private static final String PBM = "cervopbm.pbm";
+    private static final String PPM = "supsi.ppm";
 
     private static final Path userPreferenceFolder = UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile().toPath();
 
@@ -50,7 +48,7 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     private void testOpenFile() {
         step("test Open File", () -> {
             try {
-                Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath.resolve(PBM)), userPreferenceFolder);
+                Path path = copyFileToDirectory(basePath.resolve(targetPath.resolve(PPM)), userPreferenceFolder);
                 sleep(SLEEP_INTERVAL);
                 clickOn("#fileMenu");
                 sleep(SLEEP_INTERVAL);
@@ -66,10 +64,11 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
                         System.err.println("Unhandled character: " + c);
                     }
                 }
-                sleep(SLEEP_INTERVAL);
+                
+                sleep(SLEEP_INTERVAL+1000);
                 push(KeyCode.ENTER);
 
-                MainFXMenuBar01Test.deleteFile(path);
+                deleteFile(path);
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -194,3 +193,4 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
         }
     }
 }
+
