@@ -43,7 +43,7 @@ public class EditControllerTest {
         editController.flipVertical(imageFile);
 
         verify(caretakerInterface).saveState(imageFile);
-        verify(editInvoker).flipVerticaly(imageFile);
+        verify(editInvoker).flipVertical(imageFile);
     }
 
     @Test
@@ -53,7 +53,7 @@ public class EditControllerTest {
         editController.flipHorizontal(imageFile);
 
         verify(caretakerInterface).saveState(imageFile);
-        verify(editInvoker).flipHorizontaly(imageFile);
+        verify(editInvoker).flipHorizontal(imageFile);
     }
 
     @Test

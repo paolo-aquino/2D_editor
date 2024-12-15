@@ -12,7 +12,7 @@ class ImageOperationTest {
         String expectedDescription = "Rotates the image to the left.";
         String expectedLogName = "ROTATE_LEFT";
 
-        ImageOperation imageOperation = new ImageOperation(expectedDescription, expectedLogName) {
+        ImageOperation imageOperation = new ImageOperation("",expectedDescription, expectedLogName) {
             @Override
             public void execute(ImageFile imageFile) {
 
@@ -27,7 +27,7 @@ class ImageOperationTest {
     public void getOperationDescription_returnsCorrectDescription() {
         String expectedDescription = "Applies a negative filter.";
 
-        ImageOperation imageOperation = new ImageOperation(expectedDescription, "NEGATIVE") {
+        ImageOperation imageOperation = new ImageOperation("",expectedDescription, "NEGATIVE") {
             @Override
             public void execute(ImageFile imageFile) {
 
@@ -43,7 +43,7 @@ class ImageOperationTest {
     public void getLogName_returnsCorrectLogName() {
         String expectedLogName = "FLIP_HORIZONTAL";
 
-        ImageOperation imageOperation = new ImageOperation("Flips the image horizontally.", expectedLogName) {
+        ImageOperation imageOperation = new ImageOperation("","Flips the image horizontally.", expectedLogName) {
             @Override
             public void execute(ImageFile imageFile) {
 

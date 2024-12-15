@@ -57,7 +57,7 @@ public class EditInvokerTest {
     void testFlipVertical() {
         ImageFile imageFile = Mockito.mock(ImageFile.class);
 
-        editInvoker.flipVerticaly(imageFile);
+        editInvoker.flipVertical(imageFile);
 
         verify(imageFile).accept(flipVertical);
     }
@@ -66,7 +66,7 @@ public class EditInvokerTest {
     void testFlipHorizontal() {
         ImageFile imageFile = Mockito.mock(ImageFile.class);
 
-        editInvoker.flipHorizontaly(imageFile);
+        editInvoker.flipHorizontal(imageFile);
 
         verify(imageFile).accept(flipHorizontal);
     }

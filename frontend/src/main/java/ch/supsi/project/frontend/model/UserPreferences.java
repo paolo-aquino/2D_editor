@@ -1,10 +1,11 @@
 package ch.supsi.project.frontend.model;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Properties;
 
 public class UserPreferences implements LocalePreferencesHandler, PreferencesDirectoryHandler {
@@ -13,9 +14,15 @@ public class UserPreferences implements LocalePreferencesHandler, PreferencesDir
 
     static {
         try {
-            defaultPreferencesPath = Path.of(Objects.requireNonNull(UserPreferences.class
-                    .getClassLoader()
-                    .getResource("project.properties")).toURI());
+            InputStream resourceStream = UserPreferences.class.getClassLoader().getResourceAsStream("project.properties");
+            if (resourceStream == null) {
+                throw new IllegalStateException("Resource 'project.properties' not found");
+            }
+            Path tempFile = Files.createTempFile("project", ".properties");
+            Files.copy(resourceStream, tempFile, StandardCopyOption.REPLACE_EXISTING);
+            resourceStream.close();
+
+            defaultPreferencesPath = tempFile;
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load default preferences path", e);
         }

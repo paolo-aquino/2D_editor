@@ -60,8 +60,6 @@ public class AppFx extends Application {
     private final QuitMediator quitMediator;
     private final AboutMediator aboutMediator;
     private final HelpMediator helpMediator;
-    //private final HelpMediator helpMediator;
-
     //endregion
 
     private MenuBar menuBar;
@@ -69,7 +67,7 @@ public class AppFx extends Application {
     private StackPane centerPane;
     private VBox rightPane;
 
-    public AppFx() throws IOException, InstantiationException {
+    public AppFx() throws InstantiationException {
         userPreferences = UserPreferences.getInstance();
         LocalizationModel localizationModel = LocalizationModel.getInstance();
         localizationModel.init("i18n.translations", userPreferences.getLocale());
@@ -278,7 +276,6 @@ public class AppFx extends Application {
 
         vBox.getChildren().addAll(logBox);
 
-        // Add the VBox to the grid (on row 1)
         gridPane.add(imagePane, 0, 0);
         gridPane.add(vBox, 0, 1);
 
@@ -286,14 +283,14 @@ public class AppFx extends Application {
             resizableLine.setCursor(Cursor.N_RESIZE);
         });
 
+        bottomRow.setPrefHeight(Double.MAX_VALUE);
+
         resizableLine.setOnMouseDragged(event -> {
-            // Calculate the new height relative to the grid
             double newHeight = event.getSceneY() - gridPane.localToScene(gridPane.getBoundsInLocal()).getMinY();
             double totalHeight = stage.getHeight();
 
-            // Ensure the height remains within bounds
             if (newHeight > 0 && newHeight < totalHeight - bottomRow.getMinHeight()) {
-                bottomRow.setPrefHeight(totalHeight - newHeight); // Adjust the bottom row's height
+                bottomRow.setPrefHeight(totalHeight - newHeight);
             }
         });
 

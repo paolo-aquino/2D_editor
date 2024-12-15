@@ -34,11 +34,11 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     public void walkThrough() {
       testVisibility();
       testOpenFile();
-//      testOperatrion();
+      testOperatrion();
 //      testSaveAdnNew();
 //      testUndo();
-//      testAboutAndLanguage();
-//      testQuit();
+      testAboutAndLanguage();
+      testQuit();
     }
 
 
@@ -86,6 +86,8 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     private void testOperatrion() {
         step("testOperation", () -> {
             //DROPDOWN HISTORY
+            sleep(SLEEP_INTERVAL);
+            clickOn("#dropdownButton");
             sleep(SLEEP_INTERVAL);
             clickOn("#dropdownButton");
 
