@@ -1,4 +1,5 @@
-import ch.supsi.project.frontend.AppFx;
+package ch.supsi.project.frontend;
+
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.testfx.framework.junit5.ApplicationTest;

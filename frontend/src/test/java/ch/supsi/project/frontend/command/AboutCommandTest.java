@@ -1,7 +1,9 @@
 package ch.supsi.project.frontend.command;
 
 import ch.supsi.project.frontend.controller.AboutMediator;
+import javafx.application.Platform;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
