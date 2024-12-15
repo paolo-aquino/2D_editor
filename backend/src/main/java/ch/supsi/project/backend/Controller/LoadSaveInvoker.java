@@ -7,7 +7,7 @@ import ch.supsi.project.backend.images.type.ImageFile;
 import java.io.IOException;
 import java.nio.file.Path;
 
-public class LoadSaveInvoker implements LoadSaveControllerInterface {
+public class LoadSaveInvoker {
     private static LoadSaveInvoker instance;
 
     private static PersistanceManagerInterface persistanceManagerInterface;

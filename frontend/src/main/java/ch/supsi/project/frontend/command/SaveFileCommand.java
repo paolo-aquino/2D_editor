@@ -6,7 +6,7 @@ import ch.supsi.project.frontend.controller.SaveFileMediator;
 import ch.supsi.project.frontend.model.Image;
 
 public class SaveFileCommand implements Command {
-    private final SaveFileMediator controller;
+    protected final SaveFileMediator controller;
 
     private Image image;
     private DispatcherComponent component;

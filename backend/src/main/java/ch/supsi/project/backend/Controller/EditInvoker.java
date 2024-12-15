@@ -3,7 +3,7 @@ package ch.supsi.project.backend.Controller;
 import ch.supsi.project.backend.images.edit.*;
 import ch.supsi.project.backend.images.type.ImageFile;
 
-public class EditInvoker implements Controller{
+public class EditInvoker {
     private static EditInvoker instance;
     private Visitor flipHorizontal;
     private Visitor flipVertical;
@@ -24,10 +24,10 @@ public class EditInvoker implements Controller{
         }
         return instance;
     }
-    public void flipVerticaly(ImageFile imageFile){
+    public void flipVertical(ImageFile imageFile){
         imageFile.accept(flipVertical);
     }
-    public void flipHorizontaly(ImageFile imageFile){
+    public void flipHorizontal(ImageFile imageFile){
         imageFile.accept(flipHorizontal);
     }
 

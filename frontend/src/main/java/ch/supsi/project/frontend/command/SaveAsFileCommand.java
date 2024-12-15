@@ -4,7 +4,7 @@ import ch.supsi.project.frontend.controller.SaveAsFileMediator;
 import ch.supsi.project.frontend.model.Image;
 
 public class SaveAsFileCommand implements Command {
-    private final SaveAsFileMediator controller;
+    protected final SaveAsFileMediator controller;
 
     private Image image;
 

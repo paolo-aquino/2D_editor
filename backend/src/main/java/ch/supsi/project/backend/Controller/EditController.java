@@ -22,12 +22,12 @@ public class EditController implements EditControllerInterface{
     @Override
     public void flipVertical(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        this.editInvoker.flipVerticaly(imageFile);
+        this.editInvoker.flipVertical(imageFile);
     }
     @Override
     public void flipHorizontal(ImageFile imageFile){
         this.caretakerInterface.saveState(imageFile);
-        this.editInvoker.flipHorizontaly(imageFile);
+        this.editInvoker.flipHorizontal(imageFile);
     }
     @Override
     public void rotateRight(ImageFile imageFile){

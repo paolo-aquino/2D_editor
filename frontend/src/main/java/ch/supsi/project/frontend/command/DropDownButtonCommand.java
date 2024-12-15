@@ -3,7 +3,7 @@ package ch.supsi.project.frontend.command;
 import ch.supsi.project.frontend.controller.DropDrownButtonController;
 
 public class DropDownButtonCommand implements Command {
-    private final DropDrownButtonController controller;
+    protected final DropDrownButtonController controller;
 
     protected DropDownButtonCommand(DropDrownButtonController controller) {
         this.controller = controller;

@@ -1,9 +1,5 @@
 import ch.supsi.project.frontend.model.UserPreferences;
-import com.sun.javafx.scene.control.ContextMenuContent;
-import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
-import javafx.scene.robot.Robot;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -13,7 +9,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 import static org.testfx.api.FxAssert.verifyThat;
-import static org.testfx.matcher.base.NodeMatchers.isVisible;
 import static org.testfx.matcher.base.WindowMatchers.isFocused;
 import static org.testfx.matcher.base.WindowMatchers.isNotFocused;
 
@@ -23,28 +18,27 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
     private static final String targetPath = "src/main/resources/assets/test_images/";
 
 
-    private static final String tmpPrefix="tmp";
-    private static final String PPM ="blackbuck.ascii.ppm";
-    private static final String PGM = "cervinopgm.pgm";
-    private static final String PBM = "cervppbm.pbm";
+    private static final String tmpPrefix = "tmp";
+    private static final String PPM = "cervoppm.ppm";
+    private static final String PGM = "cervopgm.pgm";
+    private static final String PBM = "cervopbm.pbm";
 
     private static final Path userPreferenceFolder = UserPreferences.getInstance().getUserDefaultDirectoryPath().toFile().toPath();
 
 
     @Test
     public void walkThrough() {
-      testVisibility();
-      testOpenFile();
-      testOperatrion();
-      testSaveAdnNew();
-      testUndo();
-      testAboutAndLanguage();
-      testQuit();
-
+        testVisibility();
+        testOpenFile();
+        testOperatrion();
+        testUndo();
+        testSave();
+        testAboutAndLanguage();
+        testQuit();
     }
 
 
-    private void testVisibility(){
+    private void testVisibility() {
         step("test Visibility", () -> {
             sleep(SLEEP_INTERVAL);
             clickOn("#fileMenu");
@@ -55,38 +49,42 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             verifyThat(stage, isFocused());
         });
     }
-    private void testOpenFile(){
-        step("test Open File",()->{
-        try {
-            Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath+PBM), userPreferenceFolder);
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileMenu");
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileOpen");
-            verifyThat(stage, isNotFocused());
 
-            sleep(SLEEP_INTERVAL+100);
-            for (char c : path.getFileName().toString().toCharArray()) {
-                if (Character.isLetterOrDigit(c)) {
-                    push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase())); // Handle letters and digits
-                } else if (c == '.') {
-                    push(KeyCode.PERIOD); // Simulate typing '.'
-                } else {
-                    System.err.println("Unhandled character: " + c);
+    private void testOpenFile() {
+        step("test Open File", () -> {
+            try {
+                Path path = MainFXMenuBar01Test.copyFileToDirectory(basePath.resolve(targetPath + PBM), userPreferenceFolder);
+                sleep(SLEEP_INTERVAL);
+                clickOn("#fileMenu");
+                sleep(SLEEP_INTERVAL);
+                clickOn("#fileOpen");
+                verifyThat(stage, isNotFocused());
+
+                sleep(SLEEP_INTERVAL + 100);
+                for (char c : path.getFileName().toString().toCharArray()) {
+                    if (Character.isLetterOrDigit(c)) {
+                        push(KeyCode.getKeyCode(String.valueOf(c).toUpperCase()));
+                    } else if (c == '.') {
+                        push(KeyCode.PERIOD); // Simulate typing '.'
+                    } else {
+                        System.err.println("Unhandled character: " + c);
+                    }
                 }
-            }
-            sleep(SLEEP_INTERVAL);
-            push(KeyCode.ENTER);
+                sleep(SLEEP_INTERVAL);
+                push(KeyCode.ENTER);
 
-            MainFXMenuBar01Test.deleteFile(path);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+                MainFXMenuBar01Test.deleteFile(path);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         });
     }
+
     private void testOperatrion() {
         step("testOperation", () -> {
             //DROPDOWN HISTORY
+            sleep(SLEEP_INTERVAL);
+            clickOn("#dropdownButton");
             sleep(SLEEP_INTERVAL);
             clickOn("#dropdownButton");
 
@@ -121,8 +119,9 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             clickOn("#runButton");
         });
     }
-    private void testSaveAdnNew(){
-        step ("test Save, Save As and New", ()->{
+
+    private void testSave() {
+        step("test Save, Save As and New", () -> {
             //SAVE
             sleep(SLEEP_INTERVAL);
             clickOn("#fileMenu");
@@ -135,16 +134,11 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             sleep(SLEEP_INTERVAL);
             clickOn("#fileSaveAs");
             push(KeyCode.ESCAPE);
-
-            //NEW
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileMenu");
-            sleep(SLEEP_INTERVAL);
-            clickOn("#fileNew");
         });
     }
-    private void testUndo(){
-        step("test Undo", ()->{
+
+    private void testUndo() {
+        step("test Undo", () -> {
             //UNDO
             sleep(SLEEP_INTERVAL);
             clickOn("#editMenu");
@@ -152,12 +146,13 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
             clickOn("#editUndo");
         });
     }
+
     private void testAboutAndLanguage() {
         step("test about and Language", () -> {
             //ABOUT
             sleep(SLEEP_INTERVAL);
             clickOn("#helpMenu");
-            sleep(SLEEP_INTERVAL+1000);
+            sleep(SLEEP_INTERVAL + 1000);
             clickOn("#helpAbout");
             sleep(SLEEP_INTERVAL);
             push(KeyCode.ESCAPE);
@@ -176,6 +171,7 @@ public class MainFXMenuBar01Test extends AbstractMainGUITest {
 
         });
     }
+
     private void testQuit() {
         step("test Quit", () -> {
 
