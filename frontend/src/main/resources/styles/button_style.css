@@ -1,4 +1,5 @@
 /* General button style */
+
 .button {
     -fx-background-radius: 5;
     -fx-background-color: gray;
@@ -6,13 +7,13 @@
     -fx-border-color: transparent;
 }
 
-/* Hover style to make the border visible */
+
 .button:hover {
     -fx-border-color: black;
     -fx-background-color: #636363;
 }
 
-/* Pressed style to keep the border highlighted */
+
 .button:pressed {
     -fx-border-color: black;
     -fx-background-color: #474646;
@@ -26,6 +27,6 @@
 .white-image {
     -fx-effect: innershadow(gaussian, white, 5, 0.2, 0, 0);
     -fx-opacity: 1;
-    -fx-brightness: 1; /* Increase brightness to make it white */
-    -fx-saturation: -1; /* Remove color */
+    -fx-brightness: 1;
+    -fx-saturation: -1;
 }
